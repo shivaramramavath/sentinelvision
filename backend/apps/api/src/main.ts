@@ -1,3 +1,7 @@
+import { initTracing } from '../../../libs/common/observability/tracing.js';
+
+initTracing('sentinel-api');
+
 import { NestFactory } from '@nestjs/core';
 import { Logger } from 'nestjs-pino';
 import { APP_CONFIG } from '../../../libs/configuration/configuration.module.js';

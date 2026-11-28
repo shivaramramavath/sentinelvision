@@ -10,3 +10,4 @@ allowBuilds:
   sharp: true
   msgpackr-extract: true
   '@scarf/scarf': false
+  protobufjs: false

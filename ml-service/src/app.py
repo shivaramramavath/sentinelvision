@@ -10,6 +10,7 @@ from src.api.routes.health import router as health_router
 from src.api.routes.models import router as models_router
 from src.config.settings import get_settings
 from src.core.exceptions.errors import register_exception_handlers
+from src.core.tracing import init_otel
 from src.infrastructure.logging.logger import configure_logging
 from src.infrastructure.pinecone.client import create_pinecone_client
 from src.infrastructure.redis.client import create_redis_client
@@ -35,6 +36,7 @@ def create_app() -> FastAPI:
     register_exception_handlers(app)
     app.include_router(health_router)
     app.include_router(models_router)
+    init_otel(app)
     return app
 
 

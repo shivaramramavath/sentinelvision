@@ -4,6 +4,10 @@ One entry per phase, newest first. Format: Added, Changed, Removed, Docs updated
 
 ## Unreleased
 
+### Phase 24: CCTV ingest and live preview (2026-11-28)
+- Added: `IViewTokenService` / `ViewTokenService` (120s JWT `{ sub, camId, scope: 'view' }` signed with `STREAM_VIEW_SECRET`), `IssueViewTokenUseCase`, `StreamController` (`POST /cameras/:id/view-token` with `cameras:read` + `@Audience('web')`), `AuthorizeStreamAccessUseCase` validating `cam_{id}_preview` view tokens and `cam_{id}_ai` / internal `STREAM_SERVICE_TOKEN`, `BasePeerClient` / `IWhepClient` / `WhepClient`, `useWhepPlayer` (auto-reconnect backoff, token refresh, unmount + >60s hidden-tab cleanup), `LivePreview` (16:9, `LIVE` badge, offline/error/spinner states, mute/snapshot/fullscreen controls), lazy-loaded `CameraDetailView` on `/cameras/[id]`, and `backend/test/e2e/stream-auth.e2e-spec.ts`.
+- Docs updated: `PROGRESS.md`, `CHANGELOG.md`.
+
 ### Phase 23: MediaMTX infra and path provisioning (2026-11-28)
 - Added: `mediamtx` service (`bluenviron/mediamtx:1.12.2-ffmpeg`) in `infra/docker-compose.yml` + `infra/mediamtx/mediamtx.yml` (RTSP `8554`, WebRTC `8889`/`8189/udp`, internal-only API `9997`, HLS/record off, HTTP auth hook), `MEDIAMTX_API_URL` / `MEDIAMTX_RTSP_INTERNAL_URL` in `env.schema.ts`, `modules/stream` (`IStreamServer`, `MediaMtxAdapter`, `buildCameraStreamPaths` 3-path layout `cam_{id}` / `cam_{id}_preview` / `cam_{id}_ai` with ffmpeg substream `runOnReady`, `ProvisionPathsUseCase`, `RemovePathsUseCase`, `BaseEventHandler` + `StreamProvisioningListener`, `StreamProvisionProcessor` + `StreamQueueModule` on `stream-provision` queue, `AuthorizeStreamAccessUseCase` + `MediaMtxAuthController` `POST /internal/mediamtx/auth` 401 skeleton), `Camera.streamPaths` schema/entity/DTO/mapper field, and `backend/test/e2e/stream-provisioning.e2e-spec.ts`.
 - Docs updated: `RUNBOOK.md`, `PROGRESS.md`, `CHANGELOG.md`.

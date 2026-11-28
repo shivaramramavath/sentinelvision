@@ -1,5 +1,12 @@
-import { EmptyState } from '@/shared/components/feedback/empty-state';
+import { RoleGuard } from '@/features/auth/components/role-guard';
+import { CameraDetailView } from '@/features/cameras/components/camera-detail-view';
 
-export default function CameraDetailStubPage() {
-  return <EmptyState title="Camera Detail" description="Available after phase 29" />;
+export default async function CameraDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+
+  return (
+    <RoleGuard>
+      <CameraDetailView cameraId={id} />
+    </RoleGuard>
+  );
 }

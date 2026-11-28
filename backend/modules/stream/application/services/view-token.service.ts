@@ -35,7 +35,6 @@ export class ViewTokenService implements IViewTokenService {
     const token = jwt.sign(claims, this.secret, {
       expiresIn: VIEW_TOKEN_TTL_SEC,
       issuer: this.issuer,
-      subject: userId,
     });
 
     const expiresAt = new Date(

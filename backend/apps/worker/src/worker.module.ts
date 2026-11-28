@@ -3,6 +3,7 @@ import { ConfigurationModule } from '../../../libs/configuration/configuration.m
 import { CacheModule } from '../../../libs/infrastructure/cache/cache.module.js';
 import { DatabaseModule } from '../../../libs/infrastructure/database/database.module.js';
 import { MessagingModule } from '../../../libs/infrastructure/messaging/messaging.module.js';
+import { OutboxRelayModule } from '../../../libs/infrastructure/messaging/outbox/outbox-relay.module.js';
 import { RedisModule } from '../../../libs/infrastructure/redis/redis.module.js';
 import { LoggingModule } from '../../../libs/observability/logging/logging.module.js';
 
@@ -14,6 +15,7 @@ import { LoggingModule } from '../../../libs/observability/logging/logging.modul
     RedisModule,
     CacheModule,
     MessagingModule,
+    OutboxRelayModule,
   ],
 })
 export class WorkerModule {}

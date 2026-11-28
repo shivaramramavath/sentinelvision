@@ -4,7 +4,7 @@ import {
   Logger,
   type OnModuleDestroy,
 } from '@nestjs/common';
-import { type DefaultJobOptions, Queue } from 'bullmq';
+import { type ConnectionOptions, type DefaultJobOptions, Queue } from 'bullmq';
 import { APP_CONFIG } from '../../../configuration/configuration.module.js';
 import type { AppConfig } from '../../../configuration/env.schema.js';
 import { createRedisOptions } from '../../redis/redis.config.js';
@@ -33,7 +33,7 @@ export class QueueFactory implements OnModuleDestroy {
     if (existing) return existing;
 
     const queue = new Queue(name, {
-      connection: createRedisOptions(this.config),
+      connection: createRedisOptions(this.config) as ConnectionOptions,
       prefix,
       defaultJobOptions: DEFAULT_QUEUE_JOB_OPTIONS,
     });

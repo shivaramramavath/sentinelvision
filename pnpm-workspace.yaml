@@ -2,3 +2,9 @@ packages:
   - 'backend'
   - 'backend/apps/*'
   - 'frontend'
+
+allowBuilds:
+  esbuild: true
+  '@nestjs/core': true
+  unrs-resolver: true
+  sharp: true

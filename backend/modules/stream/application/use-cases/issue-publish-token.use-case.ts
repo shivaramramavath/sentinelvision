@@ -1,9 +1,5 @@
-import {
-  ForbiddenException,
-  Inject,
-  Injectable,
-  NotFoundException,
-} from '@nestjs/common';
+import { HttpStatus, Inject, Injectable } from '@nestjs/common';
+import { AppException } from '../../../../libs/core/application/exceptions/base.exception.js';
 import { BaseUseCase } from '../../../../libs/core/application/services/base-use-case.js';
 import { DEVICE_REPOSITORY } from '../../../devices/devices.tokens.js';
 import { ApprovalStatus } from '../../../devices/domain/enums/approval-status.enum.js';
@@ -40,16 +36,26 @@ export class IssuePublishTokenUseCase extends BaseUseCase<
   ): Promise<PublishTokenResult> {
     const device = await this.deviceRepo.findById(command.deviceId);
     if (!device || device.deletedAt) {
-      throw new NotFoundException(`Device ${command.deviceId} not found`);
+      throw new AppException(
+        'DEVICE_NOT_FOUND',
+        `Device ${command.deviceId} not found`,
+        HttpStatus.NOT_FOUND,
+      );
     }
 
     if (device.ownerId !== command.userId) {
-      throw new ForbiddenException('You do not own this device');
+      throw new AppException(
+        'DEVICE_FORBIDDEN',
+        'You do not own this device',
+        HttpStatus.FORBIDDEN,
+      );
     }
 
     if (device.approvalStatus !== ApprovalStatus.Approved || !device.cameraId) {
-      throw new ForbiddenException(
+      throw new AppException(
+        'DEVICE_NOT_APPROVED',
         'Device is not approved or has been revoked',
+        HttpStatus.FORBIDDEN,
       );
     }
 

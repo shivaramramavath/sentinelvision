@@ -33,30 +33,19 @@ export class CameraRepository
   }
 
   protected toDocument(entity: Partial<CameraEntity>): Record<string, unknown> {
-    const out: Record<string, unknown> = {};
-    if (entity.type !== undefined) out.type = entity.type;
-    if (entity.name !== undefined) out.name = entity.name;
-    if (entity.description !== undefined) out.description = entity.description;
-    if (entity.lat !== undefined && entity.lng !== undefined) {
-      out.location = { type: 'Point', coordinates: [entity.lng, entity.lat] };
-    }
-    if (entity.heading !== undefined) out.heading = entity.heading;
-    if (entity.fovDeg !== undefined) out.fovDeg = entity.fovDeg;
-    if (entity.rangeM !== undefined) out.rangeM = entity.rangeM;
-    if (entity.rtspUrlEncrypted !== undefined) {
-      out.rtspUrlEncrypted = entity.rtspUrlEncrypted;
-    }
-    if (entity.deviceId !== undefined) out.deviceId = entity.deviceId;
-    if (entity.clockOffsetMs !== undefined) {
-      out.clockOffsetMs = entity.clockOffsetMs;
-    }
-    if (entity.status !== undefined) out.status = entity.status;
-    if (entity.lastHeartbeatAt !== undefined) {
-      out.lastHeartbeatAt = entity.lastHeartbeatAt;
-    }
-    if (entity.createdBy !== undefined) out.createdBy = entity.createdBy;
-    if (entity.deletedAt !== undefined) out.deletedAt = entity.deletedAt;
-    return out;
+    return this.mapper.toPersistence(entity as CameraEntity);
+  }
+
+  override async update(
+    id: string,
+    patch: Partial<CameraEntity>,
+    ctx?: Parameters<BaseRepository<CameraEntity, CameraDocument>['update']>[2],
+  ): Promise<CameraEntity | null> {
+    return super.update(
+      id,
+      this.mapper.toPersistence(patch as CameraEntity) as Partial<CameraEntity>,
+      ctx,
+    );
   }
 
   override async findById(id: string): Promise<CameraEntity | null> {

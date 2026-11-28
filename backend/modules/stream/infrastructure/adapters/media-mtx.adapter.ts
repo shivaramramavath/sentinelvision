@@ -107,6 +107,37 @@ export class MediaMtxAdapter implements IStreamServer {
     this.logger.log(`Removed MediaMTX paths for camera ${id}`);
   }
 
+  async kickPublisher(path: string): Promise<void> {
+    const encoded = encodeURIComponent(path);
+    try {
+      const infoRes = await fetch(
+        `${this.apiBaseUrl}/v3/paths/get/${encoded}`,
+        { method: 'GET' },
+      );
+      if (infoRes.ok) {
+        const info = (await infoRes.json()) as {
+          source?: { type?: string; id?: string };
+        };
+        if (info.source?.id && info.source.type === 'webRTCSession') {
+          await fetch(
+            `${this.apiBaseUrl}/v3/webrtcsessions/kick/${encodeURIComponent(info.source.id)}`,
+            { method: 'POST' },
+          ).catch(() => undefined);
+        } else if (info.source?.id && info.source.type === 'rtspSession') {
+          await fetch(
+            `${this.apiBaseUrl}/v3/rtspsessions/kick/${encodeURIComponent(info.source.id)}`,
+            { method: 'POST' },
+          ).catch(() => undefined);
+        }
+      }
+    } catch {
+      // Fall through to path deletion which also terminates active publishers.
+    }
+
+    await this.deletePath(path);
+    this.logger.log(`Kicked active publisher on MediaMTX path ${path}`);
+  }
+
   async getPathStatus(path: string): Promise<PathStatus> {
     const res = await fetch(
       `${this.apiBaseUrl}/v3/paths/get/${encodeURIComponent(path)}`,

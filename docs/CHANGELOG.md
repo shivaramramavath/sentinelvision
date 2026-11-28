@@ -4,6 +4,10 @@ One entry per phase, newest first. Format: Added, Changed, Removed, Docs updated
 
 ## Unreleased
 
+### Phase 25: Mobile WebRTC publishing (2026-11-28)
+- Added: `IPublishTokenService` / `PublishTokenService` (300s JWT `{ sub, deviceId, camId, scope: 'publish', path }` signed with `STREAM_PUBLISH_SECRET`), `IssuePublishTokenUseCase`, `POST /devices/:id/publish-token` (`@Audience('mobile')`, `stream:publish`), `AuthorizeStreamAccessUseCase` validating `publish` on `cam_{id}` with path-bound JWT and active approved device check, `UpdateMobileCameraLocationUseCase` + `PATCH /cameras/:id/location` (owner-only mobile camera location update + `CameraRepository.update` GeoJSON mapping), `IStreamServer.kickPublisher` + `StreamProvisioningListener.onDeviceRevoked` (`devices.revoked`), frontend `IWhipClient` / `WhipClient`, `usePublisher` (60%-lifetime token renewal, geolocation sync, `device.updated` revoke handling), `MobileStreamView` + `CameraPreview` + `StreamStatus` + `StreamControls` on `/mobile/stream`, and `backend/test/e2e/mobile-publish.e2e-spec.ts`.
+- Docs updated: `PROGRESS.md`, `CHANGELOG.md`.
+
 ### Phase 24: CCTV ingest and live preview (2026-11-28)
 - Added: `IViewTokenService` / `ViewTokenService` (120s JWT `{ sub, camId, scope: 'view' }` signed with `STREAM_VIEW_SECRET`), `IssueViewTokenUseCase`, `StreamController` (`POST /cameras/:id/view-token` with `cameras:read` + `@Audience('web')`), `AuthorizeStreamAccessUseCase` validating `cam_{id}_preview` view tokens and `cam_{id}_ai` / internal `STREAM_SERVICE_TOKEN`, `BasePeerClient` / `IWhepClient` / `WhepClient`, `useWhepPlayer` (auto-reconnect backoff, token refresh, unmount + >60s hidden-tab cleanup), `LivePreview` (16:9, `LIVE` badge, offline/error/spinner states, mute/snapshot/fullscreen controls), lazy-loaded `CameraDetailView` on `/cameras/[id]`, and `backend/test/e2e/stream-auth.e2e-spec.ts`.
 - Docs updated: `PROGRESS.md`, `CHANGELOG.md`.

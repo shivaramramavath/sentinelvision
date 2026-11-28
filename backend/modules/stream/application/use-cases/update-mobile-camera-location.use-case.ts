@@ -1,9 +1,5 @@
-import {
-  ForbiddenException,
-  Inject,
-  Injectable,
-  NotFoundException,
-} from '@nestjs/common';
+import { HttpStatus, Inject, Injectable } from '@nestjs/common';
+import { AppException } from '../../../../libs/core/application/exceptions/base.exception.js';
 import { BaseUseCase } from '../../../../libs/core/application/services/base-use-case.js';
 import { CAMERA_REPOSITORY } from '../../../cameras/cameras.tokens.js';
 import type { CameraDto } from '../../../cameras/application/dto/camera.dto.js';
@@ -43,12 +39,18 @@ export class UpdateMobileCameraLocationUseCase extends BaseUseCase<
   ): Promise<CameraDto> {
     const camera = await this.cameraRepo.findById(command.cameraId);
     if (!camera || camera.deletedAt) {
-      throw new NotFoundException(`Camera ${command.cameraId} not found`);
+      throw new AppException(
+        'CAMERA_NOT_FOUND',
+        `Camera ${command.cameraId} not found`,
+        HttpStatus.NOT_FOUND,
+      );
     }
 
     if (camera.type !== CameraType.Mobile || !camera.deviceId) {
-      throw new ForbiddenException(
+      throw new AppException(
+        'CAMERA_NOT_MOBILE',
         'Location updates via this endpoint are restricted to mobile cameras',
+        HttpStatus.FORBIDDEN,
       );
     }
 
@@ -59,8 +61,10 @@ export class UpdateMobileCameraLocationUseCase extends BaseUseCase<
       device.ownerId !== command.userId ||
       device.approvalStatus !== ApprovalStatus.Approved
     ) {
-      throw new ForbiddenException(
+      throw new AppException(
+        'CAMERA_FORBIDDEN',
         'Only the owner of an approved mobile camera may update its location',
+        HttpStatus.FORBIDDEN,
       );
     }
 

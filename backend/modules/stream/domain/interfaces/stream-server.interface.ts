@@ -22,5 +22,6 @@ export interface PathStatus {
 export interface IStreamServer {
   ensureCameraPaths(input: EnsureCameraPathsInput): Promise<StreamPaths>;
   removeCameraPaths(id: string): Promise<void>;
+  kickPublisher(path: string): Promise<void>;
   getPathStatus(path: string): Promise<PathStatus>;
 }

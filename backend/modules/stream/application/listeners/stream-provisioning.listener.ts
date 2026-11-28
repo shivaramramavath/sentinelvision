@@ -16,7 +16,15 @@ import {
   CameraUpdated,
 } from '../../../cameras/domain/events/camera.events.js';
 import type { ICameraRepository } from '../../../cameras/domain/interfaces/camera-repository.interface.js';
+import { DEVICE_REPOSITORY } from '../../../devices/devices.tokens.js';
+import {
+  DEVICE_EVENTS,
+  DeviceRevoked,
+} from '../../../devices/domain/events/device.events.js';
+import type { IDeviceRepository } from '../../../devices/domain/interfaces/camera-device-repository.interface.js';
+import type { IStreamServer } from '../../domain/interfaces/stream-server.interface.js';
 import type { StreamProvisionJob } from '../../infrastructure/messaging/contracts/stream-provision.job.js';
+import { STREAM_SERVER } from '../../stream.tokens.js';
 import { ProvisionPathsUseCase } from '../use-cases/provision-paths.use-case.js';
 import { RemovePathsUseCase } from '../use-cases/remove-paths.use-case.js';
 
@@ -25,8 +33,12 @@ export class StreamProvisioningListener extends BaseEventHandler {
   constructor(
     private readonly provisionPaths: ProvisionPathsUseCase,
     private readonly removePaths: RemovePathsUseCase,
+    @Inject(STREAM_SERVER)
+    private readonly streamServer: IStreamServer,
     @Inject(CAMERA_REPOSITORY)
     private readonly cameraRepo: ICameraRepository,
+    @Inject(DEVICE_REPOSITORY)
+    private readonly deviceRepo: IDeviceRepository,
     @Inject(getQueueToken(QUEUE_NAMES.streamProvision))
     private readonly provisionQueue: Queue<StreamProvisionJob>,
   ) {
@@ -104,6 +116,18 @@ export class StreamProvisioningListener extends BaseEventHandler {
         });
       },
     );
+  }
+
+  @OnEvent(DEVICE_EVENTS.Revoked)
+  async onDeviceRevoked(event: DeviceRevoked): Promise<void> {
+    await this.runSafely(DEVICE_EVENTS.Revoked, async () => {
+      const device = await this.deviceRepo.findById(event.deviceId);
+      const cameraId = device?.cameraId;
+      if (!cameraId) return;
+
+      await this.streamServer.kickPublisher(`cam_${cameraId}`);
+      await this.removePaths.execute({ cameraId });
+    });
   }
 
   private async enqueueRetry(job: StreamProvisionJob): Promise<void> {

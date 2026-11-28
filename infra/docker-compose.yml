@@ -7,6 +7,7 @@ volumes:
   kafka_data:
   prometheus_data:
   grafana_data:
+  mlflow_data:
 
 services:
   redis:
@@ -119,5 +120,29 @@ services:
       - '3002:3000'
     depends_on:
       - prometheus
+    networks:
+      - sentinel-net
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v2.21.3
+    container_name: sentinel-mlflow
+    profiles: ['mlflow']
+    command:
+      [
+        'mlflow',
+        'server',
+        '--host',
+        '0.0.0.0',
+        '--port',
+        '5000',
+        '--backend-store-uri',
+        'sqlite:////mlflow/mlflow.db',
+        '--default-artifact-root',
+        '/mlflow/artifacts',
+      ]
+    expose:
+      - '5000'
+    volumes:
+      - mlflow_data:/mlflow
     networks:
       - sentinel-net

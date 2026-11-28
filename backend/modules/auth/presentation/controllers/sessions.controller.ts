@@ -13,10 +13,19 @@ import {
   type SessionDto,
 } from '../../application/services/auth.service.js';
 import type { AccessClaims } from '../../domain/interfaces/token-service.interface.js';
+import { Roles } from '../../../rbac/presentation/decorators/rbac.decorators.js';
+import { Role } from '../../../users/domain/enums/user.enums.js';
 import { CurrentUser } from '../decorators/current-user.decorator.js';
 
 @ApiTags('Auth Sessions')
 @ApiBearerAuth()
+@Roles(
+  Role.SuperAdmin,
+  Role.Investigator,
+  Role.Reviewer,
+  Role.Viewer,
+  Role.MobileOperator,
+)
 @Controller('auth/sessions')
 export class SessionsController {
   constructor(private readonly authService: AuthService) {}

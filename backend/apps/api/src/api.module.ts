@@ -8,6 +8,10 @@ import { EventEmitterModule } from '@nestjs/event-emitter';
 import { AuthModule } from '../../../modules/auth/auth.module.js';
 import { JwtAuthGuard } from '../../../modules/auth/presentation/guards/jwt-auth.guard.js';
 import { MailModule } from '../../../modules/mail/mail.module.js';
+import { DenyByDefaultGuard } from '../../../modules/rbac/presentation/guards/deny-by-default.guard.js';
+import { PermissionsGuard } from '../../../modules/rbac/presentation/guards/permissions.guard.js';
+import { RolesGuard } from '../../../modules/rbac/presentation/guards/roles.guard.js';
+import { RbacModule } from '../../../modules/rbac/rbac.module.js';
 import { UsersModule } from '../../../modules/users/users.module.js';
 import { RequestIdMiddleware } from '../../../libs/common/middleware/request-id.middleware.js';
 import { TimeService } from '../../../libs/common/time/time.service.js';
@@ -35,11 +39,15 @@ import { LoggingModule } from '../../../libs/observability/logging/logging.modul
     UsersModule,
     MailModule,
     AuthModule,
+    RbacModule,
   ],
   providers: [
     TimeService,
     ConnectionsStatusService,
     { provide: APP_GUARD, useClass: JwtAuthGuard },
+    { provide: APP_GUARD, useClass: DenyByDefaultGuard },
+    { provide: APP_GUARD, useClass: RolesGuard },
+    { provide: APP_GUARD, useClass: PermissionsGuard },
   ],
   exports: [TimeService, ConnectionsStatusService],
 })

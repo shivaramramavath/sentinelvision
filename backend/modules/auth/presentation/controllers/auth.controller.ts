@@ -19,7 +19,9 @@ import type { Request, Response } from 'express';
 import { Public } from '../../../../libs/common/decorators/public.decorator.js';
 import { APP_CONFIG } from '../../../../libs/configuration/configuration.module.js';
 import type { AppConfig } from '../../../../libs/configuration/env.schema.js';
+import { Roles } from '../../../rbac/presentation/decorators/rbac.decorators.js';
 import type { UserDto } from '../../../users/application/dto/user.dto.js';
+import { Role } from '../../../users/domain/enums/user.enums.js';
 import {
   AuthActionResponseDto,
   ForgotPasswordDto,
@@ -172,6 +174,13 @@ export class AuthController {
     };
   }
 
+  @Roles(
+    Role.SuperAdmin,
+    Role.Investigator,
+    Role.Reviewer,
+    Role.Viewer,
+    Role.MobileOperator,
+  )
   @Post('logout')
   @HttpCode(HttpStatus.OK)
   @ApiBearerAuth()
@@ -186,6 +195,13 @@ export class AuthController {
     return { message: 'Logged out successfully.' };
   }
 
+  @Roles(
+    Role.SuperAdmin,
+    Role.Investigator,
+    Role.Reviewer,
+    Role.Viewer,
+    Role.MobileOperator,
+  )
   @Get('me')
   @ApiBearerAuth()
   async me(@CurrentUser() user: AccessClaims): Promise<UserDto> {

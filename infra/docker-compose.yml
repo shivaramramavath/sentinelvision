@@ -53,3 +53,23 @@ services:
       timeout: 5s
       retries: 12
       start_period: 15s
+
+  worker:
+    build:
+      context: ..
+      dockerfile: backend/docker/worker.Dockerfile
+    container_name: sentinel-worker
+    profiles: ['apps']
+    env_file:
+      - ../backend/.env
+    environment:
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      KAFKA_BROKERS: kafka:9092
+    depends_on:
+      redis:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+    networks:
+      - sentinel-net

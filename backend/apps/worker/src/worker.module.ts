@@ -1,10 +1,19 @@
 import { Module } from '@nestjs/common';
 import { ConfigurationModule } from '../../../libs/configuration/configuration.module.js';
-import { DatabaseModule } from '../../../libs/infrastructure/database/database.module.js';
 import { CacheModule } from '../../../libs/infrastructure/cache/cache.module.js';
+import { DatabaseModule } from '../../../libs/infrastructure/database/database.module.js';
+import { MessagingModule } from '../../../libs/infrastructure/messaging/messaging.module.js';
 import { RedisModule } from '../../../libs/infrastructure/redis/redis.module.js';
+import { LoggingModule } from '../../../libs/observability/logging/logging.module.js';
 
 @Module({
-  imports: [ConfigurationModule, DatabaseModule, RedisModule, CacheModule],
+  imports: [
+    ConfigurationModule,
+    LoggingModule,
+    DatabaseModule,
+    RedisModule,
+    CacheModule,
+    MessagingModule,
+  ],
 })
 export class WorkerModule {}

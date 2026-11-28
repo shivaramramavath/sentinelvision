@@ -1,10 +1,10 @@
 ﻿import { RoleGuard } from '@/features/auth/components/role-guard';
-import { EmptyState } from '@/shared/components/feedback/empty-state';
+import { MobileStreamView } from '@/features/mobile/components/mobile-stream-view';
 
-export default function StubPage() {
+export default function MobileStreamPage() {
   return (
     <RoleGuard>
-      <EmptyState title="Mobile Stream" description="Available after phase 25" />
+      <MobileStreamView />
     </RoleGuard>
   );
 }

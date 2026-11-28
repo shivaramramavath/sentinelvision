@@ -1,0 +1,31 @@
+import type { AxiosInstance } from 'axios';
+import { BaseApiService } from '@/infrastructure/api/base/base-api.service';
+import { apiClient } from '@/infrastructure/api/client/axios.client';
+import type { PublishTokenResponse } from '../types/stream.types';
+
+export class MobileStreamService extends BaseApiService {
+  constructor(client: AxiosInstance = apiClient) {
+    super(client);
+  }
+
+  async issuePublishToken(deviceId: string): Promise<PublishTokenResponse> {
+    try {
+      const res = await this.client.post<PublishTokenResponse>(
+        `/devices/${encodeURIComponent(deviceId)}/publish-token`,
+      );
+      return res.data;
+    } catch (error) {
+      throw this.mapError(error);
+    }
+  }
+
+  async updateCameraLocation(cameraId: string, lat: number, lng: number): Promise<void> {
+    try {
+      await this.client.patch(`/cameras/${encodeURIComponent(cameraId)}/location`, { lat, lng });
+    } catch (error) {
+      throw this.mapError(error);
+    }
+  }
+}
+
+export const mobileStreamService = new MobileStreamService();

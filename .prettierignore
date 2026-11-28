@@ -6,3 +6,4 @@ coverage/
 pnpm-lock.yaml
 docs/
 plan/
+frontend/next-env.d.ts

@@ -11,10 +11,12 @@ Verified local tool versions (2026-11-28):
 - Python: `3.14.0`
 - Git: `2.49.0.windows.1`
 
-Default local ports:
+Default local ports & infrastructure endpoints:
 - `frontend`: `3000`
 - `backend` (API): `4000`
 - `ml-service`: `8000`
+- `redis`: `127.0.0.1:6379` (host) / `redis:6379` (Docker network `sentinel-net`)
+- `kafka`: `localhost:9094` (host apps via `EXTERNAL` listener) / `kafka:9092` (containers via `PLAINTEXT` listener)
 
 ## backend (api and worker)
 NODE_ENV, PORT, CORS_ORIGINS, SITE_TIMEZONE (IANA, display only), MONGODB_URI, REDIS_URL, KAFKA_BROKERS, JWT_ACCESS_SECRET, JWT_ACCESS_TTL, REFRESH_TTL, COOKIE_DOMAIN, SECRET_BOX_KEY, PINECONE_API_KEY, PINECONE_INDEX_FACE, PINECONE_INDEX_REID, ACTIVE_VECTOR_INDEX, EMBEDDING_DIM, CLOUDINARY_*, BREVO_API_KEY, MAIL_FROM, GOOGLE_*, GITHUB_*, OAUTH_REDIRECT_BASE, WEB_URL, ML_BASE_URL, ML_SERVICE_TOKEN, MEDIAMTX_API_URL, SIGNED_URL_TTL_SEC (300), TURN_URL, TURN_SECRET, OUTBOX_BATCH_SIZE, OUTBOX_MAX_ATTEMPTS, WORKER_CONCURRENCY.

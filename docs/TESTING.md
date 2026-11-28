@@ -15,6 +15,15 @@
 
 Rules: no mocks of our own code; real infra with isolated namespaces; helpers in `support`, real data in `fixtures`; every phase records results here.
 
+## Test isolation scheme
+Every integration test run uses `withTestNamespace()` (`backend/test/support/namespace.ts`) or `test_namespace` (`ml-service/tests/conftest.py`):
+- MongoDB database: `sentinel_test_{runId}`
+- Redis DB index: `15`, key prefix: `t:{runId}:` (teardown scans and deletes only `t:{runId}:*`)
+- Kafka topic prefix: `test.{runId}.`
+- Pinecone namespace: `test`
+- Cloudinary folder: `sentinel/test`
+- Large or sensitive real data stays outside Git (`tests/data/README.md`).
+
 ## ML and verification evaluation protocol
 - Splits: train, validation, calibration, test with disjoint identities (and disjoint cases for learning data), frozen manifest with hashes; recordings include multi-day sessions, a midnight crossing, clothing changes and look-alike pairs.
 - Thresholds are chosen on calibration only; the test set is used once (phase 59).
@@ -34,6 +43,7 @@ Rules: no mocks of our own code; real infra with isolated namespaces; helpers in
 | Phase | Date | Tests run | Result | Notes |
 |---|---|---|---|---|
 | 01 | 2026-11-28 | `pnpm lint`, `pnpm test`, `pnpm build`, health checks on ports 3000/4000/8000 | Passed | 1 test per app (backend, frontend, ml-service); remote CI push BLOCKED (no remote) |
+| 02 | 2026-11-28 | `docker compose up`, `create-topics.sh` x2, Kafka round-trip, `pnpm lint`, `pnpm test` (Redis DB 15 isolation) | Passed | Both containers healthy; 10 topics idempotent; remote CI push BLOCKED (no remote) |
 
 ## Measured metrics (fill only with measured values)
 | Metric | Value | Dataset | Hardware | Command | Date |

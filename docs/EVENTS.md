@@ -1,0 +1,48 @@
+# Events, Queues and Cron
+
+Status: planned. Every integration event carries `schemaVersion`, `eventId`, `ts`. For each event define: name, version, producer, consumer, schema, delivery guarantee, retry, dead-letter handling, idempotency, ordering. Delivery is **at-least-once** (transactional outbox); consumers are idempotent (Redis `SET NX evt:{id}` plus unique indexes). Never assume exactly-once.
+
+## Transactional outbox
+A use case writes its data and an `outbox` row in one Mongo transaction. The relay (worker) claims pending rows, dispatches by type (queue, Kafka, domain event bus), marks them sent, retries with backoff and marks failed after N attempts with an alert.
+
+## Socket events (`/realtime`, Redis adapter, JWT handshake)
+Rooms: `user:{id}`, `role:{role}`, `case:{id}`, `camera:{id}`.
+| Event | Phase |
+|---|---|
+| candidate.created, candidate.updated | 42, 45 |
+| sighting.created, sighting.updated, sighting.trail.changed | 42b, 42c |
+| camera.status, camera.sighting | 27, 42 |
+| journey.updated | 46 |
+| alert.new | 43 |
+| review.completed | 45 |
+| device.pending, device.updated | 21 |
+| case.updated, reference.updated | 30, 34 |
+
+## Kafka topics
+| Topic | Partitions | Key | Producer | Consumer | Retention |
+|---|---|---|---|---|---|
+| frames.raw | 6 | cameraId | sampler | ML pipeline | 10 min (600000 ms) |
+| detections.person | 6 | cameraId | ML | ML | 7 d (604800000 ms) |
+| tracks.updated | 6 | cameraId | ML | ML | 7 d (604800000 ms) |
+| matches.candidate (with optional evidence block, version 1) | 3 | caseId | ML | worker | 7 d (604800000 ms) |
+| candidates.emitted | 3 | caseId | worker | worker | 7 d (604800000 ms) |
+| camera.events | 3 | cameraId | worker | sampler | 7 d (604800000 ms) |
+| audit.events | 1 | none | all | worker | 7 d (604800000 ms) |
+| frames.raw.dlq, tracks.updated.dlq, matches.candidate.dlq | 1 each | - | consumers | operations | 30 d (2592000000 ms) |
+
+## BullMQ queues (processors run in the worker)
+email, enroll-reference, evidence-store, audit-write (concurrency 1), feedback, report-pdf, notification-fanout, watchlist-sync, db-flush, cleanup, stream-provision, trail-sync, journey, dataset-build, reindex. Each extends `BaseProcessor`, is idempotent and retries with backoff.
+
+## Redis pub/sub
+`hardneg:invalidate`, `models:changed`, `thresholds:changed`.
+
+## Cron jobs (extend `BaseScheduledJob`, Redis lock per job, run in the worker)
+| Schedule | Job |
+|---|---|
+| 15 s / 30 s | CCTV readiness poller / offline sweeper |
+| 1 min | db-flush; outbox relay loop |
+| 10 min | needs-human reminders and escalation |
+| hourly | audit verify; device and token expiry |
+| daily | stale and long-open case reminders; reconcile; stats integrity; retention purge; consent expiry; model metrics; shadow report |
+| weekly | training scheduler (fusion and calibration; Re-ID when allowed) |
+| monthly | access review report |

@@ -4,6 +4,11 @@ One entry per phase, newest first. Format: Added, Changed, Removed, Docs updated
 
 ## Unreleased
 
+### Phase 02: Docker infra (Redis, Kafka) and test-data strategy (2026-11-28)
+- Added: `infra/docker-compose.yml` (`redis:7-alpine`, `apache/kafka:3.9.0` KRaft, `sentinel-net`), `infra/scripts/create-topics.sh`, `scripts/infra-topics.mjs`, `scripts/infra-reset.mjs`, `infra:{up,down,topics,reset}` scripts, `backend/test/support/{namespace,redis-test-client}.ts`, `backend/test/integration/namespace-isolation.spec.ts`, `ml-service/tests/{conftest,test_namespace_isolation}.py`, `tests/data/README.md`, and CI `integration` job.
+- Changed: `.gitignore` to ignore `tests/data/**` except `README.md`.
+- Docs updated: `ENVIRONMENT.md`, `RUNBOOK.md`, `EVENTS.md`, `ARCHITECTURE.md`, `TESTING.md`, `PROGRESS.md`, `CHANGELOG.md`.
+
 ### Phase 01: Monorepo and CI pipeline (2026-11-28)
 - Added: root pnpm workspace (`backend`, `backend/apps/*`, `frontend`), `.nvmrc`, `.editorconfig`, `.gitignore`, `.prettierrc.json`, `.prettierignore`, `.dependency-cruiser.cjs`, `commitlint.config.cjs`, `.husky/` hooks, `.github/workflows/ci.yml`, `scripts/run-ml.mjs`, `frontend` (Next.js App Router + Vitest), `backend` (NestJS monorepo `api` + `worker` + `health` module + Vitest + ESLint), `ml-service` (FastAPI + `GET /health` + Ruff + pytest), `contracts/.gitkeep`, `infra/README.md`, and `.env.example` in all three apps.
 - Changed: `backend` restructured from single-app CLI output to `apps/api`, `apps/worker`, `libs/`, `modules/`, `test/`.

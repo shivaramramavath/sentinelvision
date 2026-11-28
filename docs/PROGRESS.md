@@ -4,7 +4,7 @@ Tick a phase only when code, tests, docs and commits are done. Add the final com
 
 ## Part 1: Foundation
 - [ ] Phase 01: Monorepo and CI pipeline (local tasks 1–6 complete on `phase/01-monorepo-ci`; remote CI push/PR BLOCKED: no remote configured)
-- [ ] Phase 02: Docker infra (Redis, Kafka) and test-data strategy
+- [ ] Phase 02: Docker infra (Redis, Kafka) and test-data strategy (local tasks 1–6 complete on `phase/02-docker-infra-test-strategy`; remote CI push/PR BLOCKED: no remote configured)
 - [ ] Phase 03: MongoDB, Pinecone and Cloudinary adapters
 - [ ] Phase 03b: Migrations and index management
 - [ ] Phase 04: NestJS core skeleton

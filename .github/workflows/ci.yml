@@ -90,3 +90,46 @@ jobs:
 
       - name: Test
         run: pytest tests
+
+  integration:
+    name: Integration (Redis & Kafka)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Start Redis and Kafka
+        run: |
+          docker compose -f infra/docker-compose.yml up -d --wait
+          bash infra/scripts/create-topics.sh
+
+      - name: Install Node dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Python dependencies
+        working-directory: ml-service
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Run backend integration tests
+        run: pnpm --filter backend test
+
+      - name: Run ML integration tests
+        working-directory: ml-service
+        run: pytest tests
+
+      - name: Stop infrastructure
+        if: always()
+        run: docker compose -f infra/docker-compose.yml down -v

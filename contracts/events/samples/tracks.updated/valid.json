@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "eventId": "550e8400-e29b-41d4-a716-446655440002",
+  "ts": 1732780800100,
+  "cameraId": "cam-01",
+  "trackId": "trk-100",
+  "frameSeq": 42,
+  "bbox": { "x": 120, "y": 80, "w": 64, "h": 140 },
+  "confidence": 0.93
+}

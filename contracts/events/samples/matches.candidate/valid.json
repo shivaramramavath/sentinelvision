@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "eventId": "550e8400-e29b-41d4-a716-446655440003",
+  "caseId": "case-001",
+  "trackId": "trk-100",
+  "cameraId": "cam-01",
+  "ts": 1732780800200,
+  "scores": { "face": 0.91, "reid": 0.82, "temporal": 0.75, "camera": 0.88 },
+  "probability": 0.89,
+  "band": "high",
+  "modalities": ["face", "reid"],
+  "modelVersion": "fusion-v1"
+}

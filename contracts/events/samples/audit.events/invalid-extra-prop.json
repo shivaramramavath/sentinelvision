@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "eventId": "550e8400-e29b-41d4-a716-446655440006",
+  "ts": 1732780800500,
+  "actorId": "user-1",
+  "action": "CASE_CREATED",
+  "resourceType": "case",
+  "resourceId": "case-001",
+  "unexpectedExtra": true
+}

@@ -205,3 +205,18 @@ jobs:
           pnpm contracts:export
           pnpm contracts:gen
           git diff --exit-code contracts/openapi.json frontend/src/infrastructure/api/generated/schema.d.ts
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install ML dependencies
+        working-directory: ml-service
+        run: python -m pip install -e ".[dev]"
+
+      - name: Run contract tests (API & ML)
+        run: |
+          pnpm --filter backend exec vitest run test/unit/event-contracts.spec.ts
+          pnpm --filter backend exec tsc -p tsconfig.openapi.json --noEmit
+          python -m pytest ml-service/tests/unit/test_event_contracts.py

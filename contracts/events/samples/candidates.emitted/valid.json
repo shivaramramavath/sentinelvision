@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "eventId": "550e8400-e29b-41d4-a716-446655440004",
+  "ts": 1732780800300,
+  "candidateId": "cand-001",
+  "caseId": "case-001",
+  "cameraId": "cam-01",
+  "trackId": "trk-100",
+  "decision": "NEEDS_HUMAN",
+  "probability": 0.72
+}

@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "eventId": "not-a-uuid",
+  "ts": 1732780800400,
+  "cameraId": "cam-01",
+  "eventType": "ONLINE"
+}

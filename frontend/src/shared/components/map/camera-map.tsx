@@ -1,7 +1,7 @@
 'use client';
 
 import 'maplibre-gl/dist/maplibre-gl.css';
-import maplibregl, { type Map as MapLibreMap, Marker } from 'maplibre-gl';
+import { Map as MapLibreMap, type MapMouseEvent, Marker, NavigationControl } from 'maplibre-gl';
 import { useTheme } from 'next-themes';
 import { useEffect, useRef } from 'react';
 import type { MapCamera } from '@/features/cameras/types/camera.types';
@@ -57,14 +57,14 @@ export function CameraMap({
     if (!el) return;
 
     const first = cameras[0];
-    const map = new maplibregl.Map({
+    const map = new MapLibreMap({
       container: el,
       style: getGrayscaleMapStyle(isDark),
       center: first ? [first.lng, first.lat] : [77.5946, 12.9716],
       zoom: first ? 14 : 12,
     });
 
-    map.addControl(new maplibregl.NavigationControl(), 'bottom-right');
+    map.addControl(new NavigationControl(), 'bottom-right');
 
     const attachAll = (): void => {
       fovLayerRef.current.attach(map);
@@ -74,7 +74,7 @@ export function CameraMap({
 
     map.on('load', attachAll);
     map.on('style.load', attachAll);
-    map.on('click', (e) => {
+    map.on('click', (e: MapMouseEvent) => {
       onMapClickRef.current?.({ lat: e.lngLat.lat, lng: e.lngLat.lng });
     });
 
@@ -114,7 +114,7 @@ export function CameraMap({
     }
 
     if (!dragMarkerRef.current) {
-      const marker = new maplibregl.Marker({ draggable: true, color: '#ef4444' })
+      const marker = new Marker({ draggable: true, color: '#ef4444' })
         .setLngLat([draggableCoord.lng, draggableCoord.lat])
         .addTo(map);
       marker.on('dragend', () => {

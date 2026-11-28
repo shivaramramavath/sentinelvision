@@ -17,18 +17,23 @@ export function useMapCameras() {
     const data = payload as { cameraId?: string; to?: CameraStatus; at?: string };
     if (!data.cameraId || !data.to) return;
 
+    let found = false;
     queryClient.setQueryData<MapCamera[]>(['cameras', 'map'], (prev) => {
       if (!prev) return prev;
-      return prev.map((cam) =>
-        cam.id === data.cameraId
-          ? {
-              ...cam,
-              status: data.to!,
-              ...(data.at ? { lastHeartbeatAt: data.at } : {}),
-            }
-          : cam,
-      );
+      return prev.map((cam) => {
+        if (cam.id !== data.cameraId) return cam;
+        found = true;
+        return {
+          ...cam,
+          status: data.to!,
+          ...(data.at ? { lastHeartbeatAt: data.at } : {}),
+        };
+      });
     });
+
+    if (!found) {
+      void queryClient.invalidateQueries({ queryKey: ['cameras'] });
+    }
   });
 
   return useQuery({

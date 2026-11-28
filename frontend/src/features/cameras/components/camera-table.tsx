@@ -1,0 +1,96 @@
+'use client';
+
+import Link from 'next/link';
+import { Trash2 } from 'lucide-react';
+import { Can } from '@/features/auth/components/can';
+import { Badge } from '@/shared/components/ui/badge';
+import { Button } from '@/shared/components/ui/button';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/shared/components/ui/table';
+import { useCameraMutations } from '../hooks/use-cameras';
+import type { MapCamera } from '../types/camera.types';
+import { StatusDot } from './status-dot';
+
+interface CameraTableProps {
+  cameras: MapCamera[];
+}
+
+export function CameraTable({ cameras }: CameraTableProps) {
+  const { deleteCamera } = useCameraMutations();
+
+  if (cameras.length === 0) {
+    return (
+      <div className="rounded-lg border border-border p-8 text-center text-sm text-muted-foreground">
+        No cameras match the current filters.
+      </div>
+    );
+  }
+
+  return (
+    <div className="rounded-lg border border-border">
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead>Name</TableHead>
+            <TableHead>Type</TableHead>
+            <TableHead>Status</TableHead>
+            <TableHead>Last seen</TableHead>
+            <TableHead>Offset</TableHead>
+            <Can permission="cameras:manage">
+              <TableHead className="w-16 text-right">Actions</TableHead>
+            </Can>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {cameras.map((cam) => (
+            <TableRow key={cam.id}>
+              <TableCell className="font-medium">
+                <Link href={`/cameras/${cam.id}`} className="hover:underline">
+                  {cam.name}
+                </Link>
+              </TableCell>
+              <TableCell>
+                <Badge variant={cam.type === 'cctv' ? 'secondary' : 'outline'}>
+                  {cam.type === 'cctv' ? 'CCTV' : 'Mobile'}
+                </Badge>
+              </TableCell>
+              <TableCell>
+                <StatusDot
+                  cameraId={cam.id}
+                  initialStatus={cam.status}
+                  lastHeartbeatAt={cam.lastHeartbeatAt}
+                />
+              </TableCell>
+              <TableCell className="text-xs text-muted-foreground tabular-nums">
+                {cam.lastHeartbeatAt ? new Date(cam.lastHeartbeatAt).toLocaleString() : 'Never'}
+              </TableCell>
+              <TableCell className="text-xs text-muted-foreground tabular-nums">
+                {cam.clockOffsetMs !== undefined ? `${cam.clockOffsetMs} ms` : '—'}
+              </TableCell>
+              <Can permission="cameras:manage">
+                <TableCell className="text-right">
+                  <Button
+                    type="button"
+                    size="icon"
+                    variant="ghost"
+                    aria-label={`Delete ${cam.name}`}
+                    disabled={deleteCamera.isPending}
+                    onClick={() => deleteCamera.mutate(cam.id)}
+                  >
+                    <Trash2 className="h-4 w-4 text-destructive" />
+                  </Button>
+                </TableCell>
+              </Can>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    </div>
+  );
+}

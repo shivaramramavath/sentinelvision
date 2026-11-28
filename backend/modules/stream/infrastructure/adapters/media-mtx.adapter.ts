@@ -31,6 +31,7 @@ export class MediaMtxAdapter implements IStreamServer {
   private readonly logger = new Logger(MediaMtxAdapter.name);
   private readonly apiBaseUrl: string;
   private readonly rtspInternalBase: string;
+  private readonly serviceToken: string;
 
   constructor(
     @Inject(APP_CONFIG) config: AppConfig,
@@ -41,6 +42,7 @@ export class MediaMtxAdapter implements IStreamServer {
       /\/+$/,
       '',
     );
+    this.serviceToken = config.STREAM_SERVICE_TOKEN;
   }
 
   async ensureCameraPaths(input: EnsureCameraPathsInput): Promise<StreamPaths> {
@@ -63,8 +65,9 @@ export class MediaMtxAdapter implements IStreamServer {
       ingestConfig.source = 'publisher';
     }
 
-    const ingestRtspUrl = `${this.rtspInternalBase}/${paths.ingest}`;
-    const aiRtspUrl = `${this.rtspInternalBase}/${paths.ai}`;
+    const tokenQuery = `token=${encodeURIComponent(this.serviceToken)}`;
+    const ingestRtspUrl = `${this.rtspInternalBase}/${paths.ingest}?${tokenQuery}`;
+    const aiRtspUrl = `${this.rtspInternalBase}/${paths.ai}?${tokenQuery}`;
 
     const previewConfig: MediaMtxPathConfig = {
       source: ingestRtspUrl,
@@ -78,9 +81,9 @@ export class MediaMtxAdapter implements IStreamServer {
       record: false,
     };
     ingestConfig.runOnReady =
-      `ffmpeg -hide_banner -loglevel error -i ${ingestRtspUrl} ` +
+      `ffmpeg -hide_banner -loglevel error -rtsp_transport tcp -i "${ingestRtspUrl}" ` +
       `-vf scale=960:540 -r 5 -an -c:v libx264 -preset ultrafast -tune zerolatency ` +
-      `-f rtsp ${aiRtspUrl}`;
+      `-f rtsp -rtsp_transport tcp "${aiRtspUrl}"`;
     ingestConfig.runOnReadyRestart = true;
 
     await this.upsertPath(paths.ingest, ingestConfig);

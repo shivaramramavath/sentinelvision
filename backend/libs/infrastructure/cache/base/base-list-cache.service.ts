@@ -12,7 +12,7 @@ export abstract class BaseListCacheService<
 
   private async getVersion(): Promise<number> {
     const ver = await this.cache.get<number>(CacheKeys.listVer(this.namespace));
-    return typeof ver === 'number' ? ver : 1;
+    return typeof ver === 'number' ? ver : 0;
   }
 
   async getOrLoad(filter: F, loader: () => Promise<T>): Promise<T> {

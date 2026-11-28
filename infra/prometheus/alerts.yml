@@ -1,0 +1,37 @@
+groups:
+  - name: sentinelvision-sla
+    rules:
+      - alert: ApiHighP95Latency
+        expr: histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket[5m])) by (le, route)) > 0.3
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: API p95 latency above 300 ms
+          description: Route {{ $labels.route }} p95 latency exceeded 300 ms for 5 minutes.
+
+      - alert: HighHttp5xxRate
+        expr: sum(rate(http_request_duration_seconds_count{status=~"5.."}[5m])) / clamp_min(sum(rate(http_request_duration_seconds_count[5m])), 1) > 0.05
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: HTTP 5xx error rate above 5%
+
+      - alert: BullQueueBacklog
+        expr: queue_depth > 100
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: BullMQ queue depth exceeds 100
+          description: Queue {{ $labels.queue }} depth is {{ $value }}.
+
+      - alert: KafkaConsumerLagHigh
+        expr: kafka_consumer_lag > 500
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: Kafka consumer lag exceeds 500 messages
+          description: Topic {{ $labels.topic }} group {{ $labels.group }} lag is {{ $value }}.

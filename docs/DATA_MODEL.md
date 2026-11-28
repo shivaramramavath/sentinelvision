@@ -97,8 +97,8 @@ All vectors of a case are deleted when the case closes.
 ### Phase 18: Step-up authentication and profile (built)
 - Redis `stepup:{sid}` (TTL 300 s), `otp:{userId}` (`{ hash, attempts }`, TTL 300 s, max 5 attempts), `otp:cooldown:{userId}` (TTL 60 s), `otp:send:{userId}` (TTL 900 s, max 3). Mongo `users` (`name`, `passwordHash`).
 
-### Phase 19: Audit ledger (hash chain)
-- Mongo `audit_ledger`.
+### Phase 19: Audit ledger (hash chain) (built)
+- Mongo `audit_ledger` (append-only, no update/delete in `IAuditRepository`): `{ seq, type, actorId?, subjectType?, subjectId?, payload, ts, prevHash, hash, hashVersion }`. Indexes: `uq_seq` (`{ seq: 1 }` unique), `idx_type_ts`, `idx_actor_ts`, `idx_subject_ts`. Migration: `20261128-1900-create-audit-ledger-indexes`. Redis: `audit-write` queue only.
 
 ### Phase 20: Camera entity and CRUD
 - Mongo `cameras`. Redis `cache:cameras:camera:{id}`, `cache:cameras:list:*`.

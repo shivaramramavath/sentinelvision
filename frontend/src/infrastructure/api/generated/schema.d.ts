@@ -20,6 +20,38 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v1/admin/audit': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AuditController_search_v1'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/audit/verify': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AuditController_verify_v1'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/v1/auth/forgot-password': {
     parameters: {
       query?: never;
@@ -543,6 +575,70 @@ export interface operations {
     };
     requestBody?: never;
     responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  AuditController_search_v1: {
+    parameters: {
+      query?: {
+        type?:
+          | 'user.registered'
+          | 'user.email.verified'
+          | 'user.password.changed'
+          | 'auth.login.succeeded'
+          | 'auth.login.failed'
+          | 'auth.logged_out'
+          | 'auth.session.evicted'
+          | 'auth.refresh.reuse'
+          | 'auth.step_up.verified'
+          | 'user.role.changed'
+          | 'user.status.changed'
+          | 'user.disabled'
+          | 'user.deleted'
+          | 'camera.created'
+          | 'case.status.changed'
+          | 'evidence.accessed';
+        actorId?: string;
+        subjectType?: string;
+        subjectId?: string;
+        from?: string;
+        to?: string;
+        limit?: number;
+        offset?: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Search append-only audit ledger */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  AuditController_verify_v1: {
+    parameters: {
+      query?: {
+        fromSeq?: number;
+        toSeq?: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Verify audit ledger hash-chain integrity */
       200: {
         headers: {
           [name: string]: unknown;

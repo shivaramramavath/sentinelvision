@@ -33,6 +33,8 @@ export class AuditProcessor
   extends BaseProcessor<AuditWriteJob>
   implements OnModuleInit
 {
+  private cachedTail: { seq: number; hash: string } | null = null;
+
   constructor(
     @Inject(AUDIT_REPOSITORY) private readonly repo: IAuditRepository,
     @Inject(LEDGER_HASHER) private readonly hasher: ILedgerHasher,
@@ -58,9 +60,15 @@ export class AuditProcessor
     const ts = new Date(job.data.ts);
 
     for (let attempt = 1; attempt <= MAX_SEQ_RETRIES; attempt += 1) {
-      const last = await this.repo.last();
-      const seq = last ? last.seq + 1 : 1;
-      const prevHash = last ? last.hash : this.hasher.genesisPrevHash;
+      if (!this.cachedTail) {
+        const last = await this.repo.last();
+        this.cachedTail = last
+          ? { seq: last.seq, hash: last.hash }
+          : { seq: 0, hash: this.hasher.genesisPrevHash };
+      }
+
+      const seq = this.cachedTail.seq + 1;
+      const prevHash = this.cachedTail.hash;
       const payload = job.data.payload ?? {};
 
       const hash = this.hasher.hash(prevHash, {
@@ -98,8 +106,10 @@ export class AuditProcessor
           hash,
           hashVersion: 1,
         });
+        this.cachedTail = { seq, hash };
         return;
       } catch (err) {
+        this.cachedTail = null;
         if (isDuplicateSeqError(err) && attempt < MAX_SEQ_RETRIES) {
           continue;
         }

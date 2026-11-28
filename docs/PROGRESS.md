@@ -29,7 +29,7 @@ Tick a phase only when code, tests, docs and commits are done. Add the final com
 - [x] Phase 16: OAuth sign-in (Google and GitHub) (`BaseOAuthProvider`, `GoogleProvider`, `GithubProvider`, `OAuthStateService`, `OAuthService`, `OAuthController` E2E verified; live Google/GitHub browser sign-in BLOCKED without OAuth client credentials)
 - [x] Phase 17: Frontend auth and protected routes (Next.js `/api/*` proxy rewrites, `AuthService`/`UserService`, memory-only `auth.store`, single-flight 401 refresh, `AuthProvider`, 6 auth pages, `route-access.ts`, `middleware.ts`, `RoleGuard`/`Can`/`/403`, filtered nav, 5-role Playwright E2E verified)
 - [x] Phase 18: Step-up authentication and profile (`StepUpService`, `PasswordStepUpVerifier`/`OtpStepUpVerifier`, `@RequireStepUp()` + `StepUpGuard`, `UsersController` `/users/me*`, `/profile` UI + `StepUpDialog` Axios retry, backend + Playwright E2E verified; live Brevo OTP email send BLOCKED without `BREVO_API_KEY`)
-- [ ] Phase 19: Audit ledger (hash chain)
+- [x] Phase 19: Audit ledger (hash chain) (`AuditRepository` append-only, `LedgerHasher` canonical SHA-256 chain, `AuditProcessor` concurrency-1 writer in `worker`, `AuditListener`, `AuditVerifier`, `GET /admin/audit` + `/verify`, 200-write & tamper E2E verified)
 
 ## Part 4: Cameras and streaming
 - [ ] Phase 20: Camera entity and CRUD

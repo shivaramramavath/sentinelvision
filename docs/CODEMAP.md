@@ -273,11 +273,13 @@ backend/test/e2e/auth-step-up.e2e-spec.ts  frontend/tests/e2e/profile-stepup.spe
 ### Phase 19: Audit ledger (hash chain)
 ```text
 backend/modules/audit/
-  domain/          entities/{audit-entry.entity.ts}  value-objects/  events/  interfaces/{audit-entry-repository.interface.ts}  enums/
-  application/     use-cases/{record-audit.use-case.ts,verify-audit-chain.use-case.ts,search-audit.use-case.ts}  services/  dto/  mappers/{audit-entry.mapper.ts}  validators/  interfaces/
-  infrastructure/  repositories/{audit-entry.repository.ts}  schemas/{audit-entry.schema.ts}  cache/{audit-object-cache.service,audit-list-cache.service,audit-cache.keys,audit-cache.module}.ts  messaging/{publishers/audit.publisher.ts,processors/{audit.processor.ts},contracts/}  audit-queue.module.ts
-  presentation/    controllers/{audit.controller.ts}  guards/  decorators/  dto/
+  domain/{entities/audit-entry.entity.ts,enums/audit-event-type.enum.ts,interfaces/audit-entry-repository.interface.ts}
+  application/services/{audit.service.ts,audit.verifier.ts,ledger.hasher.ts}
+  infrastructure/{repositories/audit-entry.repository.ts,schemas/audit-entry.schema.ts,messaging/{audit-queue.module.ts,contracts/audit.job.ts,listeners/audit.listener.ts,processors/audit.processor.ts}}
+  presentation/{controllers/audit.controller.ts,dto/audit.dto.ts}
   audit.module.ts  audit.tokens.ts
+backend/libs/infrastructure/database/migrations/20261128-1900-create-audit-ledger-indexes.ts
+backend/test/{unit/ledger-hasher.spec.ts,e2e/audit-ledger.e2e-spec.ts}
 ```
 
 ### Phase 20: Camera entity and CRUD

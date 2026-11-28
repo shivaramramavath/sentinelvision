@@ -42,7 +42,7 @@ API `GET /api/v1/health` (liveness) and `GET /api/v1/health/ready` (Mongo, Redis
 | Model load refused | artifact hash | re-register artifact; never bypass |
 | Training skipped | training run reason | check gold label counts and training permission |
 | Login loop | cookie domain, rewrite config, session in Redis | check COOKIE_DOMAIN and proxy |
-| Audit verify fails | first bad seq | investigate; never edit ledger rows |
+| Audit verify fails | `GET /api/v1/admin/audit/verify` (`firstBadSeq`, `reason`) | preserve evidence, investigate DB access around `firstBadSeq`; never edit or delete `audit_ledger` rows |
 | Migration blocked | `lock:migrate` | wait or release after confirming no run |
 
 ## Operations

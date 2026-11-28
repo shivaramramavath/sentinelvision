@@ -91,8 +91,10 @@ Status: planned. Base path `/api/v1`. Roles: super_admin, investigator, reviewer
 - `@RequireStepUp()` + `StepUpGuard` (`403 AUTH_STEP_UP_REQUIRED` when `stepup:{sid}` missing) applied to `PATCH /api/v1/users/:id/role`, `PATCH /api/v1/users/:id/status`, `DELETE /api/v1/users/:id`, and `POST /api/v1/users/me/password`.
 - `PATCH /api/v1/users/me` (`UpdateProfileDto`), `POST /api/v1/users/me/password` (`ChangePasswordDto`, revokes other sessions while keeping current `sid`). Web: `/profile`.
 
-### Phase 19: Audit ledger (hash chain)
-- API: `GET /admin/audit`, `GET /admin/audit/verify`. Queue: `audit-write`.
+### Phase 19: Audit ledger (hash chain) (built)
+- `GET /api/v1/admin/audit`: Bearer + `super_admin` + `audit:read`; filters by `type`, `actorId`, `subjectType`, `subjectId`, `from`, `to`, `limit`, `offset`.
+- `GET /api/v1/admin/audit/verify`: Bearer + `super_admin` + `audit:read`; optional `fromSeq`, `toSeq`; streams entries and returns `{ ok, checked, firstBadSeq?, reason? }`.
+- Queue: `audit-write` (serialized `concurrency: 1` in `worker` via `AuditQueueModule` -> `AuditProcessor`).
 
 ### Phase 20: Camera entity and CRUD
 - API: `GET/POST /cameras`, `GET/PATCH/DELETE /cameras/:id`, `GET /cameras/map`, `POST /cameras/:id/reveal-rtsp`.

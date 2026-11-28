@@ -4,6 +4,10 @@ One entry per phase, newest first. Format: Added, Changed, Removed, Docs updated
 
 ## Unreleased
 
+### Phase 19: Audit ledger (hash chain) (2026-11-28)
+- Added: append-only `AuditEntry` schema + migration `20261128-1900-create-audit-ledger-indexes` + `AuditRepository` (no update/delete), `LedgerHasher` (`SHA256(prevHash|canonicalJson|ts)` with 64-zero genesis), `AuditService` (`audit-write` enqueue) + `AuditProcessor` (`concurrency: 1` in `AuditQueueModule` / `WorkerModule`), `AuditListener` + `AuditEventType` catalogue, `AuditVerifier`, `AuditController` (`GET /admin/audit`, `GET /admin/audit/verify` with `audit:read`), `ledger-hasher.spec.ts`, and `audit-ledger.e2e-spec.ts`.
+- Docs updated: `DATA_MODEL.md`, `EVENTS.md`, `API.md`, `CODEMAP.md`, `FEATURES.md`, `RUNBOOK.md`, `PROGRESS.md`, `CHANGELOG.md`, `TESTING.md`.
+
 ### Phase 18: Step-up authentication and profile (2026-11-28)
 - Added: `IStepUpVerifier` / `PasswordStepUpVerifier` / `OtpStepUpVerifier`, `StepUpService` (`stepup:{sid}` 300s, `otp:{userId}` hashed + 5 attempts, 60s cooldown, 3/15m send limit), `StepUpController` (`POST /auth/step-up`, `POST /auth/step-up/otp`), `@RequireStepUp()` + `StepUpGuard` (`403 AUTH_STEP_UP_REQUIRED`), `UsersController` (`PATCH /users/me`, `POST /users/me/password` keeping current `sid`), `step-up-otp` mail template, `/profile` UI (`ProfileForm`, `PasswordForm`, `SessionsTable`), `StepUpDialog` + Axios `AUTH_STEP_UP_REQUIRED` retry, and `auth-step-up.e2e-spec.ts` + `profile-stepup.spec.ts`.
 - Docs updated: `API.md`, `SECURITY.md`, `DATA_MODEL.md`, `CODEMAP.md`, `FEATURES.md`, `PROGRESS.md`, `CHANGELOG.md`, `TESTING.md`.

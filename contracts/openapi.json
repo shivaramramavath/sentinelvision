@@ -222,6 +222,142 @@
         "tags": ["Metrics"]
       }
     },
+    "/api/v1/admin/audit": {
+      "get": {
+        "operationId": "AuditController_search_v1",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "type",
+            "required": false,
+            "schema": {
+              "enum": [
+                "user.registered",
+                "user.email.verified",
+                "user.password.changed",
+                "auth.login.succeeded",
+                "auth.login.failed",
+                "auth.logged_out",
+                "auth.session.evicted",
+                "auth.refresh.reuse",
+                "auth.step_up.verified",
+                "user.role.changed",
+                "user.status.changed",
+                "user.disabled",
+                "user.deleted",
+                "camera.created",
+                "case.status.changed",
+                "evidence.accessed"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "actorId",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "subjectType",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "subjectId",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "from",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "to",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Search append-only audit ledger"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": ["Audit"]
+      }
+    },
+    "/api/v1/admin/audit/verify": {
+      "get": {
+        "operationId": "AuditController_verify_v1",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "fromSeq",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "toSeq",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verify audit ledger hash-chain integrity"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": ["Audit"]
+      }
+    },
     "/api/v1/auth/forgot-password": {
       "post": {
         "operationId": "AuthController_forgotPassword_v1",

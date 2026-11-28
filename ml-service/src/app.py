@@ -7,11 +7,13 @@ from fastapi import FastAPI
 
 from src.api.middleware.request_id import RequestIdMiddleware
 from src.api.routes.health import router as health_router
+from src.api.routes.models import router as models_router
 from src.config.settings import get_settings
 from src.core.exceptions.errors import register_exception_handlers
 from src.infrastructure.logging.logger import configure_logging
 from src.infrastructure.pinecone.client import create_pinecone_client
 from src.infrastructure.redis.client import create_redis_client
+from src.models.registry.model_registry import ModelRegistry
 
 
 @asynccontextmanager
@@ -28,9 +30,11 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 def create_app() -> FastAPI:
     configure_logging()
     app = FastAPI(title="SentinelVision ML Service", version="0.1.0", lifespan=lifespan)
+    app.state.model_registry = ModelRegistry()
     app.add_middleware(RequestIdMiddleware)
     register_exception_handlers(app)
     app.include_router(health_router)
+    app.include_router(models_router)
     return app
 
 

@@ -16,6 +16,7 @@ import { DenyByDefaultGuard } from '../../../modules/rbac/presentation/guards/de
 import { PermissionsGuard } from '../../../modules/rbac/presentation/guards/permissions.guard.js';
 import { RolesGuard } from '../../../modules/rbac/presentation/guards/roles.guard.js';
 import { RbacModule } from '../../../modules/rbac/rbac.module.js';
+import { RealtimeModule } from '../../../modules/realtime/realtime.module.js';
 import { UsersModule } from '../../../modules/users/users.module.js';
 import { RequestIdMiddleware } from '../../../libs/common/middleware/request-id.middleware.js';
 import { TimeService } from '../../../libs/common/time/time.service.js';
@@ -23,6 +24,7 @@ import { ConfigurationModule } from '../../../libs/configuration/configuration.m
 import { DatabaseModule } from '../../../libs/infrastructure/database/database.module.js';
 import { CacheModule } from '../../../libs/infrastructure/cache/cache.module.js';
 import { RedisModule } from '../../../libs/infrastructure/redis/redis.module.js';
+import { WebsocketModule } from '../../../libs/infrastructure/websocket/websocket.module.js';
 import { VectorModule } from '../../../libs/infrastructure/external/vector/vector.module.js';
 import { StorageModule } from '../../../libs/infrastructure/storage/storage.module.js';
 import { ConnectionsStatusService } from '../../../libs/observability/health/connections-status.service.js';
@@ -36,6 +38,7 @@ import { LoggingModule } from '../../../libs/observability/logging/logging.modul
     LoggingModule,
     DatabaseModule,
     RedisModule,
+    WebsocketModule,
     CacheModule,
     VectorModule,
     StorageModule,
@@ -47,6 +50,7 @@ import { LoggingModule } from '../../../libs/observability/logging/logging.modul
     AuditModule,
     CamerasModule,
     DevicesModule,
+    RealtimeModule,
   ],
   providers: [
     TimeService,

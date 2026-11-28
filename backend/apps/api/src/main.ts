@@ -6,6 +6,7 @@ import { NestFactory } from '@nestjs/core';
 import { Logger } from 'nestjs-pino';
 import { APP_CONFIG } from '../../../libs/configuration/configuration.module.js';
 import type { AppConfig } from '../../../libs/configuration/env.schema.js';
+import { RedisIoAdapter } from '../../../libs/infrastructure/websocket/index.js';
 import { ApiModule } from './api.module.js';
 import { configureApp } from './bootstrap/app.bootstrap.js';
 import { configureSecurity } from './bootstrap/security.bootstrap.js';
@@ -21,6 +22,11 @@ async function bootstrap(): Promise<void> {
   configureApp(app);
   configureValidation(app);
   configureSwagger(app, config);
+
+  const redisIoAdapter = new RedisIoAdapter(app, config);
+  await redisIoAdapter.connectToRedis();
+  app.useWebSocketAdapter(redisIoAdapter);
+
   await app.listen(config.PORT);
 }
 

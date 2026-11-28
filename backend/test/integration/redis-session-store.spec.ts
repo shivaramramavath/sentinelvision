@@ -33,6 +33,7 @@ describe('RedisSessionStore (real Redis)', () => {
       sid: 'sid-1',
       family: 'fam-1',
       refreshHash: 'hash-1',
+      deviceLabel: 'Chrome on Windows',
       ip: '127.0.0.1',
       userAgent: 'vitest',
       createdAt: Date.now(),

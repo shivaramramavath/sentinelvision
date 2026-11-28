@@ -4,6 +4,10 @@ One entry per phase, newest first. Format: Added, Changed, Removed, Docs updated
 
 ## Unreleased
 
+### Phase 14: Session management and reuse detection (2026-11-28)
+- Added: `parseDeviceLabel`, `ISessionLimitStrategy` / `RoleSessionLimitStrategy` (`super_admin: 3`, `investigator: 3`, `reviewer: 3`, `viewer: 5`, `mobile_operator: 1`), `SessionsController` (`GET /auth/sessions`, `DELETE /auth/sessions/:sid`, `DELETE /auth/sessions`), refresh reuse detection (`rt_prev:{hash}` -> `revokeAll` + `401 AUTH_REFRESH_REUSE`), `SessionEvicted` / `RefreshReuseDetected` / `UserDisabled` events, `SessionRevocationListeners`, regenerated OpenAPI/client, and `auth-sessions.e2e-spec.ts`.
+- Docs updated: `API.md`, `FEATURES.md`, `TESTING.md`, `PROGRESS.md`, `CHANGELOG.md`.
+
 ### Phase 13: Login, access token and refresh token (2026-11-28)
 - Added: `ITokenService` / `JwtTokenService` (15m JWT access tokens), `ISessionStore` / `RedisSessionStore` (`session:{userId}:{sid}` + `sessions:{userId}` + `rt:{hash}`), `ILoginThrottle` / `LoginThrottleService` (5-failure/15m lock), `AuthService` (`login`, `refresh`, `logout`, `me`), `JwtAuthGuard` (global `APP_GUARD` with `@Public()` and `@CurrentUser()`), `cookie-parser`, `LoginSucceeded`/`LoginFailed`/`LoggedOut` events, regenerated OpenAPI/client, and unit/integration/E2E tests.
 - Docs updated: `API.md`, `FEATURES.md`, `ENVIRONMENT.md`, `TESTING.md`, `PROGRESS.md`, `CHANGELOG.md`.

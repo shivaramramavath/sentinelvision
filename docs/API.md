@@ -67,8 +67,10 @@ Status: planned. Base path `/api/v1`. Roles: super_admin, investigator, reviewer
 - `POST /api/v1/auth/logout` (`200`, Bearer-protected, deletes Redis session & clears `sv_rt` cookie).
 - `GET /api/v1/auth/me` (`200`, Bearer-protected, returns `UserDto` without hashes).
 
-### Phase 14: Session management and reuse detection
-- API: `GET /auth/sessions`, `DELETE /auth/sessions/:sid`, `DELETE /auth/sessions`.
+### Phase 14: Session management and reuse detection (built)
+- `GET /api/v1/auth/sessions` (`200`, Bearer-protected, returns `SessionDto[]` with `deviceLabel`, `ip`, `createdAt`, `lastUsedAt`, `current`).
+- `DELETE /api/v1/auth/sessions/:sid` (`200`, owner-only, revokes one session).
+- `DELETE /api/v1/auth/sessions` (`200`, revokes all except current unless `?includeCurrent=true`).
 
 ### Phase 15: Roles, permissions and four-eyes guard
 - API: `GET /users`, `GET /users/:id`, `PATCH /users/:id/role`, `PATCH /users/:id/status`, `DELETE /users/:id`, `GET /auth/permissions`. CLI: `create-admin`.

@@ -24,7 +24,7 @@ Tick a phase only when code, tests, docs and commits are done. Add the final com
 ## Part 3: Auth and access
 - [x] Phase 12: Registration, email verification and password reset (Mongo/Redis/BullMQ auth E2E + unit/integration verified; live Brevo email send BLOCKED without `BREVO_API_KEY`)
 - [x] Phase 13: Login, access token and refresh token (JWT + Redis session store + rotation + throttle + global `JwtAuthGuard` E2E verified)
-- [ ] Phase 14: Session management and reuse detection
+- [x] Phase 14: Session management and reuse detection (device labels, revoke one/all, per-role limits, `rt_prev:` reuse detection, event listeners E2E verified)
 - [ ] Phase 15: Roles, permissions and four-eyes guard
 - [ ] Phase 16: OAuth sign-in (Google and GitHub)
 - [ ] Phase 17: Frontend auth and protected routes

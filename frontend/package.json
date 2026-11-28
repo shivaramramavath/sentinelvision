@@ -9,7 +9,8 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "new-segment": "node scripts/new-segment.ts"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.108.4",

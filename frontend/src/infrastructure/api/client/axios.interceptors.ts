@@ -1,4 +1,10 @@
 import type { AxiosError, AxiosInstance, AxiosResponse, InternalAxiosRequestConfig } from 'axios';
+import {
+  applyAuthSession,
+  clearAuthSession,
+  getAccessToken,
+} from '@/features/auth/stores/auth.store';
+import type { AuthSessionResult } from '@/features/auth/types/auth.types';
 import { ApiError } from '../errors/api-error';
 
 function createHex(bytes: number): string {
@@ -30,6 +36,56 @@ interface EnvelopeBody<T = unknown> {
   };
 }
 
+interface RetryableRequestConfig extends InternalAxiosRequestConfig {
+  _retry?: boolean;
+}
+
+const AUTH_SKIP_REFRESH_PATHS = ['/auth/login', '/auth/refresh', '/auth/register'];
+
+let refreshPromise: Promise<string | null> | null = null;
+
+function toApiError(error: AxiosError<EnvelopeBody>): ApiError {
+  if (!error.response) {
+    return new ApiError(0, 'NETWORK_ERROR', error.message || 'Network request failed');
+  }
+  const status = error.response.status;
+  const body = error.response.data;
+  if (body?.error) {
+    return new ApiError(
+      status,
+      body.error.code,
+      body.error.message,
+      body.error.details,
+      body.meta?.requestId,
+    );
+  }
+  return new ApiError(status, `HTTP_${status}`, error.message || 'Request failed');
+}
+
+async function runSingleFlightRefresh(instance: AxiosInstance): Promise<string | null> {
+  if (!refreshPromise) {
+    refreshPromise = instance
+      .post<AuthSessionResult>('/auth/refresh')
+      .then((res) => {
+        const session = res.data;
+        if (session?.accessToken && session?.user) {
+          applyAuthSession(session.accessToken, session.user);
+          return session.accessToken;
+        }
+        clearAuthSession();
+        return null;
+      })
+      .catch(() => {
+        clearAuthSession();
+        return null;
+      })
+      .finally(() => {
+        refreshPromise = null;
+      });
+  }
+  return refreshPromise;
+}
+
 export function attachEnvelopeInterceptors(instance: AxiosInstance): void {
   instance.interceptors.request.use((config: InternalAxiosRequestConfig) => {
     if (!config.headers.has('x-request-id')) {
@@ -37,6 +93,10 @@ export function attachEnvelopeInterceptors(instance: AxiosInstance): void {
     }
     if (!config.headers.has('traceparent')) {
       config.headers.set('traceparent', `00-${createHex(16)}-${createHex(8)}-01`);
+    }
+    const token = getAccessToken();
+    if (token && !config.headers.has('Authorization')) {
+      config.headers.set('Authorization', `Bearer ${token}`);
     }
     return config;
   });
@@ -58,30 +118,22 @@ export function attachEnvelopeInterceptors(instance: AxiosInstance): void {
       }
       return response;
     },
-    (error: AxiosError<EnvelopeBody>) => {
-      if (!error.response) {
-        return Promise.reject(
-          new ApiError(0, 'NETWORK_ERROR', error.message || 'Network request failed'),
-        );
+    async (error: AxiosError<EnvelopeBody>) => {
+      const original = error.config as RetryableRequestConfig | undefined;
+      const status = error.response?.status;
+      const url = original?.url ?? '';
+      const skipRefresh = AUTH_SKIP_REFRESH_PATHS.some((p) => url.includes(p));
+
+      if (status === 401 && original && !original._retry && !skipRefresh) {
+        original._retry = true;
+        const nextToken = await runSingleFlightRefresh(instance);
+        if (nextToken) {
+          original.headers.set('Authorization', `Bearer ${nextToken}`);
+          return instance.request(original);
+        }
       }
 
-      const status = error.response.status;
-      const body = error.response.data;
-      if (body?.error) {
-        return Promise.reject(
-          new ApiError(
-            status,
-            body.error.code,
-            body.error.message,
-            body.error.details,
-            body.meta?.requestId,
-          ),
-        );
-      }
-
-      return Promise.reject(
-        new ApiError(status, `HTTP_${status}`, error.message || 'Request failed'),
-      );
+      return Promise.reject(toApiError(error));
     },
   );
 }

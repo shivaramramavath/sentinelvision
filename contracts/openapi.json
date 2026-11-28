@@ -334,6 +334,73 @@
         "tags": ["Auth"]
       }
     },
+    "/api/v1/auth/sessions": {
+      "delete": {
+        "operationId": "SessionsController_revokeAll_v1",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "includeCurrent",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": ["Auth Sessions"]
+      },
+      "get": {
+        "operationId": "SessionsController_list_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "List active sessions for current user"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": ["Auth Sessions"]
+      }
+    },
+    "/api/v1/auth/sessions/{sid}": {
+      "delete": {
+        "operationId": "SessionsController_revokeOne_v1",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sid",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": ["Auth Sessions"]
+      }
+    },
     "/api/v1/auth/verify-email": {
       "post": {
         "operationId": "AuthController_verifyEmail_v1",

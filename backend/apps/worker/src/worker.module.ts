@@ -10,6 +10,7 @@ import { LoggingModule } from '../../../libs/observability/logging/logging.modul
 import { AuditQueueModule } from '../../../modules/audit/infrastructure/messaging/audit-queue.module.js';
 import { EmailProcessor } from '../../../modules/mail/infrastructure/messaging/processors/email.processor.js';
 import { MailModule } from '../../../modules/mail/mail.module.js';
+import { StreamQueueModule } from '../../../modules/stream/infrastructure/messaging/stream-queue.module.js';
 
 @Module({
   imports: [
@@ -23,6 +24,7 @@ import { MailModule } from '../../../modules/mail/mail.module.js';
     OutboxRelayModule,
     MailModule,
     AuditQueueModule,
+    StreamQueueModule,
   ],
   providers: [EmailProcessor],
 })

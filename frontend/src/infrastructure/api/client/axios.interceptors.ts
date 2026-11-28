@@ -42,7 +42,13 @@ interface RetryableRequestConfig extends InternalAxiosRequestConfig {
   _stepUpRetry?: boolean;
 }
 
-const AUTH_SKIP_REFRESH_PATHS = ['/auth/login', '/auth/refresh', '/auth/register'];
+const AUTH_SKIP_REFRESH_PATHS = [
+  '/auth/login',
+  '/auth/refresh',
+  '/auth/register',
+  '/auth/mobile/login',
+  '/auth/mobile/register',
+];
 
 let refreshPromise: Promise<string | null> | null = null;
 

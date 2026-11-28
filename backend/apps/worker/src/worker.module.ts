@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { EventEmitterModule } from '@nestjs/event-emitter';
 import { ConfigurationModule } from '../../../libs/configuration/configuration.module.js';
 import { CacheModule } from '../../../libs/infrastructure/cache/cache.module.js';
 import { DatabaseModule } from '../../../libs/infrastructure/database/database.module.js';
@@ -14,6 +15,7 @@ import { StreamQueueModule } from '../../../modules/stream/infrastructure/messag
 
 @Module({
   imports: [
+    EventEmitterModule.forRoot(),
     ConfigurationModule,
     LoggingModule,
     DatabaseModule,

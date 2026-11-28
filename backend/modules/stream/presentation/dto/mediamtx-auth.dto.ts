@@ -35,4 +35,9 @@ export class MediaMtxAuthRequestDto {
   @IsOptional()
   @IsString()
   query?: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  id?: string;
 }

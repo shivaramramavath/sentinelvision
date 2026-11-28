@@ -31,6 +31,7 @@ import { OAuthController } from './presentation/controllers/oauth.controller.js'
 import { SessionsController } from './presentation/controllers/sessions.controller.js';
 import { StepUpController } from './presentation/controllers/step-up.controller.js';
 import { JwtAuthGuard } from './presentation/guards/jwt-auth.guard.js';
+import { StepUpGuard } from './presentation/guards/step-up.guard.js';
 
 @Module({
   imports: [UsersModule, MailModule],
@@ -59,6 +60,7 @@ import { JwtAuthGuard } from './presentation/guards/jwt-auth.guard.js';
     OAuthStateService,
     OAuthService,
     JwtAuthGuard,
+    StepUpGuard,
     SessionRevocationListeners,
   ],
   exports: [
@@ -71,6 +73,7 @@ import { JwtAuthGuard } from './presentation/guards/jwt-auth.guard.js';
     AuthService,
     StepUpService,
     JwtAuthGuard,
+    StepUpGuard,
   ],
 })
 export class AuthModule {}

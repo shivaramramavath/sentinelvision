@@ -13,6 +13,7 @@ import { ApiBearerAuth, ApiProperty, ApiTags } from '@nestjs/swagger';
 import { IsEnum, IsOptional, IsString } from 'class-validator';
 import type { AccessClaims } from '../../../auth/domain/interfaces/token-service.interface.js';
 import { CurrentUser } from '../../../auth/presentation/decorators/current-user.decorator.js';
+import { RequireStepUp } from '../../../auth/presentation/decorators/require-step-up.decorator.js';
 import { Permission } from '../../../rbac/domain/enums/permissions.enum.js';
 import {
   Permissions,
@@ -82,6 +83,7 @@ export class UsersAdminController {
     return this.usersService.getUserDtoOrThrow(id);
   }
 
+  @RequireStepUp()
   @Patch(':id/role')
   async updateRole(
     @CurrentUser() actor: AccessClaims,
@@ -91,6 +93,7 @@ export class UsersAdminController {
     return this.usersService.updateRole(actor.sub, id, dto.role);
   }
 
+  @RequireStepUp()
   @Patch(':id/status')
   async updateStatus(
     @CurrentUser() actor: AccessClaims,
@@ -100,6 +103,7 @@ export class UsersAdminController {
     return this.usersService.updateStatus(actor.sub, id, dto.status);
   }
 
+  @RequireStepUp()
   @Delete(':id')
   @HttpCode(HttpStatus.OK)
   async remove(

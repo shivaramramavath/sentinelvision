@@ -7,6 +7,7 @@ import { APP_GUARD } from '@nestjs/core';
 import { EventEmitterModule } from '@nestjs/event-emitter';
 import { AuthModule } from '../../../modules/auth/auth.module.js';
 import { JwtAuthGuard } from '../../../modules/auth/presentation/guards/jwt-auth.guard.js';
+import { StepUpGuard } from '../../../modules/auth/presentation/guards/step-up.guard.js';
 import { MailModule } from '../../../modules/mail/mail.module.js';
 import { DenyByDefaultGuard } from '../../../modules/rbac/presentation/guards/deny-by-default.guard.js';
 import { PermissionsGuard } from '../../../modules/rbac/presentation/guards/permissions.guard.js';
@@ -48,6 +49,7 @@ import { LoggingModule } from '../../../libs/observability/logging/logging.modul
     { provide: APP_GUARD, useClass: DenyByDefaultGuard },
     { provide: APP_GUARD, useClass: RolesGuard },
     { provide: APP_GUARD, useClass: PermissionsGuard },
+    { provide: APP_GUARD, useClass: StepUpGuard },
   ],
   exports: [TimeService, ConnectionsStatusService],
 })

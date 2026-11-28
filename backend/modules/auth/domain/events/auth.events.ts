@@ -40,6 +40,7 @@ export class PasswordChanged {
   constructor(
     public readonly userId: string,
     public readonly email: string,
+    public readonly keepSid?: string,
   ) {
     this.occurredAt = new Date();
     Object.freeze(this);

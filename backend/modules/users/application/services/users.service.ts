@@ -108,6 +108,16 @@ export class UsersService extends BaseService {
     return this.userRepository.updatePasswordHash(id, passwordHash, ctx);
   }
 
+  async updateName(id: string, name: string): Promise<UserDto> {
+    const updated = await this.userRepository.update(id, {
+      name: name.trim(),
+    });
+    if (!updated) {
+      throw new AppException('USER_NOT_FOUND', 'User not found', 404);
+    }
+    return this.userMapper.toDto(updated);
+  }
+
   async listUsers(
     query: ListUsersQuery,
   ): Promise<{ items: UserDto[]; total: number }> {

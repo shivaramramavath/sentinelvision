@@ -16,7 +16,7 @@ export class SessionRevocationListeners {
 
   @OnEvent(AUTH_EVENTS.PasswordChanged)
   async onPasswordChanged(event: PasswordChanged): Promise<void> {
-    await this.sessionStore.revokeAll(event.userId);
+    await this.sessionStore.revokeAll(event.userId, event.keepSid);
   }
 
   @OnEvent(AUTH_EVENTS.UserDisabled)

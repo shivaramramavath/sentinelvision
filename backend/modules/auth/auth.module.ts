@@ -1,4 +1,4 @@
-import { Module } from '@nestjs/common';
+import { Module, forwardRef } from '@nestjs/common';
 import { MailModule } from '../mail/mail.module.js';
 import { UsersModule } from '../users/users.module.js';
 import { AuthRegistrationService } from './application/services/auth-registration.service.js';
@@ -34,7 +34,7 @@ import { JwtAuthGuard } from './presentation/guards/jwt-auth.guard.js';
 import { StepUpGuard } from './presentation/guards/step-up.guard.js';
 
 @Module({
-  imports: [UsersModule, MailModule],
+  imports: [forwardRef(() => UsersModule), MailModule],
   controllers: [
     AuthController,
     SessionsController,

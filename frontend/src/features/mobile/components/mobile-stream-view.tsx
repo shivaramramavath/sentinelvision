@@ -2,8 +2,12 @@
 
 import { useAuth } from '@/features/auth/hooks/use-auth';
 import { Button } from '@/shared/components/ui/button';
+import { useBattery } from '../hooks/use-battery';
 import { usePublisher } from '../hooks/use-publisher';
+import { useWakeLock } from '../hooks/use-wake-lock';
 import { CameraPreview } from './camera-preview';
+import { ConnectionBanner } from './connection-banner';
+import { InstallPrompt } from './install-prompt';
 import { StreamControls } from './stream-controls';
 import { StreamStatus } from './stream-status';
 
@@ -18,11 +22,20 @@ export function MobileStreamView() {
     permissionDenied,
     errorMessage,
     elapsedSec,
+    isOffline,
+    reconnectAttempt,
+    dataSaver,
+    setDataSaver,
+    weakSignal,
     stats,
     start,
     stop,
     switchCamera,
   } = usePublisher();
+
+  const isStreaming = state === 'live' || state === 'connecting' || state === 'reconnecting';
+  const { backgroundWarning, dismissBackgroundWarning } = useWakeLock(isStreaming);
+  const { levelPct, lowBattery } = useBattery();
 
   if (state === 'revoked') {
     return (
@@ -71,22 +84,35 @@ export function MobileStreamView() {
       <div className="relative flex-1 overflow-hidden">
         <CameraPreview stream={localStream} />
 
-        <div className="absolute inset-x-0 top-0">
+        <div className="absolute inset-x-0 top-0 space-y-1">
           <StreamStatus state={state} elapsedSec={elapsedSec} />
+          <ConnectionBanner
+            state={state}
+            isOffline={isOffline}
+            reconnectAttempt={reconnectAttempt}
+            weakSignal={weakSignal}
+            backgroundWarning={backgroundWarning}
+            onDismissBackgroundWarning={dismissBackgroundWarning}
+            lowBattery={lowBattery}
+            batteryPct={levelPct}
+          />
         </div>
 
         {errorMessage ? (
-          <div className="absolute inset-x-4 top-16 rounded-md bg-rose-950/90 px-3 py-2 text-center text-xs text-rose-100">
+          <div className="absolute inset-x-4 top-28 rounded-md bg-rose-950/90 px-3 py-2 text-center text-xs text-rose-100">
             {errorMessage}
           </div>
         ) : null}
 
         <div className="absolute inset-x-0 bottom-0">
+          <InstallPrompt />
           <StreamControls
             state={state}
             stats={stats}
             facingMode={facingMode}
             quality={quality}
+            dataSaver={dataSaver}
+            onDataSaverChange={setDataSaver}
             onQualityChange={setQuality}
             onSwitchCamera={() => {
               void switchCamera();

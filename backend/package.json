@@ -17,6 +17,9 @@
     "start:prod": "node dist/apps/api/apps/api/src/main.js",
     "lint": "eslint \"apps/**/*.ts\" \"libs/**/*.ts\" \"modules/**/*.ts\" \"test/**/*.ts\"",
     "infra:pinecone": "tsc -p tsconfig.scripts.json && node dist/scripts/scripts/pinecone-setup.js",
+    "migrate:up": "tsc -p tsconfig.scripts.json && node dist/scripts/scripts/migrate.js up",
+    "migrate:down": "tsc -p tsconfig.scripts.json && node dist/scripts/scripts/migrate.js down",
+    "migrate:status": "tsc -p tsconfig.scripts.json && node dist/scripts/scripts/migrate.js status",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -34,6 +37,7 @@
     "mongoose": "^9.13.1",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.1",
+    "umzug": "^3.8.3",
     "zod": "^4.6.7"
   },
   "devDependencies": {

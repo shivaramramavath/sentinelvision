@@ -5,5 +5,5 @@
     "outDir": "./dist/scripts",
     "rootDir": "."
   },
-  "include": ["scripts/**/*", "libs/configuration/**/*"]
+  "include": ["scripts/**/*", "libs/**/*"]
 }

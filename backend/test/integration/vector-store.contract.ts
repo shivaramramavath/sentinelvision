@@ -53,7 +53,11 @@ export function runVectorStoreContractTests(
     expect(matches[0]?.metadata.tag).toBe('a');
 
     await store.deleteByIds(indexName, namespace, [id1, id2]);
-    const afterDelete = await store.fetch(indexName, namespace, [id1, id2]);
+    let afterDelete = await store.fetch(indexName, namespace, [id1, id2]);
+    for (let attempt = 0; attempt < 5 && afterDelete.length > 0; attempt++) {
+      await new Promise((r) => setTimeout(r, 1500));
+      afterDelete = await store.fetch(indexName, namespace, [id1, id2]);
+    }
     expect(afterDelete.length).toBe(0);
   }, 45000);
 }

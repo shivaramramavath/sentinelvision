@@ -16,8 +16,10 @@ Status: planned. Base path `/api/v1`. Roles: super_admin, investigator, reviewer
 ### Phase 03b: Migrations and index management
 - None. CLI: `migrate:up`, `migrate:down`, `migrate:status`, `migrate:drift`.
 
-### Phase 04: NestJS core skeleton
-- API: `GET /api/v1/health`, `GET /api/v1/health/ready`, `GET /api/docs` (non-production).
+### Phase 04: NestJS core skeleton (built)
+- `GET /api/v1/health`: public liveness probe (`{ data: { status: 'ok', service: 'api', time }, error: null, meta: { requestId } }`).
+- `GET /api/v1/health/ready`: public readiness probe aggregating Mongo, Redis, Kafka, Pinecone, Cloudinary (cached 2s; returns 503 `HEALTH_NOT_READY` on failure).
+- `GET /api/docs` & `GET /api/docs-json`: Swagger UI & OpenAPI JSON (non-production only, bearer auth scheme).
 
 ### Phase 05: Redis cache and BullMQ foundation
 - None.

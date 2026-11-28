@@ -20,7 +20,7 @@ pnpm dev
 ```
 
 ## Health
-API `GET /api/v1/health/ready`; ML `GET /ready` and `GET /models`; Grafana dashboards; Bull Board (admin); outbox metrics (pending count and age of oldest pending message).
+API `GET /api/v1/health` (liveness) and `GET /api/v1/health/ready` (Mongo, Redis, Kafka, Pinecone, Cloudinary; cached 2s, 503 if degraded); Swagger `/api/docs` (non-production); ML `GET /ready` and `GET /models`; Grafana dashboards; Bull Board (admin); outbox metrics (pending count and age of oldest pending message).
 
 ## Common problems
 | Symptom | Check | Fix |

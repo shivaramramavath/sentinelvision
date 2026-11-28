@@ -4,6 +4,10 @@ One entry per phase, newest first. Format: Added, Changed, Removed, Docs updated
 
 ## Unreleased
 
+### Phase 04: NestJS core skeleton (2026-11-28)
+- Added: `/api` global prefix + URI versioning `v1`, `helmet` + CORS allowlist, `nestjs-pino` structured logging with secret redaction + `RequestIdMiddleware` + `RequestContext`, `AppException` + `AllExceptionsFilter` + `ResponseInterceptor` + `@RawResponse()`, global `ValidationPipe` (`details.fields`), `@nestjs/terminus` `/api/v1/health` and `/api/v1/health/ready` (5 probes + 2s cache), `KafkaAdminService`, `@nestjs/swagger` at `/api/docs` (non-prod), `enableShutdownHooks()`, and 18 e2e tests.
+- Docs updated: `API.md`, `ENVIRONMENT.md`, `RUNBOOK.md`, `TESTING.md`, `PROGRESS.md`, `CHANGELOG.md`.
+
 ### Phase 03b: Migrations and index management (2026-11-28)
 - Added: `umzug`-based `MongoMigrationRunner` (`IMigrationRunner`, `Migration`), `0001-baseline` migration, `createIndexSafe`/`createTtlIndex`/`ensureValidator` helpers, `checkIndexDrift` (`migrate:drift`), `RedisMigrationLock` (`lock:migrate`, 10m TTL), `migrate:{up,down,status,drift}` scripts, CI `migrations` job, and integration tests against real Atlas + Redis.
 - Docs updated: `MIGRATIONS.md`, `DATA_MODEL.md`, `RUNBOOK.md`, `DECISIONS.md`, `TESTING.md`, `PROGRESS.md`, `CHANGELOG.md`.

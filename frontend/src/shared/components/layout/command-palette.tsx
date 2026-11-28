@@ -2,6 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
+import { useAuthPermissions, useAuthUser } from '@/features/auth/stores/auth.store';
 import {
   CommandDialog,
   CommandEmpty,
@@ -11,6 +12,7 @@ import {
   CommandList,
 } from '@/shared/components/ui/command';
 import { NAV_ITEMS } from '@/shared/config/nav';
+import { canAccess } from '@/shared/config/route-access';
 import { useUiStore } from '@/shared/stores/ui.store';
 
 export function CommandPalette() {
@@ -18,6 +20,11 @@ export function CommandPalette() {
   const open = useUiStore((s) => s.commandOpen);
   const setOpen = useUiStore((s) => s.setCommandOpen);
   const toggle = useUiStore((s) => s.toggleCommand);
+  const permissions = useAuthPermissions();
+  const user = useAuthUser();
+
+  const visibleItems = NAV_ITEMS.filter((item) => canAccess(item.href, permissions, user?.role));
+  const canCreateCase = canAccess('/cases/new', permissions, user?.role);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -38,7 +45,7 @@ export function CommandPalette() {
           No results found.
         </CommandEmpty>
         <CommandGroup heading="Navigate">
-          {NAV_ITEMS.map((item) => {
+          {visibleItems.map((item) => {
             const Icon = item.icon;
             return (
               <CommandItem
@@ -55,17 +62,19 @@ export function CommandPalette() {
             );
           })}
         </CommandGroup>
-        <CommandGroup heading="Actions">
-          <CommandItem
-            value="New Case"
-            onSelect={() => {
-              setOpen(false);
-              router.push('/cases/new');
-            }}
-          >
-            <span>Open New Case</span>
-          </CommandItem>
-        </CommandGroup>
+        {canCreateCase ? (
+          <CommandGroup heading="Actions">
+            <CommandItem
+              value="New Case"
+              onSelect={() => {
+                setOpen(false);
+                router.push('/cases/new');
+              }}
+            >
+              <span>Open New Case</span>
+            </CommandItem>
+          </CommandGroup>
+        ) : null}
       </CommandList>
     </CommandDialog>
   );

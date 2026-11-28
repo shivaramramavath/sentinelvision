@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { RoleGuard } from '@/features/auth/components/role-guard';
 import { BottomTabs } from '@/shared/components/layout/bottom-tabs';
 import { CommandPalette } from '@/shared/components/layout/command-palette';
 import { Sidebar } from '@/shared/components/layout/sidebar';
@@ -17,7 +18,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
       <div className="flex min-w-0 flex-1 flex-col">
         <Topbar />
         <main id="main-content" className="mx-auto w-full max-w-[1280px] flex-1 p-6 pb-20 md:pb-6">
-          {children}
+          <RoleGuard>{children}</RoleGuard>
         </main>
       </div>
       <CommandPalette />

@@ -2,7 +2,9 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useAuthPermissions, useAuthUser } from '@/features/auth/stores/auth.store';
 import { NAV_ITEMS } from '@/shared/config/nav';
+import { canAccess } from '@/shared/config/route-access';
 import { useUiStore } from '@/shared/stores/ui.store';
 import { cn } from '@/shared/utils/cn';
 
@@ -10,6 +12,10 @@ export function Sidebar() {
   const pathname = usePathname();
   const expanded = useUiStore((s) => s.sidebarExpanded);
   const setExpanded = useUiStore((s) => s.setSidebarExpanded);
+  const permissions = useAuthPermissions();
+  const user = useAuthUser();
+
+  const visibleItems = NAV_ITEMS.filter((item) => canAccess(item.href, permissions, user?.role));
 
   return (
     <aside
@@ -39,7 +45,7 @@ export function Sidebar() {
         </span>
       </div>
       <nav className="flex flex-1 flex-col gap-1 p-2">
-        {NAV_ITEMS.map((item) => {
+        {visibleItems.map((item) => {
           const Icon = item.icon;
           const active = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
           return (

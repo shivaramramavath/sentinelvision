@@ -4,6 +4,7 @@ import { MoreHorizontal } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
+import { useAuthPermissions, useAuthUser } from '@/features/auth/stores/auth.store';
 import {
   Sheet,
   SheetContent,
@@ -12,15 +13,19 @@ import {
   SheetTrigger,
 } from '@/shared/components/ui/sheet';
 import { NAV_ITEMS } from '@/shared/config/nav';
+import { canAccess } from '@/shared/config/route-access';
 import { cn } from '@/shared/utils/cn';
 import { ThemeToggle } from './theme-toggle';
 
 export function BottomTabs() {
   const pathname = usePathname();
   const [moreOpen, setMoreOpen] = useState(false);
+  const permissions = useAuthPermissions();
+  const user = useAuthUser();
 
-  const primary = NAV_ITEMS.filter((i) => i.mobile);
-  const secondary = NAV_ITEMS.filter((i) => !i.mobile);
+  const visibleItems = NAV_ITEMS.filter((item) => canAccess(item.href, permissions, user?.role));
+  const primary = visibleItems.filter((i) => i.mobile);
+  const secondary = visibleItems.filter((i) => !i.mobile);
 
   return (
     <nav

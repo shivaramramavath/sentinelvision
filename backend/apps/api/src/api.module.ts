@@ -18,6 +18,7 @@ import { RolesGuard } from '../../../modules/rbac/presentation/guards/roles.guar
 import { RbacModule } from '../../../modules/rbac/rbac.module.js';
 import { RealtimeModule } from '../../../modules/realtime/realtime.module.js';
 import { StreamModule } from '../../../modules/stream/stream.module.js';
+import { TimeModule } from '../../../modules/time/time.module.js';
 import { UsersModule } from '../../../modules/users/users.module.js';
 import { RequestIdMiddleware } from '../../../libs/common/middleware/request-id.middleware.js';
 import { TimeService } from '../../../libs/common/time/time.service.js';
@@ -53,6 +54,7 @@ import { LoggingModule } from '../../../libs/observability/logging/logging.modul
     DevicesModule,
     RealtimeModule,
     StreamModule,
+    TimeModule,
   ],
   providers: [
     TimeService,

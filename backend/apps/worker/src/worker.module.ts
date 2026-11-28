@@ -6,6 +6,7 @@ import { MessagingModule } from '../../../libs/infrastructure/messaging/messagin
 import { OutboxRelayModule } from '../../../libs/infrastructure/messaging/outbox/outbox-relay.module.js';
 import { RedisModule } from '../../../libs/infrastructure/redis/redis.module.js';
 import { LoggingModule } from '../../../libs/observability/logging/logging.module.js';
+import { AuditQueueModule } from '../../../modules/audit/infrastructure/messaging/audit-queue.module.js';
 import { EmailProcessor } from '../../../modules/mail/infrastructure/messaging/processors/email.processor.js';
 import { MailModule } from '../../../modules/mail/mail.module.js';
 
@@ -19,6 +20,7 @@ import { MailModule } from '../../../modules/mail/mail.module.js';
     MessagingModule,
     OutboxRelayModule,
     MailModule,
+    AuditQueueModule,
   ],
   providers: [EmailProcessor],
 })

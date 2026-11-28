@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "candidates.emitted.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "eventId",
+    "ts",
+    "candidateId",
+    "caseId",
+    "cameraId",
+    "trackId",
+    "decision",
+    "probability"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "eventId": { "type": "string", "format": "uuid" },
+    "ts": { "type": "integer", "minimum": 0 },
+    "candidateId": { "type": "string", "minLength": 1 },
+    "caseId": { "type": "string", "minLength": 1 },
+    "cameraId": { "type": "string", "minLength": 1 },
+    "trackId": { "type": "string", "minLength": 1 },
+    "decision": { "enum": ["AUTO_ACCEPT", "NEEDS_HUMAN", "DISCARD"] },
+    "probability": { "type": "number", "minimum": 0, "maximum": 1 }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "camera.events.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "eventId", "ts", "cameraId", "eventType"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "eventId": { "type": "string", "format": "uuid" },
+    "ts": { "type": "integer", "minimum": 0 },
+    "cameraId": { "type": "string", "minLength": 1 },
+    "eventType": {
+      "enum": ["ONLINE", "OFFLINE", "CONFIG_UPDATED", "CONSENT_CHANGED"]
+    }
+  }
+}

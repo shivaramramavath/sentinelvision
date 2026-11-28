@@ -24,7 +24,7 @@ Status: `planned`, `in progress`, `done`, `BLOCKED` (missing data, licensed data
 | 14 | Session management and reuse detection | List and revoke sessions, per-role limits, theft detection, revoke on password change or disable. | done |
 | 15 | Roles, permissions and four-eyes guard | Five roles, permission map, user admin API, permission endpoint. | done |
 | 16 | OAuth sign-in (Google and GitHub) | Google and GitHub sign-in, safe account linking, one-time code handoff. | done |
-| 17 | Frontend auth and protected routes | Auth pages, role-aware navigation, 403 page, per-role e2e tests. | planned |
+| 17 | Frontend auth and protected routes | Auth pages, role-aware navigation, 403 page, per-role e2e tests. | done |
 | 18 | Step-up authentication and profile | Password or emailed OTP step-up, protected sensitive actions, profile and sessions UI. | planned |
 | 19 | Audit ledger (hash chain) | Record auth and later events, verify chain, search ledger. | planned |
 | 20 | Camera entity and CRUD | Camera CRUD, map list, audited RTSP reveal. | planned |

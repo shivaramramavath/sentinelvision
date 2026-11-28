@@ -2,10 +2,14 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { isAuthRoute, isPublicRoute } from '@/shared/config/route-access';
 
 const REFRESH_COOKIE_NAME = 'sv_rt';
+const SESSION_FLAG_COOKIE = 'sv_session';
 
 export function middleware(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
-  const hasRefreshCookie = Boolean(request.cookies.get(REFRESH_COOKIE_NAME)?.value);
+  const hasRefreshCookie = Boolean(
+    request.cookies.get(REFRESH_COOKIE_NAME)?.value ||
+    request.cookies.get(SESSION_FLAG_COOKIE)?.value,
+  );
 
   if (!hasRefreshCookie && !isPublicRoute(pathname)) {
     const loginUrl = new URL('/login', request.url);

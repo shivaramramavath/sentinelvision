@@ -5,7 +5,7 @@ Status: target design. Mark each component `built` when its phase is verified. L
 ## 1. Components
 | Component | Owns | Phases |
 |---|---|---|
-| Web (Next.js, `frontend/`) | Server Component shells, client islands, TanStack Query, Zustand (UI and auth state), socket client, mapcn map. Authenticated data is fetched on the client | 07 (shell built), 07b (rendering foundation built), 17, 29, 47 |
+| Web (Next.js, `frontend/`) | Server Component shells, client islands, TanStack Query, Zustand (UI and auth state), socket client, mapcn map. Authenticated data is fetched on the client | 07 (shell built), 07b (rendering foundation built), 17 (auth & RBAC built), 29, 47 |
 | API app (NestJS, `backend/apps/api`) | HTTP, auth, RBAC, use cases, sockets | 03-57 |
 | Worker app (NestJS, `backend/apps/worker`) | BullMQ processors, cron jobs, Kafka consumers, outbox relay | 05b (built) |
 | ML service (FastAPI, `ml-service/`) | Detect, track, gate, embed, match, fuse, calibrate, evidence, training, registry, shadow, monitoring | 06 (skeleton built), 33-41, 38b, 39b, 40b, 51b-e |

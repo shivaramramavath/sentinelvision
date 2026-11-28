@@ -251,9 +251,10 @@ backend/modules/auth/
 
 ### Phase 17: Frontend auth and protected routes
 ```text
-frontend/src/app/(auth)/{layout.tsx,login,register,forgot-password,reset-password,verify-otp,oauth/callback}/  (each with page, loading, error, not-found)
-frontend/src/features/auth/{components/{login-form,register-form,forgot-password-form,otp-verification-form,auth-provider,role-guard,can}.tsx,hooks/{use-login,use-register,use-auth}.ts,services/auth.service.ts,api/auth.api.ts,schemas/auth.schema.ts,frontend/src/features/auth/stores/auth.store.ts,types/auth.types.ts,index.ts}
-frontend/src/features/users/{api,services,hooks,stores,types}/  frontend/src/shared/config/route-access.ts  frontend/src/middleware.ts  frontend/next.config.ts (rewrites)
+frontend/src/app/(auth)/{layout.tsx,loading.tsx,error.tsx,not-found.tsx,{login,register,verify-email,forgot-password,reset-password,oauth/callback}/page.tsx}  frontend/src/app/403/page.tsx
+frontend/src/features/auth/{components/{login-form,register-form,forgot-password-form,reset-password-form,verify-email-view,oauth-callback-view,password-strength,oauth-buttons,auth-provider,role-guard,can,forbidden-view}.tsx,hooks/{use-login,use-register,use-auth}.ts,services/auth.service.ts,api/auth.api.ts,schemas/auth.schema.ts,stores/auth.store.ts,types/auth.types.ts,utils/error-messages.ts,index.ts}
+frontend/src/features/users/{api,services,stores,types}/  frontend/src/lib/{api/index.ts,auth/route-access.ts}  frontend/src/shared/config/route-access.ts  frontend/src/middleware.ts  frontend/next.config.ts
+frontend/tests/{unit/auth-refresh.test.ts,e2e/auth.spec.ts}  backend/scripts/seed-e2e-roles.ts
 ```
 
 ### Phase 18: Step-up authentication and profile

@@ -3,7 +3,7 @@
 Status: target; update as built.
 
 ## Authentication
-- Access JWT (15 min) in browser memory only; refresh token in an httpOnly, Secure, SameSite=Lax cookie stored as a rotating Redis session; reuse revokes all sessions. argon2id hashing. OAuth (Google, GitHub) links only verified emails and never raises roles.
+- Access JWT (15 min) in browser memory only (Zustand `auth.store`, never `localStorage`/`sessionStorage`); refresh token in an httpOnly, Secure, SameSite=Lax cookie (`sv_rt`, `Path=/api/v1/auth`) stored as a rotating Redis session with single-flight silent refresh in Axios; a non-secret `sv_session=1` presence flag cookie (`Path=/`) lets Next.js middleware perform fast redirects; reuse revokes all sessions. argon2id hashing. OAuth (Google, GitHub) links only verified emails and never raises roles.
 - Step-up (password or emailed OTP, 5 min) for: role change, user disable, password change, RTSP reveal, consent revoke, thresholds, model activation and promotion, case close, manual clock offset, training permission.
 - Mobile operators use a separate realm (`aud: mobile`), one session, stream-only; publish tokens are single-path and 5 minutes.
 
@@ -48,7 +48,7 @@ Models load only from hash-verified artifacts; activation is audited; the ML ser
 - Raw footage, CVAT annotations, and the participant consent register (`P001` -> real name) live strictly on encrypted external/volume storage outside Git (`data/` and `*.mp4` are `.gitignore`d).
 - Templates live in `docs/consent/`; signed copies are never committed.
 - Participant withdrawal deletes all corresponding raw footage, annotations, and manifest entries within 7 days.
-- [ ] No tokens in browser storage; server-only modules never in the client bundle
+- [x] No tokens in browser storage; server-only modules never in the client bundle
 - [ ] Import-boundary check green; outbox and relay monitored
 - [ ] Legal basis, consent and the training policy reviewed by the institution's data-protection officer
 

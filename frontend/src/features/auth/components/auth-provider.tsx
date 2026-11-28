@@ -2,11 +2,10 @@
 
 import { useEffect, type ReactNode } from 'react';
 import { authService } from '@/features/auth/api/auth.api';
-import { useClearAuth, useSetAuthPermissions, useSetAuthSession } from '../stores/auth.store';
+import { setAuthAccessToken, useClearAuth, useSetAuthSession } from '../stores/auth.store';
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const setSession = useSetAuthSession();
-  const setPermissions = useSetAuthPermissions();
   const clear = useClearAuth();
 
   useEffect(() => {
@@ -16,7 +15,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       try {
         const session = await authService.refresh();
         if (!active) return;
-        setSession(session.accessToken, session.user);
+        setAuthAccessToken(session.accessToken);
 
         const [me, permResponse] = await Promise.all([
           authService.me(),
@@ -24,7 +23,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         ]);
         if (!active) return;
         setSession(session.accessToken, me, permResponse.permissions);
-        setPermissions(permResponse.permissions);
       } catch {
         if (active) {
           clear();
@@ -36,7 +34,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => {
       active = false;
     };
-  }, [clear, setPermissions, setSession]);
+  }, [clear, setSession]);
 
   return <>{children}</>;
 }

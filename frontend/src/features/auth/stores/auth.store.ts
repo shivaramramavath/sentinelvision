@@ -10,9 +10,21 @@ const INITIAL_STATE: AuthState = {
   permissions: [],
 };
 
+const SESSION_FLAG_COOKIE = 'sv_session';
+
+function setSessionFlagCookie(active: boolean): void {
+  if (typeof document === 'undefined') return;
+  if (active) {
+    document.cookie = `${SESSION_FLAG_COOKIE}=1; Path=/; SameSite=Lax`;
+  } else {
+    document.cookie = `${SESSION_FLAG_COOKIE}=; Path=/; Max-Age=0; SameSite=Lax`;
+  }
+}
+
 const useAuthStore = create<AuthStore>((set, get) => ({
   ...INITIAL_STATE,
   setSession(token: string, user: UserDto, permissions?: Permission[]) {
+    setSessionFlagCookie(true);
     set((state) => ({
       status: 'authenticated',
       accessToken: token,
@@ -24,6 +36,7 @@ const useAuthStore = create<AuthStore>((set, get) => ({
     set({ permissions });
   },
   setAnonymous() {
+    setSessionFlagCookie(false);
     set({
       status: 'anonymous',
       accessToken: null,
@@ -32,6 +45,7 @@ const useAuthStore = create<AuthStore>((set, get) => ({
     });
   },
   clear() {
+    setSessionFlagCookie(false);
     set({
       status: 'anonymous',
       accessToken: null,
@@ -60,6 +74,10 @@ export function getAccessToken(): string | null {
 
 export function applyAuthSession(token: string, user: UserDto, permissions?: Permission[]): void {
   useAuthStore.getState().setSession(token, user, permissions);
+}
+
+export function setAuthAccessToken(token: string): void {
+  useAuthStore.setState({ accessToken: token });
 }
 
 export function clearAuthSession(): void {

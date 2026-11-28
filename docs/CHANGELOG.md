@@ -4,6 +4,10 @@ One entry per phase, newest first. Format: Added, Changed, Removed, Docs updated
 
 ## Unreleased
 
+### Phase 17: Frontend auth and protected routes (2026-11-28)
+- Added: `next.config.ts` `/api/:path*` rewrites, `AuthService`/`UserService` (`BaseApiService` + `IAuthService`/`IUserService`), memory-only `auth.store` + `user.store`, single-flight 401 Axios refresh interceptor, `AuthProvider`, auth pages (`/login`, `/register`, `/verify-email`, `/forgot-password`, `/reset-password`, `/oauth/callback`, `/403`), `route-access.ts`, `middleware.ts`, `RoleGuard`/`Can`, permission-filtered `Sidebar`/`CommandPalette`/`BottomTabs`/`Topbar` sign-out, `auth-refresh.test.ts`, and 5-role Playwright `auth.spec.ts`.
+- Docs updated: `CODEMAP.md`, `SECURITY.md`, `FEATURES.md`, `ARCHITECTURE.md`, `PROGRESS.md`, `CHANGELOG.md`, `TESTING.md`.
+
 ### Phase 16: OAuth sign-in (Google and GitHub) (2026-11-28)
 - Added: `IOAuthProvider` / `BaseOAuthProvider` / `GoogleProvider` / `GithubProvider` / `OAuthProviderRegistry`, `OAuthStateService` (`oauthstate:{state}` 5m, `oauthcode:{code}` 60s single-use), `OAuthService` (verified-email safe linking, never auto-elevating roles, disabled-user blocking, `LoginSucceeded` with `provider`), `OAuthController` (`GET /auth/google*`, `GET /auth/github*`, `POST /auth/oauth/exchange`), regenerated OpenAPI/client, and `auth-oauth.e2e-spec.ts`.
 - Docs updated: `API.md`, `FEATURES.md`, `ENVIRONMENT.md`, `TESTING.md`, `PROGRESS.md`, `CHANGELOG.md`.

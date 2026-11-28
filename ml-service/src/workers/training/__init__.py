@@ -1,0 +1,1 @@
+"""Queued training job worker."""

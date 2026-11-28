@@ -7,6 +7,10 @@ dependencies = [
     "fastapi==0.165.0",
     "uvicorn==0.54.0",
     "pydantic==2.14.4",
+    "pydantic-settings==2.16.3",
+    "redis==8.2.0",
+    "pinecone==10.3.0",
+    "kafka-python-ng==2.2.3",
 ]
 
 [project.optional-dependencies]

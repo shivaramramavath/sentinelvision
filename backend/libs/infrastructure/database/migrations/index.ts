@@ -4,6 +4,7 @@ import { createOutboxIndexesMigration } from './20261128-1200-create-outbox-inde
 import { createUsersIndexesMigration } from './20261128-1400-create-users-indexes.js';
 import { createAuditLedgerIndexesMigration } from './20261128-1900-create-audit-ledger-indexes.js';
 import { createCamerasIndexesMigration } from './20261128-2000-create-cameras-indexes.js';
+import { createCameraDevicesIndexesMigration } from './20261128-2100-create-camera-devices-indexes.js';
 
 export const migrations: Migration[] = [
   baselineMigration,
@@ -11,4 +12,5 @@ export const migrations: Migration[] = [
   createUsersIndexesMigration,
   createAuditLedgerIndexesMigration,
   createCamerasIndexesMigration,
+  createCameraDevicesIndexesMigration,
 ];

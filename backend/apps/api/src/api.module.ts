@@ -10,8 +10,8 @@ import { DatabaseModule } from '../../../libs/infrastructure/database/database.m
 import { VectorModule } from '../../../libs/infrastructure/external/vector/vector.module.js';
 import { StorageModule } from '../../../libs/infrastructure/storage/storage.module.js';
 import { ConnectionsStatusService } from '../../../libs/observability/health/connections-status.service.js';
+import { ObservabilityHealthModule } from '../../../libs/observability/health/health.module.js';
 import { LoggingModule } from '../../../libs/observability/logging/logging.module.js';
-import { HealthModule } from '../../../modules/health/health.module.js';
 
 @Module({
   imports: [
@@ -20,7 +20,7 @@ import { HealthModule } from '../../../modules/health/health.module.js';
     DatabaseModule,
     VectorModule,
     StorageModule,
-    HealthModule,
+    ObservabilityHealthModule,
   ],
   providers: [TimeService, ConnectionsStatusService],
   exports: [TimeService, ConnectionsStatusService],

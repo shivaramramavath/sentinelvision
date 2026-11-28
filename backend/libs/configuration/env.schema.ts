@@ -26,6 +26,7 @@ export const EnvSchema = z.object({
     .url({ message: 'MONGODB_URI must be a valid connection URL' }),
   REDIS_HOST: z.string().min(1).default('127.0.0.1'),
   REDIS_PORT: z.coerce.number().int().positive().default(6379),
+  KAFKA_BROKERS: z.string().min(1).default('localhost:9094'),
 
   PINECONE_API_KEY: z.string().min(10, 'PINECONE_API_KEY is required'),
   PINECONE_INDEX_FACE: z.string().min(1, 'PINECONE_INDEX_FACE is required'),

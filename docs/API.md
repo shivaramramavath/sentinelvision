@@ -27,8 +27,10 @@ Status: planned. Base path `/api/v1`. Roles: super_admin, investigator, reviewer
 ### Phase 05b: Worker app, unit of work and transactional outbox
 - None. Process: `worker:start`.
 
-### Phase 06: FastAPI skeleton
-- ML: `GET /health`, `GET /ready`, `GET /models`.
+### Phase 06: FastAPI skeleton (built)
+- `GET /health`: public liveness probe (`{ status: 'ok', service: 'ml' }`).
+- `GET /ready`: public readiness probe (checks Redis ping, Kafka metadata, Pinecone `describe_index`; returns 503 `HEALTH_NOT_READY` on failure).
+- `GET /models`: service-token protected (`x-service-token`, constant-time `hmac.compare_digest`), lists registered models (`name`, `version`, `device`, `loaded`).
 
 ### Phase 07: Next.js shell and design system
 - Web stubs: `/`, `/cases`, `/cases/new`, `/cases/[id]`, `/search`, `/review`, `/review/[candidateId]`, `/tracking/[caseId]`, `/cameras`, `/cameras/[id]`, `/cameras/topology`, `/alerts`, `/evidence`, `/admin/*`, `/profile`, auth pages, `/mobile/*`.

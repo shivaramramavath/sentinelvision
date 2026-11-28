@@ -4,6 +4,11 @@ One entry per phase, newest first. Format: Added, Changed, Removed, Docs updated
 
 ## Unreleased
 
+### Phase 06: FastAPI skeleton (2026-11-28)
+- Added: layered `ml-service/src/` layout + ABCs (`BaseMLModel`, `BaseModelTrainer`, `BaseModelPredictor`, `BaseModelLoader`, `BaseEvaluator`, `BasePreprocessor`, `BasePipeline`, `Stage`), `pydantic-settings` `Settings`, JSON logging + `RequestIdMiddleware` + envelope exception handlers, lifespan Redis/Pinecone clients + `/ready` probe (Redis, Kafka, Pinecone), `require_service_token` (`hmac.compare_digest`), lazy `ModelRegistry` + `GET /models`, `PipelineRunner`, `Dockerfile`, and 11 pytest tests.
+- Changed: anchored `/models/` in `.gitignore` so `ml-service/src/models/` is tracked.
+- Docs updated: `API.md`, `ARCHITECTURE.md`, `TESTING.md`, `PROGRESS.md`, `CHANGELOG.md`.
+
 ### Phase 05b: Worker app, unit of work and transactional outbox (2026-11-28)
 - Added: `WorkerModule` + `configureWorker` + `docker/worker.Dockerfile` + `worker:dev`/`worker:start`, `IUnitOfWork`/`MongoUnitOfWork` + session-aware `BaseRepository`, `OutboxMessage` + migration `20261128-1200-create-outbox-indexes` + `OutboxRepository` + `OutboxPublisher`, `OutboxRelay` + `QueueDispatcher`/`KafkaDispatcher`/`DomainEventDispatcher`, `BaseUseCase`, outbox-aware `BasePublisher`, and real Atlas+Redis delivery tests.
 - Docs updated: `ARCHITECTURE.md`, `DATA_MODEL.md`, `RUNBOOK.md`, `TESTING.md`, `PROGRESS.md`, `CHANGELOG.md`.

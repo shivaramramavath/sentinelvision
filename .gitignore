@@ -23,7 +23,9 @@ venv/
 .ruff_cache/
 
 # Models and media
-models/
+/models/
+/ml-service/artifacts/models/*
+!/ml-service/artifacts/models/.gitkeep
 *.mp4
 *.onnx
 *.pt

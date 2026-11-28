@@ -1,5 +1,6 @@
-import { EmptyState } from '@/shared/components/feedback/empty-state';
+import { redirect } from 'next/navigation';
 
-export default function CaseDetailStubPage() {
-  return <EmptyState title="Case Detail" description="Available after phase 30" />;
+export default async function CaseDetailIndexPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  redirect(`/cases/${id}/overview`);
 }

@@ -44,7 +44,7 @@ Tick a phase only when code, tests, docs and commits are done. Add the final com
 - [x] Phase 29: Cameras page, map and topology (`TopologyModule` with `TopologyEdge` Mongo schema, `TopologyListCacheService` + Redis `ctx:topology`, `GET/POST /topology/edges` & `PATCH/DELETE /topology/edges/:id` audited via `TopologyEdgeUpserted`/`TopologyEdgeDeleted`, `maplibre-gl` `CameraMap` with `FovLayer` (`fovPolygon` + unit tests), `MarkerLayer` clustering, `TopologyLayer` edges & travel labels, `CameraFormSheet` click-to-place + compass dial + live cone preview, `CamerasWorkspace` 4-tab UI (`Map`, `Table`, `Devices`, `Topology`) with `CameraTable` & `TopologyEditor`, `@modal` intercepting route for `/cameras/[id]`, `topology.e2e-spec.ts` verified)
 
 ## Part 5: Cases and privacy
-- [ ] Phase 30: Case entity and CRUD
+- [x] Phase 30: Case entity and CRUD (`CasesModule` with `Case` & `Counter` schemas, migration `20261128-2200-create-cases-indexes`, `CaseStateMachine` & `DefaultCaseTransitionPolicy`, `CaseNumberService` atomic `SV-{year}-{000000}` generation, `CasesService` + 9 `BaseUseCase` actions including `POST /cases/:id/activate` reference check, step-up `POST /cases/:id/close`, `PATCH /cases/:id/reopen`, reporter privacy gating, audit events + `case.updated` socket broadcast, frontend `/cases`, `/cases/new` wizard with `@mapcn/map` picker, `/cases/[id]/{overview,references,sightings,journey,activity}`, `case.aggregate.spec.ts` & `cases.e2e-spec.ts` verified)
 - [ ] Phase 31: Reference photo upload and storage
 - [ ] Phase 32: Camera consent and purpose registry
 

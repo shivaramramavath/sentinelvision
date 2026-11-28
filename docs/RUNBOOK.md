@@ -3,6 +3,7 @@
 ## Start and stop
 ```
 pnpm infra:up      # Start local Redis and Kafka containers and wait for healthy
+docker compose -f infra/docker-compose.yml --profile observability up -d  # Start Prometheus (9090), Grafana (3002), OTel Collector (4318)
 pnpm infra:topics  # Idempotently provision all Kafka topics and DLQs
 pnpm infra:down    # Stop local Redis and Kafka containers (preserves volumes)
 pnpm infra:reset   # Stop containers and wipe volumes (requires typing "RESET")

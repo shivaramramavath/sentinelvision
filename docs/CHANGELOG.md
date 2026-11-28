@@ -4,6 +4,10 @@ One entry per phase, newest first. Format: Added, Changed, Removed, Docs updated
 
 ## Unreleased
 
+### Phase 09: Observability baseline (2026-11-28)
+- Added: `RequestContext` (`AsyncLocalStorage` with `x-request-id` + W3C `traceparent`), Axios trace header injection, ML `RequestIdMiddleware` trace propagation & slow-request warnings, OpenTelemetry `NodeSDK` (`initTracing`, `OtelTracer`) & FastAPI `init_otel`, `PrometheusMetricsRegistry` + internal-only `GET /api/metrics` + `MetricsInterceptor` (>300ms slow-request warning) and ML `GET /metrics`, Prometheus + Grafana + OTel Collector services and provisioned dashboards/alerts in `infra/`, unit/API tests (`trace-propagation.spec.ts`, `metrics.spec.ts`, `slow-log.spec.ts`, `test_metrics.py`), and `docs/PERFORMANCE.md`.
+- Docs updated: `PERFORMANCE.md`, `RUNBOOK.md`, `ARCHITECTURE.md`, `ENVIRONMENT.md`, `CODEMAP.md`, `PROGRESS.md`, `CHANGELOG.md`, `TESTING.md`.
+
 ### Phase 08: API and event contracts (2026-11-28)
 - Added: `backend/scripts/export-openapi.ts` + `contracts/openapi.json` (`pnpm contracts:export`), `openapi-typescript` generated `frontend/src/infrastructure/api/generated/schema.d.ts` + `frontend/src/lib/api/http.ts` (`pnpm contracts:gen`), 6 event JSON Schemas in `contracts/events/*.v1.json` + sample fixtures in `contracts/events/samples/`, `AjvEventValidator` (`IEventValidator`) + `BaseEventHandler` in `backend/`, Pydantic v2 event models in `ml-service/src/core/types/events.py`, round-trip contract tests (`backend/test/unit/event-contracts.spec.ts`, `ml-service/tests/unit/test_event_contracts.py`), CI `contracts` drift & test job, and `docs/CONTRACTS.md`.
 - Docs updated: `CONTRACTS.md`, `EVENTS.md`, `API.md`, `CODEMAP.md`, `DECISIONS.md`, `PROGRESS.md`, `CHANGELOG.md`, `TESTING.md`.

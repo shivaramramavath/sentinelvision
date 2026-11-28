@@ -17,7 +17,7 @@ Status: target design. Mark each component `built` when its phase is verified. L
 | Pinecone | Face and Re-ID vectors (`active`, `trail`, `hardneg`), versioned indexes | 03 (adapter built), 34, 39b |
 | Cloudinary | Reference photos, sighting images, evidence, reports | 03 (adapter built), 31 |
 | MLflow and artifact store | Experiments, registry, model artifacts (tooling store) | 11b, 39b |
-| Prometheus, Grafana, OpenTelemetry | Metrics, dashboards, traces | 09 |
+| Prometheus, Grafana, OpenTelemetry | Metrics, dashboards, traces | 09 (baseline built) |
 
 ## 2. Diagram
 ```mermaid

@@ -14,7 +14,7 @@ Tick a phase only when code, tests, docs and commits are done. Add the final com
 - [x] Phase 07: Next.js shell and design system (9/9 unit + 6/6 Playwright e2e verified)
 - [x] Phase 07b: Frontend rendering foundation (17/17 unit + 10/10 Playwright e2e verified)
 - [x] Phase 08: API and event contracts (7/7 backend + 17/17 ML pytest + OpenAPI/client drift check verified)
-- [ ] Phase 09: Observability baseline
+- [x] Phase 09: Observability baseline (trace propagation, OTel, Prometheus `/metrics`, Grafana & alerts, `PERFORMANCE.md` verified)
 
 ## Part 2: ML groundwork
 - [ ] Phase 10: Data collection, consent and annotation

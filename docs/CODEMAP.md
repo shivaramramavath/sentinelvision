@@ -145,9 +145,10 @@ docs/CONTRACTS.md
 
 ### Phase 09: Observability baseline
 ```text
-backend/libs/common/observability/{tracing,metrics,request-context}.ts
-ml-service/src/core/{tracing,metrics}.py
-infra/prometheus/prometheus.yml  infra/prometheus/alerts.yml  infra/grafana/{datasources,dashboards}/
+backend/libs/common/observability/{tracing,metrics,metrics.interceptor,request-context}.ts  backend/libs/observability/metrics/metrics.controller.ts
+ml-service/src/core/{tracing,metrics}.py  ml-service/src/api/{middleware/request_id.py,routes/metrics.py}
+infra/prometheus/{prometheus,alerts}.yml  infra/otel/otel-collector-config.yml  infra/grafana/{datasources/prometheus.yml,dashboards/{dashboards.yml,sentinelvision-overview.json}}
+backend/test/unit/{trace-propagation,metrics,slow-log}.spec.ts  ml-service/tests/api/test_metrics.py
 docs/PERFORMANCE.md
 ```
 

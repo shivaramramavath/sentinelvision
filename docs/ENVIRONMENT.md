@@ -20,6 +20,8 @@ Default local ports & infrastructure endpoints:
 - `SITE_TIMEZONE`: IANA timezone validated at startup via `Intl.DateTimeFormat` (display only; all stored, event, and API timestamps are UTC).
 - `CORS_ORIGINS`: Comma-separated allowed browser origins (default `http://localhost:3000`).
 - `KAFKA_BROKERS`: Comma-separated Kafka broker addresses (default `localhost:9094` for host apps).
+- `OTEL_EXPORTER_OTLP_ENDPOINT`: Optional OTLP HTTP collector endpoint (e.g. `http://127.0.0.1:4318`) for OpenTelemetry trace export.
+- `GRAFANA_ADMIN_PASSWORD`: Optional Grafana admin password for Docker Compose (default `admin`, port `3002`).
 
 ## backend (api and worker)
 NODE_ENV, PORT, CORS_ORIGINS, SITE_TIMEZONE (IANA, display only), MONGODB_URI, REDIS_URL, KAFKA_BROKERS, JWT_ACCESS_SECRET, JWT_ACCESS_TTL, REFRESH_TTL, COOKIE_DOMAIN, SECRET_BOX_KEY, PINECONE_API_KEY, PINECONE_INDEX_FACE, PINECONE_INDEX_REID, ACTIVE_VECTOR_INDEX, EMBEDDING_DIM, CLOUDINARY_*, BREVO_API_KEY, MAIL_FROM, GOOGLE_*, GITHUB_*, OAUTH_REDIRECT_BASE, WEB_URL, ML_BASE_URL, ML_SERVICE_TOKEN, MEDIAMTX_API_URL, SIGNED_URL_TTL_SEC (300), TURN_URL, TURN_SECRET, OUTBOX_BATCH_SIZE, OUTBOX_MAX_ATTEMPTS, WORKER_CONCURRENCY.

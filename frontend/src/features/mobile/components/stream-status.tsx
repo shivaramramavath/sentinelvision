@@ -29,12 +29,35 @@ const STATE_DOT: Record<PublishState, string> = {
   revoked: 'bg-rose-500',
 };
 
-export function StreamStatus({ state, elapsedSec }: { state: PublishState; elapsedSec: number }) {
+export function StreamStatus({
+  state,
+  elapsedSec,
+  lastHeartbeatAt,
+}: {
+  state: PublishState;
+  elapsedSec: number;
+  lastHeartbeatAt?: string | null;
+}) {
   return (
-    <div className="flex items-center justify-between px-4 py-3">
-      <div className="inline-flex items-center gap-2 rounded-full bg-black/65 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm">
-        <span className={cn('h-2 w-2 rounded-full', STATE_DOT[state])} />
-        <span>{STATE_LABEL[state]}</span>
+    <div className="flex items-center justify-between gap-2 px-4 py-3">
+      <div className="flex items-center gap-2">
+        <div className="inline-flex items-center gap-2 rounded-full bg-black/65 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm">
+          <span className={cn('h-2 w-2 rounded-full', STATE_DOT[state])} />
+          <span>{STATE_LABEL[state]}</span>
+        </div>
+        {lastHeartbeatAt ? (
+          <div
+            data-testid="mobile-heartbeat-chip"
+            className="rounded-full bg-black/65 px-2.5 py-1 text-[11px] text-emerald-300 backdrop-blur-sm"
+          >
+            Heartbeat OK •{' '}
+            {new Date(lastHeartbeatAt).toLocaleTimeString([], {
+              hour: '2-digit',
+              minute: '2-digit',
+              second: '2-digit',
+            })}
+          </div>
+        ) : null}
       </div>
       <div className="rounded-full bg-black/65 px-3 py-1 font-mono text-xs text-white backdrop-blur-sm">
         {formatElapsed(elapsedSec)}

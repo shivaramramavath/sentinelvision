@@ -12,7 +12,7 @@ Client subscriptions: `subscribe.case` (`{ caseId }`), `subscribe.camera` (`{ ca
 |---|---|
 | candidate.created, candidate.updated | 42, 45 |
 | sighting.created, sighting.updated, sighting.trail.changed | 42b, 42c |
-| camera.status, camera.sighting | 27, 42 |
+| camera.status, camera.sighting | 27 (implemented), 42 |
 | journey.updated | 46 |
 | alert.new | 43 |
 | review.completed | 45 |

@@ -11,6 +11,7 @@ import { Button } from '@/shared/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/components/ui/card';
 import { Skeleton } from '@/shared/components/ui/skeleton';
 import { streamService } from '../services/stream.service';
+import { StatusDot } from './status-dot';
 
 const LazyLivePreview = dynamic(() => import('./live-preview').then((m) => m.LivePreview), {
   ssr: false,
@@ -67,8 +68,12 @@ export function CameraDetailView({ cameraId }: { cameraId: string }) {
             </p>
           </div>
         </div>
-        <Badge variant="outline" className="capitalize">
-          {camera.status}
+        <Badge variant="outline">
+          <StatusDot
+            cameraId={camera.id}
+            initialStatus={camera.status}
+            lastHeartbeatAt={camera.lastHeartbeatAt}
+          />
         </Badge>
       </div>
 

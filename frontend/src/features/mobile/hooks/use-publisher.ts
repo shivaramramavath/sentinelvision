@@ -32,6 +32,7 @@ export function usePublisher(injectedClient?: IWhipClient) {
     typeof navigator !== 'undefined' ? !navigator.onLine : false,
   );
   const [reconnectAttempt, setReconnectAttempt] = useState(0);
+  const [lastHeartbeatAt, setLastHeartbeatAt] = useState<string | null>(null);
   const [stats, setStats] = useState<StreamStats>({
     state: 'idle',
     bitrateKbps: 0,
@@ -321,6 +322,28 @@ export function usePublisher(injectedClient?: IWhipClient) {
   }, [client, state]);
 
   useEffect(() => {
+    if (state !== 'live') return;
+    const cameraId = cameraIdRef.current;
+    if (!cameraId) return;
+
+    const sendBeat = async (): Promise<void> => {
+      try {
+        const res = await mobileStreamService.sendHeartbeat(cameraId);
+        setLastHeartbeatAt(res.at);
+      } catch {
+        // Ignore transient network errors; sweeper handles prolonged expiry.
+      }
+    };
+
+    void sendBeat();
+    const timer = window.setInterval(() => {
+      void sendBeat();
+    }, 10_000);
+
+    return () => window.clearInterval(timer);
+  }, [state]);
+
+  useEffect(() => {
     return () => {
       shouldStreamRef.current = false;
       clearRenewTimer();
@@ -341,6 +364,7 @@ export function usePublisher(injectedClient?: IWhipClient) {
     elapsedSec,
     isOffline,
     reconnectAttempt,
+    lastHeartbeatAt,
     dataSaver,
     setDataSaver,
     weakSignal,

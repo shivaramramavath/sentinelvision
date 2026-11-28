@@ -4,6 +4,10 @@ One entry per phase, newest first. Format: Added, Changed, Removed, Docs updated
 
 ## Unreleased
 
+### Phase 27: Heartbeat and camera status (2026-11-28)
+- Added: `IHeartbeatSource` / `HeartbeatService` (`hb:{cameraId}` 45s TTL + `buf:camera:lastHeartbeat` write-behind buffer), `RecordHeartbeatUseCase` + `POST /cameras/:id/heartbeat` (`@Audience('mobile')`), `CameraStatusService` (immediate Mongo status transition + cache invalidation + `ctx:cameras` Redis hash for ML), `BaseScheduledJob` + `CctvPollerJob` (15s) + `OfflineSweeperJob` (30s with `ILock`) in `CamerasQueueModule` / `WorkerModule`, `IEventPublisher` / `KafkaEventPublisher` + `CameraStatusEventsListener` emitting `camera.status` socket + `camera.events` (`ONLINE`/`OFFLINE`) on Kafka, frontend `useCameraStatus` + `StatusDot` + 10s mobile heartbeat & `"Heartbeat OK"` chip, and `backend/test/e2e/camera-heartbeat.e2e-spec.ts`.
+- Docs updated: `EVENTS.md`, `PROGRESS.md`, `CHANGELOG.md`.
+
 ### Phase 26: Mobile resilience (2026-11-28)
 - Added: PWA shell (`public/manifest.webmanifest`, `public/icons/icon.svg`, static-only `public/sw.js` excluding `/api/`, `/whip`, `/whep`, and `Authorization` headers, `InstallPrompt`), `WhipClient.restartIce` + `applyQuality`, `usePublisher` online/offline + ICE restart + exponential backoff reconnect, `IQualityPolicy` / `LadderQualityPolicy` + `useNetworkQuality` (2s `getStats()`, 3-sample step-down, 20s clean step-up, `localStorage` Data Saver toggle), `useWakeLock` + background warning, `useBattery` (<15% low-battery chip), `ConnectionBanner`, `quality-policy.test.ts`, and `mobile-resilience.spec.ts`.
 - Docs updated: `RUNBOOK.md`, `PROGRESS.md`, `CHANGELOG.md`.

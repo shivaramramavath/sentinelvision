@@ -16,7 +16,8 @@ export interface CameraDetailDto {
   heading: number;
   fovDeg: number;
   rangeM: number;
-  status: string;
+  status: 'registered' | 'online' | 'offline' | 'disabled';
+  lastHeartbeatAt?: string;
   streamPaths?: {
     ingest: string;
     preview: string;

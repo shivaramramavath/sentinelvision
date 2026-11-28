@@ -24,6 +24,7 @@ export function MobileStreamView() {
     elapsedSec,
     isOffline,
     reconnectAttempt,
+    lastHeartbeatAt,
     dataSaver,
     setDataSaver,
     weakSignal,
@@ -85,7 +86,7 @@ export function MobileStreamView() {
         <CameraPreview stream={localStream} />
 
         <div className="absolute inset-x-0 top-0 space-y-1">
-          <StreamStatus state={state} elapsedSec={elapsedSec} />
+          <StreamStatus state={state} elapsedSec={elapsedSec} lastHeartbeatAt={lastHeartbeatAt} />
           <ConnectionBanner
             state={state}
             isOffline={isOffline}

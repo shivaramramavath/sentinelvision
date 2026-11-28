@@ -26,6 +26,21 @@ export class MobileStreamService extends BaseApiService {
       throw this.mapError(error);
     }
   }
+
+  async sendHeartbeat(
+    cameraId: string,
+    meta?: { batteryPct?: number; networkType?: string },
+  ): Promise<{ ok: true; at: string }> {
+    try {
+      const res = await this.client.post<{ ok: true; at: string }>(
+        `/cameras/${encodeURIComponent(cameraId)}/heartbeat`,
+        meta ?? {},
+      );
+      return res.data;
+    } catch (error) {
+      throw this.mapError(error);
+    }
+  }
 }
 
 export const mobileStreamService = new MobileStreamService();

@@ -67,6 +67,11 @@ export const EnvSchema = z.object({
   GITHUB_CLIENT_ID: z.string().optional(),
   GITHUB_CLIENT_SECRET: z.string().optional(),
   GITHUB_CALLBACK_URL: z.string().url().optional(),
+
+  SECRET_BOX_KEY: z
+    .string()
+    .min(1)
+    .default('BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc='),
 });
 
 export type AppConfig = z.infer<typeof EnvSchema>;

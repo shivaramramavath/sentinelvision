@@ -2,9 +2,11 @@ import { Global, Logger, Module } from '@nestjs/common';
 import { Redis } from 'ioredis';
 import { APP_CONFIG } from '../../configuration/configuration.module.js';
 import type { AppConfig } from '../../configuration/env.schema.js';
+import { LOCK_SERVICE } from './lock.interface.js';
 import { createRedisOptions } from './redis.config.js';
 import { REDIS_CLIENT } from './redis.constants.js';
 import { RedisHealthIndicatorService } from './redis.health.js';
+import { RedisLock } from './redis-lock.service.js';
 import { RedisService } from './redis.service.js';
 
 @Global()
@@ -24,7 +26,18 @@ import { RedisService } from './redis.service.js';
     },
     RedisService,
     RedisHealthIndicatorService,
+    RedisLock,
+    {
+      provide: LOCK_SERVICE,
+      useExisting: RedisLock,
+    },
   ],
-  exports: [REDIS_CLIENT, RedisService, RedisHealthIndicatorService],
+  exports: [
+    REDIS_CLIENT,
+    RedisService,
+    RedisHealthIndicatorService,
+    LOCK_SERVICE,
+    RedisLock,
+  ],
 })
 export class RedisModule {}

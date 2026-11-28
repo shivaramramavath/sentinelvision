@@ -8,4 +8,5 @@ allowBuilds:
   '@nestjs/core': true
   unrs-resolver: true
   sharp: true
+  msgpackr-extract: true
   '@scarf/scarf': false

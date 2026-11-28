@@ -8,6 +8,7 @@ import {
   AUDIT_WRITER,
   LEDGER_HASHER,
 } from './audit.tokens.js';
+import { AuditListener } from './infrastructure/messaging/listeners/audit.listener.js';
 import { AuditRepository } from './infrastructure/repositories/audit-entry.repository.js';
 import {
   AuditEntry,
@@ -25,6 +26,7 @@ import {
     { provide: AUDIT_REPOSITORY, useClass: AuditRepository },
     { provide: LEDGER_HASHER, useClass: LedgerHasher },
     AuditService,
+    AuditListener,
     { provide: AUDIT_WRITER, useExisting: AuditService },
   ],
   exports: [AUDIT_REPOSITORY, LEDGER_HASHER, AUDIT_WRITER, AuditService],

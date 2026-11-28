@@ -5,6 +5,7 @@ import {
 } from '@nestjs/common';
 import { APP_GUARD } from '@nestjs/core';
 import { EventEmitterModule } from '@nestjs/event-emitter';
+import { AuditModule } from '../../../modules/audit/audit.module.js';
 import { AuthModule } from '../../../modules/auth/auth.module.js';
 import { JwtAuthGuard } from '../../../modules/auth/presentation/guards/jwt-auth.guard.js';
 import { StepUpGuard } from '../../../modules/auth/presentation/guards/step-up.guard.js';
@@ -41,6 +42,7 @@ import { LoggingModule } from '../../../libs/observability/logging/logging.modul
     MailModule,
     AuthModule,
     RbacModule,
+    AuditModule,
   ],
   providers: [
     TimeService,

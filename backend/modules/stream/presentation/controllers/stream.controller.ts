@@ -10,16 +10,21 @@ import { Audience } from '../../../auth/presentation/decorators/audience.decorat
 import { CurrentUser } from '../../../auth/presentation/decorators/current-user.decorator.js';
 import { Permission } from '../../../rbac/domain/enums/permissions.enum.js';
 import { Permissions } from '../../../rbac/presentation/decorators/rbac.decorators.js';
+import { IssuePublishTokenUseCase } from '../../application/use-cases/issue-publish-token.use-case.js';
 import { IssueViewTokenUseCase } from '../../application/use-cases/issue-view-token.use-case.js';
+import { PublishTokenResponseDto } from '../dto/publish-token.dto.js';
 import { ViewTokenResponseDto } from '../dto/view-token.dto.js';
 
 @ApiTags('Stream')
 @ApiBearerAuth()
-@Controller('cameras')
+@Controller()
 export class StreamController {
-  constructor(private readonly issueViewToken: IssueViewTokenUseCase) {}
+  constructor(
+    private readonly issueViewToken: IssueViewTokenUseCase,
+    private readonly issuePublishToken: IssuePublishTokenUseCase,
+  ) {}
 
-  @Post(':id/view-token')
+  @Post('cameras/:id/view-token')
   @HttpCode(HttpStatus.OK)
   @Audience('web')
   @Permissions(Permission.CamerasRead)
@@ -32,6 +37,24 @@ export class StreamController {
     return this.issueViewToken.execute({
       userId: user.sub,
       cameraId,
+    });
+  }
+
+  @Post('devices/:id/publish-token')
+  @HttpCode(HttpStatus.OK)
+  @Audience('mobile')
+  @Permissions(Permission.StreamPublish)
+  @ApiOperation({
+    summary: 'Issue a short-lived WHIP publish token for an approved device',
+  })
+  @ApiOkResponse({ type: PublishTokenResponseDto })
+  async createPublishToken(
+    @Param('id') deviceId: string,
+    @CurrentUser() user: AccessClaims,
+  ): Promise<PublishTokenResponseDto> {
+    return this.issuePublishToken.execute({
+      userId: user.sub,
+      deviceId,
     });
   }
 }

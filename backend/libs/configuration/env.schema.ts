@@ -80,6 +80,10 @@ export const EnvSchema = z.object({
     .string()
     .min(16)
     .default('dev-only-stream-view-secret-32c'),
+  STREAM_PUBLISH_SECRET: z
+    .string()
+    .min(16)
+    .default('dev-only-stream-publish-secret-32'),
   STREAM_SERVICE_TOKEN: z
     .string()
     .min(16)

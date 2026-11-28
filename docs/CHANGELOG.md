@@ -4,6 +4,10 @@ One entry per phase, newest first. Format: Added, Changed, Removed, Docs updated
 
 ## Unreleased
 
+### Phase 10: Data collection, consent and annotation (2026-11-28)
+- Added: `docs/DATA_PLAN.md` (multi-day, midnight-crossing, clothing-change, and look-alike recording/annotation/split/storage plan), `docs/consent/{participant-consent-template,site-authorisation-template}.md`, `research/verify_manifest.py` (`ManifestVerifier`, `Annotation`) + `research/tests/test_verify_manifest.py`, and `data/` in `.gitignore`. Real footage capture, signed consent, and CVAT annotations marked `BLOCKED`.
+- Docs updated: `DATA_PLAN.md`, `SECURITY.md`, `TESTING.md`, `PROGRESS.md`, `CHANGELOG.md`.
+
 ### Phase 09: Observability baseline (2026-11-28)
 - Added: `RequestContext` (`AsyncLocalStorage` with `x-request-id` + W3C `traceparent`), Axios trace header injection, ML `RequestIdMiddleware` trace propagation & slow-request warnings, OpenTelemetry `NodeSDK` (`initTracing`, `OtelTracer`) & FastAPI `init_otel`, `PrometheusMetricsRegistry` + internal-only `GET /api/metrics` + `MetricsInterceptor` (>300ms slow-request warning) and ML `GET /metrics`, Prometheus + Grafana + OTel Collector services and provisioned dashboards/alerts in `infra/`, unit/API tests (`trace-propagation.spec.ts`, `metrics.spec.ts`, `slow-log.spec.ts`, `test_metrics.py`), and `docs/PERFORMANCE.md`.
 - Docs updated: `PERFORMANCE.md`, `RUNBOOK.md`, `ARCHITECTURE.md`, `ENVIRONMENT.md`, `CODEMAP.md`, `PROGRESS.md`, `CHANGELOG.md`, `TESTING.md`.

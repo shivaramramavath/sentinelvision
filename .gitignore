@@ -38,6 +38,7 @@ playwright-report/
 test-results/
 tests/data/**
 !tests/data/README.md
+data/
 
 # OS & editors
 .DS_Store

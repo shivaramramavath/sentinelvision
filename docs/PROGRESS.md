@@ -17,7 +17,7 @@ Tick a phase only when code, tests, docs and commits are done. Add the final com
 - [x] Phase 09: Observability baseline (trace propagation, OTel, Prometheus `/metrics`, Grafana & alerts, `PERFORMANCE.md` verified)
 
 ## Part 2: ML groundwork
-- [ ] Phase 10: Data collection, consent and annotation
+- [ ] Phase 10: Data collection, consent and annotation (BLOCKED: protocol, consent templates, and `ManifestVerifier` ready; physical multi-day capture, signed consent, and human CVAT annotations pending)
 - [ ] Phase 11: Offline ML feasibility spike
 - [ ] Phase 11b: Experiment tracking and dataset versioning
 

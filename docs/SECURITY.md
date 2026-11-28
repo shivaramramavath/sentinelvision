@@ -43,6 +43,11 @@ Models load only from hash-verified artifacts; activation is audited; the ML ser
 - [ ] helmet, CORS allowlist, Redis-backed throttling, CSP with nonce
 - [ ] DTO validation on every route; IDOR tests for every id route
 - [ ] Secrets only in env; secret scanning and dependency audit in CI
+
+## Research Data Handling (Phase 10)
+- Raw footage, CVAT annotations, and the participant consent register (`P001` -> real name) live strictly on encrypted external/volume storage outside Git (`data/` and `*.mp4` are `.gitignore`d).
+- Templates live in `docs/consent/`; signed copies are never committed.
+- Participant withdrawal deletes all corresponding raw footage, annotations, and manifest entries within 7 days.
 - [ ] No tokens in browser storage; server-only modules never in the client bundle
 - [ ] Import-boundary check green; outbox and relay monitored
 - [ ] Legal basis, consent and the training policy reviewed by the institution's data-protection officer

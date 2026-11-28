@@ -1,5 +1,5 @@
-﻿import { EmptyState } from '@/shared/components/feedback/empty-state';
+﻿import { RegisterForm } from '@/features/auth/components/register-form';
 
-export default function StubPage() {
-  return <EmptyState title="Register" description="Available after phase 17" />;
+export default function RegisterPage() {
+  return <RegisterForm />;
 }

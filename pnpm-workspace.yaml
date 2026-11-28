@@ -11,3 +11,4 @@ allowBuilds:
   msgpackr-extract: true
   '@scarf/scarf': false
   protobufjs: false
+  argon2: true

@@ -41,6 +41,10 @@ export const EnvSchema = z.object({
   CLOUDINARY_API_KEY: z.string().min(1, 'CLOUDINARY_API_KEY is required'),
   CLOUDINARY_API_SECRET: z.string().min(1, 'CLOUDINARY_API_SECRET is required'),
   CLOUDINARY_ROOT_FOLDER: z.string().min(1).default('sentinel/dev'),
+
+  WEB_URL: z.string().url().default('http://localhost:3000'),
+  BREVO_API_KEY: z.string().optional(),
+  MAIL_FROM: z.string().min(1).default('noreply@sentinelvision.local'),
 });
 
 export type AppConfig = z.infer<typeof EnvSchema>;

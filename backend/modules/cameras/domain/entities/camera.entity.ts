@@ -1,0 +1,60 @@
+import { BaseEntity } from '../../../../libs/core/domain/entities/base.entity.js';
+import type { CameraStatus, CameraType } from '../enums/camera.enums.js';
+
+export interface CameraProps {
+  id: string;
+  type: CameraType;
+  name: string;
+  description?: string;
+  lat: number;
+  lng: number;
+  heading: number;
+  fovDeg: number;
+  rangeM: number;
+  rtspUrlEncrypted?: string;
+  deviceId?: string;
+  clockOffsetMs: number;
+  status: CameraStatus;
+  lastHeartbeatAt?: Date;
+  createdBy: string;
+  deletedAt: Date | null;
+  createdAt?: Date;
+  updatedAt?: Date;
+}
+
+export class CameraEntity extends BaseEntity {
+  type: CameraType;
+  name: string;
+  description?: string;
+  lat: number;
+  lng: number;
+  heading: number;
+  fovDeg: number;
+  rangeM: number;
+  rtspUrlEncrypted?: string;
+  deviceId?: string;
+  clockOffsetMs: number;
+  status: CameraStatus;
+  lastHeartbeatAt?: Date;
+  createdBy: string;
+  deletedAt: Date | null;
+
+  constructor(props: CameraProps) {
+    super(props.id, props.createdAt, props.updatedAt);
+    this.type = props.type;
+    this.name = props.name;
+    this.description = props.description;
+    this.lat = props.lat;
+    this.lng = props.lng;
+    this.heading = props.heading;
+    this.fovDeg = props.fovDeg;
+    this.rangeM = props.rangeM;
+    this.rtspUrlEncrypted = props.rtspUrlEncrypted;
+    this.deviceId = props.deviceId;
+    this.clockOffsetMs = props.clockOffsetMs;
+    this.status = props.status;
+    this.lastHeartbeatAt = props.lastHeartbeatAt;
+    this.createdBy = props.createdBy;
+    this.deletedAt = props.deletedAt;
+  }
+}

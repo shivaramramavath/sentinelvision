@@ -3,10 +3,12 @@ import { baselineMigration } from './0001-baseline.js';
 import { createOutboxIndexesMigration } from './20261128-1200-create-outbox-indexes.js';
 import { createUsersIndexesMigration } from './20261128-1400-create-users-indexes.js';
 import { createAuditLedgerIndexesMigration } from './20261128-1900-create-audit-ledger-indexes.js';
+import { createCamerasIndexesMigration } from './20261128-2000-create-cameras-indexes.js';
 
 export const migrations: Migration[] = [
   baselineMigration,
   createOutboxIndexesMigration,
   createUsersIndexesMigration,
   createAuditLedgerIndexesMigration,
+  createCamerasIndexesMigration,
 ];

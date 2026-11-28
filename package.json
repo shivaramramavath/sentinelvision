@@ -16,10 +16,23 @@
     "test": "pnpm -r test && pnpm test:ml",
     "test:ml": "node scripts/run-ml.mjs pytest tests",
     "build": "pnpm -r build",
-    "dev": "pnpm -r --parallel dev"
+    "dev": "pnpm -r --parallel dev",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,jsx,mjs,cjs,json,css,yml,yaml}": [
+      "prettier --write"
+    ],
+    "ml-service/**/*.py": [
+      "node scripts/run-ml.mjs ruff check src tests"
+    ]
   },
   "devDependencies": {
+    "@commitlint/cli": "^21.2.4",
+    "@commitlint/config-conventional": "^21.2.4",
     "dependency-cruiser": "^18.9.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.2",
     "prettier": "^3.10.1"
   }
 }

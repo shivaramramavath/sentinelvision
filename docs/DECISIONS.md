@@ -54,3 +54,9 @@
 - Context: The web shell must enforce a minimal black-and-white design system, responsive desktop/mobile navigation, and consistent API envelope unwrapping while keeping authenticated data fetching on the client.
 - Decision: Use Server Component layouts (`(dashboard)`, `(auth)`, `(mobile)`, `(public)`) with client islands (`Sidebar`, `Topbar`, `BottomTabs`, `CommandPalette`), Tailwind v4 CSS variables (`#ffffff`/`#0a0a0a` inverted in `.dark`), Zustand (`useUiStore`), TanStack Query (`createQueryClient`, `qk`), and Axios (`apiClient`, `BaseApiService`, `ApiError`) unwrapping `{ success, data, error }`.
 - Consequences: Zero mock/placeholder data in route stubs, uniform error handling across future feature modules, and verified desktop (1280px) + mobile (390px) shell rendering.
+
+### ADR-035: Server-Only Boundaries & Parallel Slot Error Isolation
+- Date: 2026-11-28
+- Context: Next.js App Router segments need consistent loading skeletons, isolated error recovery for parallel slots, and strict separation between server-only helpers (`API_ORIGIN`, uncached `serverFetch`) and client islands (which fetch authenticated data via in-memory access tokens per ADR-013).
+- Decision: Enforce `import 'server-only'` in `frontend/src/server/*` paired with ESLint `no-restricted-imports` blocking `@/server/*` in shared/feature/infrastructure/error modules; wrap dynamic server slots (such as `/admin/system/@system`) in `<Suspense>` with matching skeletons and dedicated `error.tsx`/`default.tsx` files.
+- Consequences: `serverFetch` automatically sets `cache: 'no-store'` whenever `Authorization` or `Cookie` headers are present, and a failing parallel slot renders `<SegmentError>` without breaking the parent layout.

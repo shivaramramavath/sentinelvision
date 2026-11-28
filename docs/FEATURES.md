@@ -13,7 +13,7 @@ Status: `planned`, `in progress`, `done`, `BLOCKED` (missing data, licensed data
 | 05b | Worker app, unit of work and transactional outbox | Reliable event publishing after commit; background work isolated from the API. | planned |
 | 06 | FastAPI skeleton | ML health and readiness, service token auth, lazy model registry, stage runner with timings. | planned |
 | 07 | Next.js shell and design system | Black-and-white design system, light and dark, icon-rail sidebar, bottom tabs on mobile, command palette, route stubs. | done |
-| 07b | Frontend rendering foundation | Skeletons for every view type, per-slot error isolation, admin System status slot with real readiness data, ESLint boundary rule. | planned |
+| 07b | Frontend rendering foundation | Skeletons for every view type, per-slot error isolation, admin System status slot with real readiness data, ESLint boundary rule. | done |
 | 08 | API and event contracts | Typed client that cannot drift, validated events, versioning policy. | planned |
 | 09 | Observability baseline | Trace ids across web, API, ML and Kafka headers; Prometheus metrics; Grafana dashboards; slow request logs; alert rules. | planned |
 | 10 | Data collection, consent and annotation | Data plan, consent forms, recording protocol, annotation protocol, dataset splits, storage rules. | planned |

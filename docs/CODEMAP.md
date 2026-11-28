@@ -126,10 +126,11 @@ frontend/components.json  frontend/playwright.config.ts  frontend/tests/{unit/,e
 
 ### Phase 07b: Frontend rendering foundation
 ```text
-frontend/src/shared/components/feedback/skeletons/{page,dashboard,table,card,chart,form,detail}-skeleton.tsx
+frontend/src/shared/components/feedback/skeletons/{page,dashboard,table,card,chart,form,detail}-skeleton.tsx  index.ts
 frontend/src/shared/components/feedback/{segment-error,not-found-view}.tsx
-frontend/src/app/(dashboard)/admin/system/{layout,page}.tsx  @system/{page,loading,error,default}.tsx
-frontend/src/server/{fetch,env}.ts  frontend/scripts/new-segment.ts
+frontend/src/app/(dashboard)/admin/system/{layout,page,loading,error,not-found}.tsx  @system/{page,loading,error,default}.tsx
+frontend/src/server/{env,fetch,health.service}.ts  frontend/scripts/new-segment.ts
+frontend/eslint.config.mjs  frontend/tests/{unit/{skeletons,error-not-found,new-segment,server-fetch}.test.ts*,e2e/rendering.spec.ts}
 docs/FRONTEND_RENDERING.md
 ```
 

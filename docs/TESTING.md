@@ -51,6 +51,7 @@ Every integration test run uses `withTestNamespace()` (`backend/test/support/nam
 | 05b | 2026-11-28 | `unit-of-work.spec.ts` (1: Atlas tx commit & abort), `base-use-case.spec.ts` (1), `outbox-delivery.spec.ts` (4: crash recovery, 2-worker race, stale claim reclaim, permanent failure + metrics), `worker:start` boot check | Passed | All 25 unit/integration tests + 18 e2e tests passed against real Atlas & Redis |
 | 06 | 2026-11-28 | `test_health.py` (1), `test_namespace_isolation.py` (1), `test_settings_and_errors.py` (2), `test_readiness.py` (2: real Redis/Kafka/Pinecone + 503 on unreachable Redis), `test_service_auth.py` (1), `test_model_registry.py` (2), `test_pipeline_runner.py` (2) | Passed | 11/11 pytest tests + ruff check passed |
 | 07 | 2026-11-28 | `pnpm --filter frontend lint`, `typecheck`, `test` (`page.test.tsx`, `api-client.test.ts`, `shared-components.test.tsx`), `build`, `test:e2e` (`shell.spec.ts` desktop 1280px & mobile 390px) | Passed | 9/9 Vitest unit tests + 6/6 Playwright E2E tests passed; Lighthouse CLI not installed locally |
+| 07b | 2026-11-28 | `pnpm --filter frontend lint` (+ `no-restricted-imports` check), `typecheck`, `test` (17 unit), `build`, `test:e2e` (`shell.spec.ts` + `rendering.spec.ts`), live API + Redis stop/start slot isolation check | Passed | 17/17 Vitest + 10/10 Playwright E2E passed; CLS < 0.1; Redis stop broke only `@system` slot and Retry recovered |
 
 ## Measured metrics (fill only with measured values)
 | Metric | Value | Dataset | Hardware | Command | Date |

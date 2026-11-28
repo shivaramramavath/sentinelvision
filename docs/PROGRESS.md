@@ -12,7 +12,7 @@ Tick a phase only when code, tests, docs and commits are done. Add the final com
 - [x] Phase 05b: Worker app, unit of work and transactional outbox (25/25 unit/integration + 18/18 e2e tests verified)
 - [x] Phase 06: FastAPI skeleton (11/11 pytest + ruff verified)
 - [x] Phase 07: Next.js shell and design system (9/9 unit + 6/6 Playwright e2e verified)
-- [ ] Phase 07b: Frontend rendering foundation
+- [x] Phase 07b: Frontend rendering foundation (17/17 unit + 10/10 Playwright e2e verified)
 - [ ] Phase 08: API and event contracts
 - [ ] Phase 09: Observability baseline
 

@@ -4,6 +4,10 @@ One entry per phase, newest first. Format: Added, Changed, Removed, Docs updated
 
 ## Unreleased
 
+### Phase 07b: Frontend rendering foundation (2026-11-28)
+- Added: 7 reusable skeleton components (`PageSkeleton`, `DashboardSkeleton`, `TableSkeleton`, `CardSkeleton`, `ChartSkeleton`, `FormSkeleton`, `DetailSkeleton`), `SegmentError` + `NotFoundView`, `docs/FRONTEND_RENDERING.md` + `scripts/new-segment.ts` generator, `/admin/system` parallel route (`@system/{page,loading,error,default}.tsx`), `server-only` helpers (`src/server/{env,fetch,health.service}.ts`) with ESLint `no-restricted-imports` boundary rule, 8 new Vitest unit tests (17 total), and Playwright rendering foundation tests.
+- Docs updated: `FRONTEND_RENDERING.md`, `ARCHITECTURE.md`, `CODEMAP.md`, `DECISIONS.md`, `FEATURES.md`, `PROGRESS.md`, `CHANGELOG.md`, `TESTING.md`.
+
 ### Phase 07: Next.js shell and design system (2026-11-28)
 - Added: shadcn/ui black-and-white design system (`globals.css` tokens, light/dark `ThemeProvider`, `ThemeToggle`, 19 UI primitives), Server Component app shell (`Sidebar`, `Topbar`, `Breadcrumbs`, `BottomTabs`, `CommandPalette`, `EmptyState`), route stubs across `(dashboard)`, `(auth)`, `(mobile)`, `(public)` plus `/api/health`, `createQueryClient` + `qk` + `QueryProvider`, Axios envelope client (`apiClient`, `ApiError`, `BaseApiService`), `useUiStore`, shared UI components (`PageHeader`, `StatusDot`, `DataTable`, `ConfirmDialog`, `TableSkeleton`, `CardGridSkeleton`, `PageSkeleton`), 9 Vitest unit tests, and 6 Playwright E2E smoke tests (1280px desktop & 390px mobile) wired into CI.
 - Docs updated: `CODEMAP.md`, `ARCHITECTURE.md`, `DECISIONS.md`, `ENVIRONMENT.md`, `FEATURES.md`, `PROGRESS.md`, `CHANGELOG.md`, `TESTING.md`.

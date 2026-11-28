@@ -10,6 +10,7 @@
     "build": "nest build api && nest build worker",
     "format": "prettier --write \"apps/**/*.ts\" \"libs/**/*.ts\" \"modules/**/*.ts\" \"test/**/*.ts\"",
     "start": "nest start api",
+    "dev": "nest start api --watch",
     "start:dev": "nest start api --watch",
     "start:worker": "nest start worker",
     "start:worker:dev": "nest start worker --watch",

@@ -8,9 +8,18 @@
     "pnpm": ">=9.0.0"
   },
   "scripts": {
-    "lint": "echo \"lint placeholder\"",
-    "format": "echo \"format placeholder\"",
-    "test": "echo \"test placeholder\"",
-    "build": "echo \"build placeholder\""
+    "lint": "pnpm -r lint && pnpm lint:ml && pnpm lint:boundaries",
+    "lint:ml": "node scripts/run-ml.mjs ruff check src tests",
+    "lint:boundaries": "depcruise --config .dependency-cruiser.cjs backend/apps backend/libs backend/modules frontend/src",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,mjs,cjs,json,css,yml,yaml}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,mjs,cjs,json,css,yml,yaml}\"",
+    "test": "pnpm -r test && pnpm test:ml",
+    "test:ml": "node scripts/run-ml.mjs pytest tests",
+    "build": "pnpm -r build",
+    "dev": "pnpm -r --parallel dev"
+  },
+  "devDependencies": {
+    "dependency-cruiser": "^18.9.0",
+    "prettier": "^3.10.1"
   }
 }

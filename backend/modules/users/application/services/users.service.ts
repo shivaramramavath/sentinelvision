@@ -69,6 +69,30 @@ export class UsersService extends BaseService {
     );
   }
 
+  async createActiveOAuthUser(input: {
+    email: string;
+    name: string;
+    provider: string;
+    providerId: string;
+  }): Promise<UserEntity> {
+    return this.userRepository.create({
+      email: input.email.trim().toLowerCase(),
+      name: input.name.trim(),
+      role: Role.Viewer,
+      status: UserStatus.Active,
+      emailVerified: true,
+      providers: [{ provider: input.provider, providerId: input.providerId }],
+    });
+  }
+
+  async linkOAuthProvider(
+    id: string,
+    provider: string,
+    providerId: string,
+  ): Promise<UserEntity | null> {
+    return this.userRepository.linkProvider(id, provider, providerId);
+  }
+
   async markVerified(
     id: string,
     ctx?: TxSessionContext,

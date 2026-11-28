@@ -34,4 +34,9 @@ export interface IUserRepository extends IRepository<UserEntity> {
   updateRole(id: string, role: Role): Promise<UserEntity | null>;
   updateStatus(id: string, status: UserStatus): Promise<UserEntity | null>;
   softDeleteUser(id: string): Promise<boolean>;
+  linkProvider(
+    id: string,
+    provider: string,
+    providerId: string,
+  ): Promise<UserEntity | null>;
 }

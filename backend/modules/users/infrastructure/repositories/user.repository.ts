@@ -151,4 +151,20 @@ export class UserRepository
       .exec();
     return res.modifiedCount > 0;
   }
+
+  async linkProvider(
+    id: string,
+    provider: string,
+    providerId: string,
+  ): Promise<UserEntity | null> {
+    const doc = await this.model
+      .findOneAndUpdate(
+        { _id: id, ...this.defaultFilter() },
+        { $addToSet: { providers: { provider, providerId } } },
+        { returnDocument: 'after' },
+      )
+      .lean<UserDocument>()
+      .exec();
+    return doc ? this.mapper.toDomain(doc) : null;
+  }
 }

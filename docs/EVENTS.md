@@ -1,6 +1,6 @@
 # Events, Queues and Cron
 
-Status: planned. Every integration event carries `schemaVersion`, `eventId`, `ts`. For each event define: name, version, producer, consumer, schema, delivery guarantee, retry, dead-letter handling, idempotency, ordering. Delivery is **at-least-once** (transactional outbox); consumers are idempotent (Redis `SET NX evt:{id}` plus unique indexes). Never assume exactly-once.
+Status: contracts defined & validated (`contracts/events/*.v1.json`, `AjvEventValidator`, `ml-service/src/core/types/events.py`); policy in `docs/CONTRACTS.md`. Every integration event carries `schemaVersion`, `eventId`, `ts`. For each event define: name, version, producer, consumer, schema, delivery guarantee, retry, dead-letter handling, idempotency, ordering. Delivery is **at-least-once** (transactional outbox); consumers are idempotent (Redis `SET NX evt:{id}` plus unique indexes). Never assume exactly-once.
 
 ## Transactional outbox
 A use case writes its data and an `outbox` row in one Mongo transaction. The relay (worker) claims pending rows, dispatches by type (queue, Kafka, domain event bus), marks them sent, retries with backoff and marks failed after N attempts with an alert.

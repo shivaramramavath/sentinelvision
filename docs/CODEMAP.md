@@ -136,10 +136,10 @@ docs/FRONTEND_RENDERING.md
 
 ### Phase 08: API and event contracts
 ```text
-contracts/openapi.json  contracts/events/{frames.raw,tracks.updated,matches.candidate,candidates.emitted,camera.events,audit.events}.v1.json
-backend/scripts/export-openapi.ts  backend/libs/infrastructure/messaging/events/base-event.handler.ts  backend/libs/common/events/event-validator.ts
+contracts/openapi.json  contracts/events/{frames.raw,tracks.updated,matches.candidate,candidates.emitted,camera.events,audit.events}.v1.json  contracts/events/samples/
+backend/scripts/export-openapi.ts  backend/tsconfig.openapi.json  backend/libs/infrastructure/messaging/events/base-event.handler.ts  backend/libs/common/events/event-validator.ts
 frontend/src/infrastructure/api/generated/schema.d.ts  frontend/src/lib/api/http.ts
-ml-service/src/core/types/events.py
+ml-service/src/core/types/events.py  ml-service/tests/unit/test_event_contracts.py  backend/test/unit/event-contracts.spec.ts
 docs/CONTRACTS.md
 ```
 

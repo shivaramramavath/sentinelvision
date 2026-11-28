@@ -60,3 +60,9 @@
 - Context: Next.js App Router segments need consistent loading skeletons, isolated error recovery for parallel slots, and strict separation between server-only helpers (`API_ORIGIN`, uncached `serverFetch`) and client islands (which fetch authenticated data via in-memory access tokens per ADR-013).
 - Decision: Enforce `import 'server-only'` in `frontend/src/server/*` paired with ESLint `no-restricted-imports` blocking `@/server/*` in shared/feature/infrastructure/error modules; wrap dynamic server slots (such as `/admin/system/@system`) in `<Suspense>` with matching skeletons and dedicated `error.tsx`/`default.tsx` files.
 - Consequences: `serverFetch` automatically sets `cache: 'no-store'` whenever `Authorization` or `Cookie` headers are present, and a failing parallel slot renders `<SegmentError>` without breaking the parent layout.
+
+### ADR-036: Contract-First OpenAPI & Dual-Validated Event Schemas
+- Date: 2026-11-28
+- Context: Frontend, NestJS backend, and Python ML service must never drift on REST payloads or Kafka event shapes.
+- Decision: Export NestJS Swagger OpenAPI deterministically to `contracts/openapi.json`, generate `frontend/src/infrastructure/api/generated/schema.d.ts` via `openapi-typescript` (consumed only through `frontend/src/lib/api/http.ts`), and validate all 6 Kafka event families against `contracts/events/*.v1.json` in both NestJS (`AjvEventValidator` + `BaseEventHandler`) and ML (`ml-service/src/core/types/events.py` Pydantic v2 models), gated in CI with `git diff --exit-code` and round-trip sample tests.
+- Consequences: Any unregenerated DTO/route change or invalid event schema fails CI immediately; breaking event changes require `v2` schemas and a consumer-first dual-read rollout.

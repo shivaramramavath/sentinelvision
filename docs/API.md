@@ -38,8 +38,8 @@ Status: planned. Base path `/api/v1`. Roles: super_admin, investigator, reviewer
 ### Phase 07b: Frontend rendering foundation
 - Web: `/admin/system` with slot `@system`.
 
-### Phase 08: API and event contracts
-- None.
+### Phase 08: API and event contracts (built)
+- None (no new HTTP routes). Exports `contracts/openapi.json` via `pnpm contracts:export` and generates `frontend/src/infrastructure/api/generated/schema.d.ts` + `frontend/src/lib/api/http.ts` via `pnpm contracts:gen` with CI drift enforcement.
 
 ### Phase 09: Observability baseline
 - API and ML: `GET /metrics` (internal network only).

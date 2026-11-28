@@ -4,6 +4,10 @@ One entry per phase, newest first. Format: Added, Changed, Removed, Docs updated
 
 ## Unreleased
 
+### Phase 08: API and event contracts (2026-11-28)
+- Added: `backend/scripts/export-openapi.ts` + `contracts/openapi.json` (`pnpm contracts:export`), `openapi-typescript` generated `frontend/src/infrastructure/api/generated/schema.d.ts` + `frontend/src/lib/api/http.ts` (`pnpm contracts:gen`), 6 event JSON Schemas in `contracts/events/*.v1.json` + sample fixtures in `contracts/events/samples/`, `AjvEventValidator` (`IEventValidator`) + `BaseEventHandler` in `backend/`, Pydantic v2 event models in `ml-service/src/core/types/events.py`, round-trip contract tests (`backend/test/unit/event-contracts.spec.ts`, `ml-service/tests/unit/test_event_contracts.py`), CI `contracts` drift & test job, and `docs/CONTRACTS.md`.
+- Docs updated: `CONTRACTS.md`, `EVENTS.md`, `API.md`, `CODEMAP.md`, `DECISIONS.md`, `PROGRESS.md`, `CHANGELOG.md`, `TESTING.md`.
+
 ### Phase 07b: Frontend rendering foundation (2026-11-28)
 - Added: 7 reusable skeleton components (`PageSkeleton`, `DashboardSkeleton`, `TableSkeleton`, `CardSkeleton`, `ChartSkeleton`, `FormSkeleton`, `DetailSkeleton`), `SegmentError` + `NotFoundView`, `docs/FRONTEND_RENDERING.md` + `scripts/new-segment.ts` generator, `/admin/system` parallel route (`@system/{page,loading,error,default}.tsx`), `server-only` helpers (`src/server/{env,fetch,health.service}.ts`) with ESLint `no-restricted-imports` boundary rule, 8 new Vitest unit tests (17 total), and Playwright rendering foundation tests.
 - Docs updated: `FRONTEND_RENDERING.md`, `ARCHITECTURE.md`, `CODEMAP.md`, `DECISIONS.md`, `FEATURES.md`, `PROGRESS.md`, `CHANGELOG.md`, `TESTING.md`.

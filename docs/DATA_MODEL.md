@@ -94,8 +94,8 @@ All vectors of a case are deleted when the case closes.
 ### Phase 17: Frontend auth and protected routes
 - Client: `auth.store` (token in memory, user, permissions).
 
-### Phase 18: Step-up authentication and profile
-- Redis `stepup:{sid}`, `otp:{userId}`, `otp:send:{userId}`.
+### Phase 18: Step-up authentication and profile (built)
+- Redis `stepup:{sid}` (TTL 300 s), `otp:{userId}` (`{ hash, attempts }`, TTL 300 s, max 5 attempts), `otp:cooldown:{userId}` (TTL 60 s), `otp:send:{userId}` (TTL 900 s, max 3). Mongo `users` (`name`, `passwordHash`).
 
 ### Phase 19: Audit ledger (hash chain)
 - Mongo `audit_ledger`.

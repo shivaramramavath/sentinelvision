@@ -260,20 +260,14 @@ frontend/tests/{unit/auth-refresh.test.ts,e2e/auth.spec.ts}  backend/scripts/see
 ### Phase 18: Step-up authentication and profile
 ```text
 backend/modules/auth/
-  domain/          value-objects/  events/  interfaces/  enums/
-  application/     use-cases/{step-up.use-case.ts,send-step-up-otp.use-case.ts}  services/  dto/  mappers/  validators/  interfaces/
-  infrastructure/  cache/{auth-object-cache.service,auth-list-cache.service,auth-cache.keys,auth-cache.module}.ts  messaging/{publishers/auth.publisher.ts,contracts/}  auth-queue.module.ts
-  presentation/    controllers/{auth.controller.ts}  guards/  decorators/  dto/
-  auth.module.ts  auth.tokens.ts
-  (presentation/guards/step-up.guard.ts)
-
-backend/modules/users/
-  domain/          value-objects/  events/  interfaces/  enums/
-  application/     use-cases/{change-password.use-case.ts,update-profile.use-case.ts}  services/  dto/  mappers/  validators/  interfaces/
-  infrastructure/  cache/{users-object-cache.service,users-list-cache.service,users-cache.keys,users-cache.module}.ts  messaging/{publishers/users.publisher.ts,contracts/}  users-queue.module.ts
-  presentation/    controllers/{users.controller.ts}  guards/  decorators/  dto/
-  users.module.ts  users.tokens.ts
-frontend/src/app/(dashboard)/profile/  frontend/src/features/profile/components/{profile-form,password-form,sessions-table}.tsx  frontend/src/features/auth/components/step-up-dialog.tsx  hooks/use-step-up.ts
+  domain/interfaces/step-up-verifier.interface.ts  application/services/step-up.service.ts
+  infrastructure/security/{password-step-up.verifier.ts,otp-step-up.verifier.ts}
+  presentation/{controllers/step-up.controller.ts,decorators/require-step-up.decorator.ts,dto/step-up.dto.ts,guards/step-up.guard.ts}
+backend/modules/users/presentation/{controllers/users.controller.ts,dto/profile.dto.ts}
+frontend/src/app/(dashboard)/profile/{page.tsx,loading.tsx,error.tsx}
+frontend/src/features/profile/components/{profile-form,password-form,sessions-table}.tsx
+frontend/src/features/auth/{components/step-up-dialog.tsx,hooks/use-step-up.ts,stores/step-up.store.ts}
+backend/test/e2e/auth-step-up.e2e-spec.ts  frontend/tests/e2e/profile-stepup.spec.ts
 ```
 
 ### Phase 19: Audit ledger (hash chain)

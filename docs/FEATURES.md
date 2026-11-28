@@ -25,7 +25,7 @@ Status: `planned`, `in progress`, `done`, `BLOCKED` (missing data, licensed data
 | 15 | Roles, permissions and four-eyes guard | Five roles, permission map, user admin API, permission endpoint. | done |
 | 16 | OAuth sign-in (Google and GitHub) | Google and GitHub sign-in, safe account linking, one-time code handoff. | done |
 | 17 | Frontend auth and protected routes | Auth pages, role-aware navigation, 403 page, per-role e2e tests. | done |
-| 18 | Step-up authentication and profile | Password or emailed OTP step-up, protected sensitive actions, profile and sessions UI. | planned |
+| 18 | Step-up authentication and profile | Password or emailed OTP step-up, protected sensitive actions, profile and sessions UI. | done |
 | 19 | Audit ledger (hash chain) | Record auth and later events, verify chain, search ledger. | planned |
 | 20 | Camera entity and CRUD | Camera CRUD, map list, audited RTSP reveal. | planned |
 | 21 | Mobile registration and admin approval | Mobile register and login, device request, admin approve, reject, revoke. | planned |

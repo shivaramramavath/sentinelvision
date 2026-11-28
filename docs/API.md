@@ -85,8 +85,11 @@ Status: planned. Base path `/api/v1`. Roles: super_admin, investigator, reviewer
 ### Phase 17: Frontend auth and protected routes
 - Web: `/login`, `/register`, `/verify-email`, `/forgot-password`, `/reset-password`, `/oauth/callback`, `/403`.
 
-### Phase 18: Step-up authentication and profile
-- API: `POST /auth/step-up`, `POST /auth/step-up/otp`, `PATCH /users/me`, `POST /users/me/password`. Web: `/profile`.
+### Phase 18: Step-up authentication and profile (built)
+- `POST /api/v1/auth/step-up`: verifies `password` or 6-digit `otp`, sets `stepup:{sid}` in Redis for 300 s (`{ verified: true, expiresIn: 300 }`).
+- `POST /api/v1/auth/step-up/otp`: generates CSPRNG 6-digit OTP (`sha256` stored in `otp:{userId}` for 5 min, max 5 attempts), enforces 60 s cooldown + 3 sends / 15 min, enqueues `step-up-otp` email.
+- `@RequireStepUp()` + `StepUpGuard` (`403 AUTH_STEP_UP_REQUIRED` when `stepup:{sid}` missing) applied to `PATCH /api/v1/users/:id/role`, `PATCH /api/v1/users/:id/status`, `DELETE /api/v1/users/:id`, and `POST /api/v1/users/me/password`.
+- `PATCH /api/v1/users/me` (`UpdateProfileDto`), `POST /api/v1/users/me/password` (`ChangePasswordDto`, revokes other sessions while keeping current `sid`). Web: `/profile`.
 
 ### Phase 19: Audit ledger (hash chain)
 - API: `GET /admin/audit`, `GET /admin/audit/verify`. Queue: `audit-write`.

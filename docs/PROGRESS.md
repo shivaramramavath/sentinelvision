@@ -28,7 +28,7 @@ Tick a phase only when code, tests, docs and commits are done. Add the final com
 - [x] Phase 15: Roles, permissions and four-eyes guard (5-role matrix E2E, `FourEyesGuard` unit, `create-admin` CLI, deny-by-default verified)
 - [x] Phase 16: OAuth sign-in (Google and GitHub) (`BaseOAuthProvider`, `GoogleProvider`, `GithubProvider`, `OAuthStateService`, `OAuthService`, `OAuthController` E2E verified; live Google/GitHub browser sign-in BLOCKED without OAuth client credentials)
 - [x] Phase 17: Frontend auth and protected routes (Next.js `/api/*` proxy rewrites, `AuthService`/`UserService`, memory-only `auth.store`, single-flight 401 refresh, `AuthProvider`, 6 auth pages, `route-access.ts`, `middleware.ts`, `RoleGuard`/`Can`/`/403`, filtered nav, 5-role Playwright E2E verified)
-- [ ] Phase 18: Step-up authentication and profile
+- [x] Phase 18: Step-up authentication and profile (`StepUpService`, `PasswordStepUpVerifier`/`OtpStepUpVerifier`, `@RequireStepUp()` + `StepUpGuard`, `UsersController` `/users/me*`, `/profile` UI + `StepUpDialog` Axios retry, backend + Playwright E2E verified; live Brevo OTP email send BLOCKED without `BREVO_API_KEY`)
 - [ ] Phase 19: Audit ledger (hash chain)
 
 ## Part 4: Cameras and streaming

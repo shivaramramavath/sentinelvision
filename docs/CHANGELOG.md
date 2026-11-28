@@ -4,6 +4,10 @@ One entry per phase, newest first. Format: Added, Changed, Removed, Docs updated
 
 ## Unreleased
 
+### Phase 18: Step-up authentication and profile (2026-11-28)
+- Added: `IStepUpVerifier` / `PasswordStepUpVerifier` / `OtpStepUpVerifier`, `StepUpService` (`stepup:{sid}` 300s, `otp:{userId}` hashed + 5 attempts, 60s cooldown, 3/15m send limit), `StepUpController` (`POST /auth/step-up`, `POST /auth/step-up/otp`), `@RequireStepUp()` + `StepUpGuard` (`403 AUTH_STEP_UP_REQUIRED`), `UsersController` (`PATCH /users/me`, `POST /users/me/password` keeping current `sid`), `step-up-otp` mail template, `/profile` UI (`ProfileForm`, `PasswordForm`, `SessionsTable`), `StepUpDialog` + Axios `AUTH_STEP_UP_REQUIRED` retry, and `auth-step-up.e2e-spec.ts` + `profile-stepup.spec.ts`.
+- Docs updated: `API.md`, `SECURITY.md`, `DATA_MODEL.md`, `CODEMAP.md`, `FEATURES.md`, `PROGRESS.md`, `CHANGELOG.md`, `TESTING.md`.
+
 ### Phase 17: Frontend auth and protected routes (2026-11-28)
 - Added: `next.config.ts` `/api/:path*` rewrites, `AuthService`/`UserService` (`BaseApiService` + `IAuthService`/`IUserService`), memory-only `auth.store` + `user.store`, single-flight 401 Axios refresh interceptor, `AuthProvider`, auth pages (`/login`, `/register`, `/verify-email`, `/forgot-password`, `/reset-password`, `/oauth/callback`, `/403`), `route-access.ts`, `middleware.ts`, `RoleGuard`/`Can`, permission-filtered `Sidebar`/`CommandPalette`/`BottomTabs`/`Topbar` sign-out, `auth-refresh.test.ts`, and 5-role Playwright `auth.spec.ts`.
 - Docs updated: `CODEMAP.md`, `SECURITY.md`, `FEATURES.md`, `ARCHITECTURE.md`, `PROGRESS.md`, `CHANGELOG.md`, `TESTING.md`.

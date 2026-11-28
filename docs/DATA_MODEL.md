@@ -1,0 +1,245 @@
+# Data Model
+
+Status: target. **MongoDB** is the source of truth, **Pinecone** holds vectors only, **Redis** holds cache, sessions, locks, queues and temporary state (never the only copy of important data). Indexes and TTLs are created only by migrations. All timestamps are UTC.
+
+## Collections (summary)
+users, cameras, camera_devices, topology_edges, consent_records, cases, counters, reference_images, candidates, evidence, sightings, sighting_images, reviews, calibration_labels, journeys, notifications (TTL), reports, system_settings, verification_settings, threshold_profiles, model_versions, model_metrics_daily, shadow_reports, training_datasets, training_runs, data_requests, outbox, audit_ledger (append-only), migrations.
+
+## Pinecone
+| Index | Dim | Metric | Namespaces | Metadata |
+|---|---|---|---|---|
+| sentinel-face (and versioned `-v{n}`) | read from the model config, asserted | cosine | `active` (references), `trail` (sightings, per case), `hardneg` (Re-ID only, per case) | caseId, imageId or sightingId, poseBin, quality, modelVersion, embeddingVersion, source |
+| sentinel-reid (and versioned) | read from the model config, asserted | cosine | same | same |
+All vectors of a case are deleted when the case closes.
+
+## Cache table (what, why, TTL, invalidation)
+| Key | Why | TTL | Invalidation |
+|---|---|---|---|
+| `cache:{module}:{entity}:{id}` | cache-aside reads by id | 30-120 s | module cache listener on events |
+| `cache:{module}:list:v{n}:{hash}` | filtered lists | 30-60 s | list cache `invalidateAll()` bumps `cache:{module}:list:ver` |
+| `ctx:cameras`, `ctx:topology`, `camloc:{cameraId}` | ML context and location snapshots | until rebuilt | rebuilt on camera, offset, topology, location events |
+| `cache:watchlist` | active case and reference counts | until rebuilt | watchlist sync |
+| `cache:analytics:overview` | dashboard counts | 15 s | events |
+| `verif:paused`, `verif:overrides` | auto-verification pause state and override window | none | admin action or recovery rule |
+| `cand:{eventId}:*` | candidate crops waiting for evidence storage | 30 min | expiry |
+
+## Per-phase entities
+
+### Phase 01: Monorepo and CI pipeline
+- None.
+
+### Phase 02: Docker infra (Redis, Kafka) and test-data strategy
+- Kafka topics (see list). Redis: none yet.
+
+### Phase 03: MongoDB, Pinecone and Cloudinary adapters
+- Mongo: none (a throwaway `healthcheck` collection in tests). Pinecone: indexes `sentinel-face`, `sentinel-reid` (512-d, cosine). Cloudinary: folder `sentinel/`.
+
+### Phase 03b: Migrations and index management
+- Mongo: `migrations`. Redis: `lock:migrate`.
+
+### Phase 04: NestJS core skeleton
+- None.
+
+### Phase 05: Redis cache and BullMQ foundation
+- Redis keys: `cache:{module}:{entity}:{id}`, `cache:{module}:list:ver`, `cache:{module}:list:v{n}:{hash}`, `lock:{name}`, `buf:{name}`, BullMQ `bull:{queue}:*`. Queues: email, enroll-reference, evidence-store, audit-write, feedback, report-pdf, notification-fanout, watchlist-sync, db-flush, cleanup.
+
+### Phase 05b: Worker app, unit of work and transactional outbox
+- Mongo `outbox`. Redis: queues, relay lock.
+
+### Phase 06: FastAPI skeleton
+- None.
+
+### Phase 07: Next.js shell and design system
+- Client only: `ui.store` (sidebar, palette).
+
+### Phase 07b: Frontend rendering foundation
+- None.
+
+### Phase 08: API and event contracts
+- Files: `contracts/openapi.json`, `contracts/events/*.v1.json`.
+
+### Phase 09: Observability baseline
+- Prometheus time series (not Mongo).
+
+### Phase 10: Data collection, consent and annotation
+- Files: manifest JSON with hashes; annotation JSON lines.
+
+### Phase 11: Offline ML feasibility spike
+- CSV and Markdown reports.
+
+### Phase 11b: Experiment tracking and dataset versioning
+- MLflow experiments and runs (SQLite file store), artifact volume.
+
+### Phase 12: Registration, email verification and password reset
+- Mongo `users`. Redis `verify:{hash}`, `reset:{hash}`, `rl:resend:{emailHash}`.
+
+### Phase 13: Login, access token and refresh token
+- Redis `session:{userId}:{sid}`, `sessions:{userId}`, `login:fail:email:{hash}`, `login:fail:ip:{ip}`.
+
+### Phase 14: Session management and reuse detection
+- Redis session fields `family`, `prevRefreshHash`, `deviceLabel`.
+
+### Phase 15: Roles, permissions and four-eyes guard
+- Mongo `users.role`, `users.status`. Redis optional `cache:rbac:role:{role}`.
+
+### Phase 16: OAuth sign-in (Google and GitHub)
+- Mongo `users.providers[]`. Redis `oauthstate:{state}`, `oauthcode:{code}`.
+
+### Phase 17: Frontend auth and protected routes
+- Client: `auth.store` (token in memory, user, permissions).
+
+### Phase 18: Step-up authentication and profile
+- Redis `stepup:{sid}`, `otp:{userId}`, `otp:send:{userId}`.
+
+### Phase 19: Audit ledger (hash chain)
+- Mongo `audit_ledger`.
+
+### Phase 20: Camera entity and CRUD
+- Mongo `cameras`. Redis `cache:cameras:camera:{id}`, `cache:cameras:list:*`.
+
+### Phase 21: Mobile registration and admin approval
+- Mongo `camera_devices`. Redis `cache:devices:*`.
+
+### Phase 22: Socket gateway
+- Redis: Socket.IO adapter keys.
+
+### Phase 23: MediaMTX infra and path provisioning
+- Mongo `cameras.streamPaths`. MediaMTX runtime paths.
+
+### Phase 24: CCTV ingest and live preview
+- Stateless JWT view tokens.
+
+### Phase 25: Mobile WebRTC publishing
+- Stateless JWT publish tokens.
+
+### Phase 26: Mobile resilience
+- Client preferences only (data saver) in localStorage.
+
+### Phase 27: Heartbeat and camera status
+- Redis `hb:{cameraId}`, `buf:camera:lastHeartbeat`, `ctx:cameras`. Mongo `cameras.status`, `lastHeartbeatAt`.
+
+### Phase 28: Clock synchronisation
+- Mongo `cameras.clockOffsetMs`, `clockSamples`, `clockOffsetSource`. Redis `ctx:cameras`.
+
+### Phase 29: Cameras page, map and topology
+- Mongo `topology_edges`. Redis `cache:topology:*`, `ctx:topology`.
+
+### Phase 30: Case entity and CRUD
+- Mongo `cases`, `counters`. Redis `cache:cases:*`.
+
+### Phase 31: Reference photo upload and storage
+- Mongo `reference_images`. Cloudinary `sentinel/cases/{caseId}/references`. Redis `cache:references:*`.
+
+### Phase 32: Camera consent and purpose registry
+- Mongo `consent_records`. Redis `cache:consent:*`.
+
+### Phase 33: ML detection and quality gate service
+- Files: gate config YAML. No database.
+
+### Phase 34: Embeddings and enrollment
+- Pinecone: vectors `{referenceId}:{face|reid}` in namespace `active`. Mongo `reference_images` enrollment fields. Redis `cache:watchlist`.
+
+### Phase 35: Frame sampler and Kafka
+- Redis `frame:{cameraId}:{ts}` (TTL 600 s).
+
+### Phase 36: Detection, tracking and the consumer
+- Redis `evt:{eventId}`. In-process only: `TrackState`.
+
+### Phase 37: Matcher, pose weighting and per-camera normalisation
+- Redis `stats:{cameraId}:{modality}`. Pinecone queries only.
+
+### Phase 38: Temporal consistency and camera plausibility
+- Redis `ctx:cameras`, `ctx:topology`, `lastsighting:{caseId}`.
+
+### Phase 38b: Re-ID training pipeline
+- Files: datasets, checkpoints, artifact folder. MLflow runs.
+
+### Phase 39: Fusion training and calibration
+- Artifact folder `fusion/{version}/`. Mongo `model_versions` (pending).
+
+### Phase 39b: Model registry and artifact integrity
+- Mongo `model_versions`. Pinecone versioned indexes. MLflow registry.
+
+### Phase 40: Hard negatives, corroboration and candidate emission
+- Mongo `threshold_profiles`. Redis `cand:{eventId}:*` (30 min), `hardneg:invalidate`. Pinecone `hardneg` namespace.
+
+### Phase 40b: ML verification evidence and trail vectors
+- Pinecone: namespace `trail`. Redis: recent sightings cache.
+
+### Phase 41: ML performance and capacity
+- Files: exported models and benchmark CSVs.
+
+### Phase 42: Candidates and evidence
+- Mongo `candidates`, `evidence`. Redis `lastsighting:{caseId}`, `cache:candidates:*`. Cloudinary evidence assets.
+
+### Phase 42b: Sightings, dwell merging and stored images
+- Mongo `sightings`, `sighting_images`. Cloudinary sighting assets. Pinecone `trail`. Redis `camloc:{cameraId}`, `cache:sightings:*`.
+
+### Phase 42c: Verification policy, readiness gate and re-evaluation
+- Mongo `verification_settings`; `cases.autoVerify`, `cameras.autoVerifyEnabled`, decision record in `sightings.decision`. Redis `verif:paused`, `verif:overrides`.
+
+### Phase 43: Alerts and notifications
+- Mongo `notifications` (TTL). Redis `mailthrottle:{caseId}:{userId}`, `cache:alerts:unread:{userId}`.
+
+### Phase 44: Watchlist search
+- None persisted (audit entries only).
+
+### Phase 45: Review and feedback loop
+- Mongo `reviews`, `calibration_labels`, new `reference_images` (promoted). Redis `reviewclaim:{id}`. Pinecone `hardneg`.
+
+### Phase 46: Journey reconstruction
+- Mongo `journeys`. Redis `cache:journeys:*`, delayed job `journey:{caseId}`.
+
+### Phase 47: Command Center and target lock
+- Redis `cache:analytics:overview` (TTL 15 s).
+
+### Phase 48: API performance
+- New compound indexes through migrations.
+
+### Phase 49: Web performance and responsiveness
+- None.
+
+### Phase 50: Accessibility, responsive QA and resilient states
+- None.
+
+### Phase 51: Realtime resilience and chaos tests
+- None.
+
+### Phase 51b: ML monitoring and drift detection
+- Mongo `model_metrics_daily`. Redis rolling windows.
+
+### Phase 51c: Learning data policy and dataset builder
+- Mongo `training_datasets`; `cases.allowTraining`, `calibration_labels.source`.
+
+### Phase 51d: Continuous training with gates
+- Mongo `training_runs`. MLflow runs. Redis `lock:gpu:training`.
+
+### Phase 51e: Shadow mode and promotion
+- Mongo `shadow_reports`. Pinecone versioned indexes.
+
+### Phase 52: Background jobs and cron
+- Redis `jobstatus:{name}`, `buf:*`.
+
+### Phase 53: Evidence, reports and admin
+- Mongo `reports`, `system_settings`. Cloudinary report PDFs.
+
+### Phase 54: Retention and data-protection workflows
+- Mongo `data_requests`; `cases.legalHold`, `closedAt`.
+
+### Phase 55: Backups and disaster recovery
+- None new.
+
+### Phase 56: Security hardening and threat model
+- Redis throttler keys.
+
+### Phase 57: Staging deployment and CD
+- None.
+
+### Phase 58: Face and Re-ID model evaluation
+- Result rows in MLflow and `TESTING.md`.
+
+### Phase 59: System and ablation evaluation
+- Result CSVs.
+
+### Phase 60: Full rehearsal, demo and delivery
+- None.

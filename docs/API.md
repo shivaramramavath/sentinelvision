@@ -1,0 +1,233 @@
+# API
+
+Status: planned. Base path `/api/v1`. Roles: super_admin, investigator, reviewer, viewer, mobile_operator. Response envelope `{ data, error, meta }`. Every route validates input with DTOs, is authorised by permissions (deny by default) and appears in the generated OpenAPI contract. Add for each built route: auth, permissions, query, body, response, status codes, errors, cursor pagination, rate limit.
+
+## Routes, sockets and endpoints per phase
+
+### Phase 01: Monorepo and CI pipeline
+- API: `GET /api/v1/health`. ML: `GET /health`. Web: `/` (plain page).
+
+### Phase 02: Docker infra (Redis, Kafka) and test-data strategy
+- None (infrastructure). Kafka topics: frames.raw, detections.person, tracks.updated, matches.candidate, candidates.emitted, camera.events, audit.events and three DLQs.
+
+### Phase 03: MongoDB, Pinecone and Cloudinary adapters
+- None new (status exposed to health in Phase 04).
+
+### Phase 03b: Migrations and index management
+- None. CLI: `migrate:up`, `migrate:down`, `migrate:status`, `migrate:drift`.
+
+### Phase 04: NestJS core skeleton
+- API: `GET /api/v1/health`, `GET /api/v1/health/ready`, `GET /api/docs` (non-production).
+
+### Phase 05: Redis cache and BullMQ foundation
+- None.
+
+### Phase 05b: Worker app, unit of work and transactional outbox
+- None. Process: `worker:start`.
+
+### Phase 06: FastAPI skeleton
+- ML: `GET /health`, `GET /ready`, `GET /models`.
+
+### Phase 07: Next.js shell and design system
+- Web stubs: `/`, `/cases`, `/cases/new`, `/cases/[id]`, `/search`, `/review`, `/review/[candidateId]`, `/tracking/[caseId]`, `/cameras`, `/cameras/[id]`, `/cameras/topology`, `/alerts`, `/evidence`, `/admin/*`, `/profile`, auth pages, `/mobile/*`.
+
+### Phase 07b: Frontend rendering foundation
+- Web: `/admin/system` with slot `@system`.
+
+### Phase 08: API and event contracts
+- None.
+
+### Phase 09: Observability baseline
+- API and ML: `GET /metrics` (internal network only).
+
+### Phase 10: Data collection, consent and annotation
+- None.
+
+### Phase 11: Offline ML feasibility spike
+- None.
+
+### Phase 11b: Experiment tracking and dataset versioning
+- MLflow UI (internal only).
+
+### Phase 12: Registration, email verification and password reset
+- API: `POST /auth/register`, `/auth/verify-email`, `/auth/resend-verification`, `/auth/forgot-password`, `/auth/reset-password`.
+- Queue: `email`.
+
+### Phase 13: Login, access token and refresh token
+- API: `POST /auth/login`, `/auth/refresh`, `/auth/logout`, `GET /auth/me`.
+
+### Phase 14: Session management and reuse detection
+- API: `GET /auth/sessions`, `DELETE /auth/sessions/:sid`, `DELETE /auth/sessions`.
+
+### Phase 15: Roles, permissions and four-eyes guard
+- API: `GET /users`, `GET /users/:id`, `PATCH /users/:id/role`, `PATCH /users/:id/status`, `DELETE /users/:id`, `GET /auth/permissions`. CLI: `create-admin`.
+
+### Phase 16: OAuth sign-in (Google and GitHub)
+- API: `GET /auth/google`, `/auth/google/callback`, `/auth/github`, `/auth/github/callback`, `POST /auth/oauth/exchange`.
+
+### Phase 17: Frontend auth and protected routes
+- Web: `/login`, `/register`, `/verify-email`, `/forgot-password`, `/reset-password`, `/oauth/callback`, `/403`.
+
+### Phase 18: Step-up authentication and profile
+- API: `POST /auth/step-up`, `POST /auth/step-up/otp`, `PATCH /users/me`, `POST /users/me/password`. Web: `/profile`.
+
+### Phase 19: Audit ledger (hash chain)
+- API: `GET /admin/audit`, `GET /admin/audit/verify`. Queue: `audit-write`.
+
+### Phase 20: Camera entity and CRUD
+- API: `GET/POST /cameras`, `GET/PATCH/DELETE /cameras/:id`, `GET /cameras/map`, `POST /cameras/:id/reveal-rtsp`.
+
+### Phase 21: Mobile registration and admin approval
+- API: `POST /auth/mobile/register`, `/auth/mobile/login`, `POST /devices/register`, `GET /devices/mine`, `GET /devices`, `PATCH /devices/:id/{approve,reject,revoke}`. Web: `/mobile/register`, `/mobile/login`, `/mobile/device`.
+
+### Phase 22: Socket gateway
+- Socket namespace `/realtime`. Server events: `candidate.created`, `candidate.updated`, `camera.status`, `camera.sighting`, `journey.updated`, `alert.new`, `review.completed`, `device.pending`, `device.updated`, `case.updated`, `reference.updated`.
+
+### Phase 23: MediaMTX infra and path provisioning
+- API: `POST /internal/mediamtx/auth`. MediaMTX: RTSP 8554, WHIP/WHEP 8889, control API internal.
+
+### Phase 24: CCTV ingest and live preview
+- API: `POST /cameras/:id/view-token`. Web: preview inside `/cameras/[id]`.
+
+### Phase 25: Mobile WebRTC publishing
+- API: `POST /devices/:id/publish-token`, `PATCH /cameras/:id/location`. Web: `/mobile/stream`.
+
+### Phase 26: Mobile resilience
+- Web: static `manifest.webmanifest`, `sw.js`.
+
+### Phase 27: Heartbeat and camera status
+- API: `POST /cameras/:id/heartbeat`. Socket: `camera.status`. Kafka: `camera.events`.
+
+### Phase 28: Clock synchronisation
+- API: `POST /time/sync`, `PATCH /cameras/:id/clock-offset`.
+
+### Phase 29: Cameras page, map and topology
+- API: `GET/POST /topology/edges`, `PATCH/DELETE /topology/edges/:id`. Web: `/cameras`, `/cameras/[id]` (intercepted by `@modal`).
+
+### Phase 30: Case entity and CRUD
+- API: `GET/POST /cases`, `GET/PATCH/DELETE /cases/:id`, `PATCH /cases/:id/status`. Web: `/cases`, `/cases/new`, `/cases/[id]/(overview|references|sightings|journey|activity)`.
+
+- API: `POST /cases/:id/activate`, `POST /cases/:id/close`, `PATCH /cases/:id/reopen`.
+
+### Phase 31: Reference photo upload and storage
+- API: `POST/GET /cases/:id/references`, `DELETE /cases/:id/references/:refId`.
+
+- API: `POST /cases/:id/references/check` (multipart, in memory, nothing stored). ML: `POST /enroll/check`.
+
+### Phase 32: Camera consent and purpose registry
+- API: `GET/POST /cameras/:id/consent`, `PATCH /cameras/:id/consent/revoke`, `GET /internal/cameras/active`.
+
+### Phase 33: ML detection and quality gate service
+- ML: `POST /detect`, `POST /quality`.
+
+### Phase 34: Embeddings and enrollment
+- ML: `POST /embed/face`, `/embed/reid`, `/enroll`. Queue: `enroll-reference`, `watchlist-sync`. Socket: `reference.updated`.
+
+- ML: `POST /enroll/check` (check only).
+
+### Phase 35: Frame sampler and Kafka
+- API: `GET /internal/cameras/active` (consumed). Kafka: produces `frames.raw`.
+
+### Phase 36: Detection, tracking and the consumer
+- Kafka: consumes `frames.raw`; produces `tracks.updated`, `*.dlq`.
+
+### Phase 37: Matcher, pose weighting and per-camera normalisation
+- None new.
+
+### Phase 38: Temporal consistency and camera plausibility
+- API: `GET /internal/context`.
+
+### Phase 38b: Re-ID training pipeline
+- CLI: `python -m app.reid.train --config ...`.
+
+### Phase 39: Fusion training and calibration
+- ML: `POST /fuse`.
+
+### Phase 39b: Model registry and artifact integrity
+- API: `GET /admin/models`, `POST /admin/models/:name/:version/activate`, `POST /admin/models/:name/rollback`. Redis channel `models:changed`.
+
+### Phase 40: Hard negatives, corroboration and candidate emission
+- API: `GET /internal/thresholds`. Kafka: produces `matches.candidate`.
+
+### Phase 40b: ML verification evidence and trail vectors
+- ML: `POST /trail/upsert`, `DELETE /trail`, `POST /compare`. Kafka: `matches.candidate` gains an optional `verification` block.
+
+### Phase 41: ML performance and capacity
+- None.
+
+### Phase 42: Candidates and evidence
+- API: `GET /candidates`, `GET /candidates/:id`, `GET /evidence/:id/signed-url`. Kafka: consumes `matches.candidate`, produces `candidates.emitted`. Queue: `evidence-store`.
+
+### Phase 42b: Sightings, dwell merging and stored images
+- API: `GET /cases/:id/sightings`, `GET /sightings/:id`, `GET /sightings/:id/images/:imageId/signed-url`. Queue: `trail-sync`.
+
+### Phase 42c: Verification policy, readiness gate and re-evaluation
+- API: `GET/PATCH /admin/verification/settings`, `GET /verification/status`, `GET /sightings/spot-checks`, `PATCH /cases/:id/auto-verify`, `PATCH /cameras/:id/auto-verify`. Socket: `sighting.trail.changed`.
+
+### Phase 43: Alerts and notifications
+- API: `GET /alerts`, `PATCH /alerts/:id/read`, `PATCH /alerts/read-all`. Queue: `notification-fanout`. Socket: `alert.new`. Web: `/alerts`.
+
+### Phase 44: Watchlist search
+- API: `POST /search/by-image`, `/search/multi-angle`, `/search/by-case`. ML: `POST /match`. Web: `/search`.
+
+### Phase 45: Review and feedback loop
+- API: `POST /candidates/:id/{confirm,reject,approve,claim}`. Queue: `feedback`. Socket: `candidate.updated`, `review.completed`. Web: `/review`, `/review/[candidateId]` (and quick-view modal).
+
+- API: `POST /sightings/:id/{confirm,reject,approve}`, `GET /sightings/needs-human`, `GET /sightings/spot-checks`, `POST /compare` (proxy to ML). Candidate decision routes remain for candidates that are not yet merged.
+
+### Phase 46: Journey reconstruction
+- API: `GET /cases/:id/journey`. Socket: `journey.updated`. Web: `/tracking/[caseId]`.
+
+### Phase 47: Command Center and target lock
+- API: `GET /analytics/overview`, `GET /cases/priority`, `GET /actions/queue`. Web: `/` with slots `@map`, `@stats`, `@actions`.
+
+### Phase 48: API performance
+- All list routes gain `cursor` and `limit`.
+
+### Phase 49: Web performance and responsiveness
+- None.
+
+### Phase 50: Accessibility, responsive QA and resilient states
+- Web: error, not-found, forbidden pages.
+
+### Phase 51: Realtime resilience and chaos tests
+- None.
+
+### Phase 51b: ML monitoring and drift detection
+- API: `GET /admin/models/metrics`. Web: Monitoring tab on `/admin/models`.
+
+### Phase 51c: Learning data policy and dataset builder
+- API: `GET /admin/learning/summary`, `POST /admin/learning/datasets`, `PATCH /cases/:id/allow-training`. Web: `/admin/learning`.
+
+### Phase 51d: Continuous training with gates
+- API: `GET /admin/training/runs`. ML: CLI jobs.
+
+### Phase 51e: Shadow mode and promotion
+- API: `GET /admin/models/shadow`, `POST /admin/models/:name/:version/promote`, `POST /admin/models/:name/:version/reject`.
+
+### Phase 52: Background jobs and cron
+- API: `GET /admin/jobs`, `POST /admin/jobs/:name/run`.
+
+### Phase 53: Evidence, reports and admin
+- API: `POST /evidence/:id/verify`, `POST /reports/case/:id`, `GET /reports/:id`, `GET/PATCH /admin/thresholds`, `GET/PATCH /admin/settings`. Web: `/evidence`, `/admin/{users,audit,thresholds,models,settings}`.
+
+### Phase 54: Retention and data-protection workflows
+- API: `GET/POST /admin/data-requests`, `PATCH /admin/data-requests/:id`, `PATCH /cases/:id/legal-hold`. Web: `/admin/compliance`.
+
+### Phase 55: Backups and disaster recovery
+- API: backup status within `GET /health/ready` details (admin).
+
+### Phase 56: Security hardening and threat model
+- None new.
+
+### Phase 57: Staging deployment and CD
+- API: `GET /stream/ice-servers`.
+
+### Phase 58: Face and Re-ID model evaluation
+- CLI: `python eval/face.py`, `python eval/reid.py`.
+
+### Phase 59: System and ablation evaluation
+- CLI: `python eval/run_system.py`.
+
+### Phase 60: Full rehearsal, demo and delivery
+- CLI: `scripts/rehearsal/run.ts`, `scripts/export-paper-tables.ts`.

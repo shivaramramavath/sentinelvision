@@ -1,0 +1,51 @@
+# Security and Privacy
+
+Status: target; update as built.
+
+## Authentication
+- Access JWT (15 min) in browser memory only; refresh token in an httpOnly, Secure, SameSite=Lax cookie stored as a rotating Redis session; reuse revokes all sessions. argon2id hashing. OAuth (Google, GitHub) links only verified emails and never raises roles.
+- Step-up (password or emailed OTP, 5 min) for: role change, user disable, password change, RTSP reveal, consent revoke, thresholds, model activation and promotion, case close, manual clock offset, training permission.
+- Mobile operators use a separate realm (`aud: mobile`), one session, stream-only; publish tokens are single-path and 5 minutes.
+
+## Roles
+| Role | Can |
+|---|---|
+| super_admin | everything, including verification and learning settings |
+| investigator | cases (including close), search, review, evidence, reports, cameras, per-case auto-verify |
+| reviewer | review and spot-check sightings, view evidence |
+| viewer | read-only |
+| mobile_operator | stream only |
+Permissions are enforced on the server (deny by default). Four-eyes applies to critical cases; on critical cases an auto-verified sighting never counts as a confirmation.
+
+## Privacy rules
+1. Output is "Possible match" only.
+2. Non-matching people's biometrics are never persisted (memory only, at most 2 minutes). Per-case hard negatives and trail vectors exist only for matched or rejected candidates and are deleted with the case.
+3. A camera is processed only with valid consent, purpose and signage.
+4. Emails and alerts contain case number, camera, time and band only.
+5. EXIF and GPS stripped; SHA-256 before upload; images only via 300 s signed URLs; every view audited.
+6. Search images are processed in memory and never stored.
+7. Retention per data class (sightings, images, trail vectors, hard negatives, training data) with legal hold; data-subject workflow.
+8. Stored times are UTC only.
+
+## Automated verification safeguards
+- ML supplies evidence; the verification module decides; any doubt goes to a human; no auto-accept after a timeout.
+- Readiness gate: calibrated artifact with measured precision lower bound, no drift alert, model not stale, consent valid, camera past warm-up. Otherwise paused with a stated reason.
+- Kill switches (global, per case, per camera); automatic pause when humans overturn too many auto-accepts; spot checks of a sample; every decision stores method, reason codes, scores, thresholds, model and policy version.
+- Only human-confirmed sightings promote references (prevents reference poisoning).
+
+## Learning safeguards
+Training uses gold labels (human confirmed, human rejected, spot check) from cases with `allowTraining`; never passers-by data; training never competes with live inference; new models pass gates, shadow mode and approval; rollback available.
+
+## ML security
+Models load only from hash-verified artifacts; activation is audited; the ML service fetches images only from allowlisted hosts; service-to-service token on non-health routes; no biometrics or image bytes in logs.
+
+## Hardening checklist
+- [ ] helmet, CORS allowlist, Redis-backed throttling, CSP with nonce
+- [ ] DTO validation on every route; IDOR tests for every id route
+- [ ] Secrets only in env; secret scanning and dependency audit in CI
+- [ ] No tokens in browser storage; server-only modules never in the client bundle
+- [ ] Import-boundary check green; outbox and relay monitored
+- [ ] Legal basis, consent and the training policy reviewed by the institution's data-protection officer
+
+## Known limits
+Face accuracy varies across groups; thresholds are design-time until calibrated per site; a small test set gives a wide precision interval, so auto-verification may stay paused. The compliance pack is a working template, not legal advice.

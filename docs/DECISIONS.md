@@ -1,0 +1,37 @@
+# Decisions (ADR log)
+
+- **ADR-001 Monorepo with `backend/`, `frontend/`, `ml-service/`; only generated contracts are shared.**
+- **ADR-002 NestJS for business logic, FastAPI for ML.** FastAPI never duplicates business logic.
+- **ADR-003 MongoDB, Pinecone, Redis.** Mongo is truth, Pinecone vectors only, Redis temporary and coordination.
+- **ADR-004 Sessions in Redis.**
+- **ADR-005 Separate face and Re-ID vector spaces**, combined only at fusion.
+- **ADR-006 Cloudinary for images, evidence, reports; S3 or R2 only for recordings.**
+- **ADR-007 Kafka for frame pointers and pipeline events; frames in Redis with TTL.**
+- **ADR-008 Non-match biometrics never persisted.** Per-case hard negatives and trail vectors are deleted with the case.
+- **ADR-009 (updated) Verification is automatic where confident and human where in doubt.** ML supplies evidence; the verification module decides; auto-verification is on by default per case but runs only when the readiness gate passes; critical cases never auto-confirm; no auto-accept after a timeout; spot checks, kill switches and automatic pause apply.
+- **ADR-010 Write-behind for non-urgent writes; important state written directly.**
+- **ADR-011 (updated) Clean architecture per backend module** (domain, application, infrastructure, presentation), one use case per action, base classes in `backend/libs` (repository, caches, publisher, processor, gateway), DI tokens per feature, import boundaries checked in CI.
+- **ADR-012 Black and white minimal UI.**
+- **ADR-013 (settled: option A) Authenticated data is fetched on the client** with the access token in memory; no server-side session or server auth fetching.
+- **ADR-014 Migrations are the only way to change schema or indexes.**
+- **ADR-015 MLflow is a tooling store, not application data.**
+- **ADR-016 Models load only from verified artifacts; activation and rollback are audited.**
+- **ADR-017 New embedder version means a new vector index and a blue and green swap.**
+- **ADR-018 No default fusion weights.** No candidates until a calibrated artifact is active.
+- **ADR-019 Three stream paths per camera.**
+- **ADR-020 Consent gates AI processing per camera.**
+- **ADR-021 ML owns enrollment upserts; the API deletes and reconciles.**
+- **ADR-022 Search matches uploaded photos against the watchlist only.**
+- **ADR-023 mapcn (MapLibre) for maps.**
+- **ADR-024 Worker app and transactional outbox.** Processors, cron, Kafka consumers and the relay run in `backend/apps/worker`; events are published at-least-once after commit.
+- **ADR-025 Tracking continues while a case is active or found; only an admin or investigator closes it; a case is a draft until an accepted reference exists.**
+- **ADR-026 Times are stored in UTC only; local dates are derived at read time.**
+- **ADR-027 Only human-confirmed sightings promote references.**
+- **ADR-028 Sighting images and trail vectors are stored for comparison; dwell time is merged first.**
+- **ADR-029 Self-learning is offline and gated:** gold labels only, replay data, GPU lease, gates, shadow mode, approval; optional auto-activation only for calibration and fusion.
+- **ADR-030 Test helpers live in `support`; no `mocks` folders.**
+
+```
+### ADR-NNN: Title
+- Date: / Context: / Decision: / Consequences:
+```

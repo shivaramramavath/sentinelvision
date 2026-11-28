@@ -1,0 +1,19 @@
+{
+  "name": "SentinelVision Mobile",
+  "short_name": "SentinelVision",
+  "description": "SentinelVision Mobile Camera Publisher",
+  "start_url": "/mobile/stream",
+  "scope": "/mobile/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

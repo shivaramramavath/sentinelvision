@@ -12,6 +12,14 @@ import {
   type UserDisabled,
   type UserRegistered,
 } from '../../../../auth/domain/events/auth.events.js';
+import {
+  CAMERA_EVENTS,
+  type CameraCreated,
+  type CameraDeleted,
+  type CameraDisabled,
+  type CameraRtspRevealed,
+  type CameraUpdated,
+} from '../../../../cameras/domain/events/camera.events.js';
 import { AUDIT_WRITER } from '../../../audit.tokens.js';
 import { AuditEventType } from '../../../domain/enums/audit-event-type.enum.js';
 import type { IAuditWriter } from '../../../domain/interfaces/audit-entry-repository.interface.js';
@@ -120,6 +128,66 @@ export class AuditListener {
       type: AuditEventType.UserDisabled,
       subjectType: 'user',
       subjectId: event.userId,
+      payload: {},
+      ts: event.occurredAt,
+    });
+  }
+
+  @OnEvent(CAMERA_EVENTS.Created)
+  async onCameraCreated(event: CameraCreated): Promise<void> {
+    await this.auditWriter.record({
+      type: AuditEventType.CameraCreated,
+      actorId: event.actorId,
+      subjectType: 'camera',
+      subjectId: event.cameraId,
+      payload: { type: event.type },
+      ts: event.occurredAt,
+    });
+  }
+
+  @OnEvent(CAMERA_EVENTS.Updated)
+  async onCameraUpdated(event: CameraUpdated): Promise<void> {
+    await this.auditWriter.record({
+      type: AuditEventType.CameraUpdated,
+      actorId: event.actorId,
+      subjectType: 'camera',
+      subjectId: event.cameraId,
+      payload: {},
+      ts: event.occurredAt,
+    });
+  }
+
+  @OnEvent(CAMERA_EVENTS.Disabled)
+  async onCameraDisabled(event: CameraDisabled): Promise<void> {
+    await this.auditWriter.record({
+      type: AuditEventType.CameraDisabled,
+      actorId: event.actorId,
+      subjectType: 'camera',
+      subjectId: event.cameraId,
+      payload: {},
+      ts: event.occurredAt,
+    });
+  }
+
+  @OnEvent(CAMERA_EVENTS.Deleted)
+  async onCameraDeleted(event: CameraDeleted): Promise<void> {
+    await this.auditWriter.record({
+      type: AuditEventType.CameraDeleted,
+      actorId: event.actorId,
+      subjectType: 'camera',
+      subjectId: event.cameraId,
+      payload: {},
+      ts: event.occurredAt,
+    });
+  }
+
+  @OnEvent(CAMERA_EVENTS.RtspRevealed)
+  async onCameraRtspRevealed(event: CameraRtspRevealed): Promise<void> {
+    await this.auditWriter.record({
+      type: AuditEventType.CameraRtspRevealed,
+      actorId: event.actorId,
+      subjectType: 'camera',
+      subjectId: event.cameraId,
       payload: {},
       ts: event.occurredAt,
     });

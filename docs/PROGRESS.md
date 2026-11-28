@@ -32,7 +32,7 @@ Tick a phase only when code, tests, docs and commits are done. Add the final com
 - [x] Phase 19: Audit ledger (hash chain) (`AuditRepository` append-only, `LedgerHasher` canonical SHA-256 chain, `AuditProcessor` concurrency-1 writer in `worker`, `AuditListener`, `AuditVerifier`, `GET /admin/audit` + `/verify`, 200-write & tamper E2E verified)
 
 ## Part 4: Cameras and streaming
-- [ ] Phase 20: Camera entity and CRUD
+- [x] Phase 20: Camera entity and CRUD (`CameraRepository` + `2dsphere` migration, `AesGcmSecretBox`, `CameraIngestFactory`, 7 `BaseUseCase` handlers, `CamerasController`, Redis object/list cache + audit listener, `secret-box.spec.ts` + `cameras.e2e-spec.ts` verified)
 - [ ] Phase 21: Mobile registration and admin approval
 - [ ] Phase 22: Socket gateway
 - [ ] Phase 23: MediaMTX infra and path provisioning

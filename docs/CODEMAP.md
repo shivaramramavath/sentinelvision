@@ -285,13 +285,13 @@ backend/test/{unit/ledger-hasher.spec.ts,e2e/audit-ledger.e2e-spec.ts}
 ### Phase 20: Camera entity and CRUD
 ```text
 backend/modules/cameras/
-  domain/          entities/{camera.entity.ts}  value-objects/  events/  interfaces/{camera-repository.interface.ts}  enums/
-  application/     use-cases/{create-camera.use-case.ts,update-camera.use-case.ts,delete-camera.use-case.ts,get-camera.use-case.ts,list-cameras.use-case.ts,get-camera-map.use-case.ts,reveal-rtsp-url.use-case.ts}  services/  dto/  mappers/{camera.mapper.ts}  validators/  interfaces/
-  infrastructure/  repositories/{camera.repository.ts}  schemas/{camera.schema.ts}  cache/{cameras-object-cache.service,cameras-list-cache.service,cameras-cache.keys,cameras-cache.module}.ts  messaging/{publishers/cameras.publisher.ts,contracts/}  cameras-queue.module.ts
-                   websocket/{cameras.gateway,cameras.socket.service,cameras.socket.publisher,cameras.socket.events,cameras.socket.module}.ts
-  presentation/    controllers/{cameras.controller.ts}  guards/  decorators/  dto/
+  domain/{entities/camera.entity.ts,enums/camera.enums.ts,events/camera.events.ts,interfaces/{camera-repository.interface.ts,camera-ingest-factory.interface.ts,secret-box.interface.ts}}
+  application/{dto/camera.dto.ts,mappers/camera.mapper.ts,services/{cameras.service.ts,camera-ingest.factory.ts},use-cases/{create-camera,update-camera,delete-camera,get-camera,list-cameras,get-camera-map,reveal-rtsp-url}.use-case.ts}
+  infrastructure/{adapters/aes-gcm.secret-box.ts,cache/{cameras-object-cache.service.ts,cameras-list-cache.service.ts},repositories/camera.repository.ts,schemas/camera.schema.ts}
+  presentation/{controllers/cameras.controller.ts,dto/camera.request.dto.ts}
   cameras.module.ts  cameras.tokens.ts
-  (application/services/camera-ingest.factory.ts, infrastructure/adapters/aes-gcm.secret-box.ts)
+backend/libs/infrastructure/database/migrations/20261128-2000-create-cameras-indexes.ts
+backend/test/{unit/secret-box.spec.ts,e2e/cameras.e2e-spec.ts}
 ```
 
 ### Phase 21: Mobile registration and admin approval

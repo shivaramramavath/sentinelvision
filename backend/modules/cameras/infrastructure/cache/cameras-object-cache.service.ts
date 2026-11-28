@@ -1,7 +1,9 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { BaseObjectCacheService } from '../../../../libs/infrastructure/cache/base/base-object-cache.service.js';
-import { CACHE_SERVICE } from '../../../../libs/infrastructure/cache/constants/cache-keys.js';
-import type { ICache } from '../../../../libs/infrastructure/cache/interfaces/cache-service.interface.js';
+import {
+  CACHE_SERVICE,
+  type ICache,
+} from '../../../../libs/infrastructure/cache/interfaces/cache-service.interface.js';
 import type { CameraDto } from '../../application/dto/camera.dto.js';
 
 @Injectable()

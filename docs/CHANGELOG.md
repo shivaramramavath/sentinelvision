@@ -4,6 +4,10 @@ One entry per phase, newest first. Format: Added, Changed, Removed, Docs updated
 
 ## Unreleased
 
+### Phase 20: Camera entity and CRUD (2026-11-28)
+- Added: `Camera` schema + migration `20261128-2000-create-cameras-indexes` (`2dsphere`, `{ status, type }`, unique `name`), `CameraMapper` (GeoJSON `[lng, lat]` ↔ `{ lat, lng }`), `ISecretBox` / `AesGcmSecretBox` (AES-256-GCM with `SECRET_BOX_KEY`), `CameraRepository` (`findInBbox`, `findByStatus`, `listCursor`, `softDelete`), `CameraIngestFactory` (`rtsp-pull` / `webrtc-publish`), `CamerasService`, 7 `BaseUseCase` classes, `CamerasController` (`/cameras*`, `/cameras/map`, step-up `/cameras/:id/reveal-rtsp`), `CamerasObjectCacheService` / `CamerasListCacheService`, `AuditListener` camera event handlers, `secret-box.spec.ts`, and `cameras.e2e-spec.ts`.
+- Docs updated: `API.md`, `DATA_MODEL.md`, `SECURITY.md`, `EVENTS.md`, `CODEMAP.md`, `FEATURES.md`, `ENVIRONMENT.md`, `PROGRESS.md`, `CHANGELOG.md`, `TESTING.md`.
+
 ### Phase 19: Audit ledger (hash chain) (2026-11-28)
 - Added: append-only `AuditEntry` schema + migration `20261128-1900-create-audit-ledger-indexes` + `AuditRepository` (no update/delete), `LedgerHasher` (`SHA256(prevHash|canonicalJson|ts)` with 64-zero genesis), `AuditService` (`audit-write` enqueue) + `AuditProcessor` (`concurrency: 1` in `AuditQueueModule` / `WorkerModule`), `AuditListener` + `AuditEventType` catalogue, `AuditVerifier`, `AuditController` (`GET /admin/audit`, `GET /admin/audit/verify` with `audit:read`), `ledger-hasher.spec.ts`, and `audit-ledger.e2e-spec.ts`.
 - Docs updated: `DATA_MODEL.md`, `EVENTS.md`, `API.md`, `CODEMAP.md`, `FEATURES.md`, `RUNBOOK.md`, `PROGRESS.md`, `CHANGELOG.md`, `TESTING.md`.

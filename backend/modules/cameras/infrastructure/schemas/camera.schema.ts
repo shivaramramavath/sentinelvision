@@ -61,8 +61,8 @@ export class Camera {
   @Prop({ type: Date, default: null })
   deletedAt!: Date | null;
 
-  createdAt?: Date;
-  updatedAt?: Date;
+  createdAt!: Date;
+  updatedAt!: Date;
 }
 
 export const CameraSchema = SchemaFactory.createForClass(Camera);

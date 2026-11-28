@@ -2,13 +2,17 @@ import { Injectable } from '@nestjs/common';
 import { BaseMapper } from '../../../../libs/core/application/contracts/base.mapper.js';
 import { CameraEntity } from '../../domain/entities/camera.entity.js';
 import type {
-  CameraDocument,
   Camera,
+  CameraDocument,
 } from '../../infrastructure/schemas/camera.schema.js';
 import type { CameraDto, CameraMapItemDto } from '../dto/camera.dto.js';
 
 @Injectable()
-export class CameraMapper extends BaseMapper<CameraEntity, CameraDto> {
+export class CameraMapper extends BaseMapper<
+  CameraEntity,
+  CameraDocument,
+  CameraDto
+> {
   toDto(entity: CameraEntity): CameraDto {
     return {
       id: entity.id,
@@ -49,6 +53,37 @@ export class CameraMapper extends BaseMapper<CameraEntity, CameraDto> {
       rangeM: entity.rangeM,
       status: entity.status,
     };
+  }
+
+  toDomain(doc: CameraDocument | (Camera & { _id: unknown })): CameraEntity {
+    return this.fromPersistence(doc);
+  }
+
+  toPersistence(entity: Partial<CameraEntity>): Record<string, unknown> {
+    const out: Record<string, unknown> = {};
+    if (entity.type !== undefined) out.type = entity.type;
+    if (entity.name !== undefined) out.name = entity.name;
+    if (entity.description !== undefined) out.description = entity.description;
+    if (entity.lat !== undefined && entity.lng !== undefined) {
+      out.location = { type: 'Point', coordinates: [entity.lng, entity.lat] };
+    }
+    if (entity.heading !== undefined) out.heading = entity.heading;
+    if (entity.fovDeg !== undefined) out.fovDeg = entity.fovDeg;
+    if (entity.rangeM !== undefined) out.rangeM = entity.rangeM;
+    if (entity.rtspUrlEncrypted !== undefined) {
+      out.rtspUrlEncrypted = entity.rtspUrlEncrypted;
+    }
+    if (entity.deviceId !== undefined) out.deviceId = entity.deviceId;
+    if (entity.clockOffsetMs !== undefined) {
+      out.clockOffsetMs = entity.clockOffsetMs;
+    }
+    if (entity.status !== undefined) out.status = entity.status;
+    if (entity.lastHeartbeatAt !== undefined) {
+      out.lastHeartbeatAt = entity.lastHeartbeatAt;
+    }
+    if (entity.createdBy !== undefined) out.createdBy = entity.createdBy;
+    if (entity.deletedAt !== undefined) out.deletedAt = entity.deletedAt;
+    return out;
   }
 
   fromPersistence(

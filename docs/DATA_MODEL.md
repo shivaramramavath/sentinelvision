@@ -100,8 +100,8 @@ All vectors of a case are deleted when the case closes.
 ### Phase 19: Audit ledger (hash chain) (built)
 - Mongo `audit_ledger` (append-only, no update/delete in `IAuditRepository`): `{ seq, type, actorId?, subjectType?, subjectId?, payload, ts, prevHash, hash, hashVersion }`. Indexes: `uq_seq` (`{ seq: 1 }` unique), `idx_type_ts`, `idx_actor_ts`, `idx_subject_ts`. Migration: `20261128-1900-create-audit-ledger-indexes`. Redis: `audit-write` queue only.
 
-### Phase 20: Camera entity and CRUD
-- Mongo `cameras`. Redis `cache:cameras:camera:{id}`, `cache:cameras:list:*`.
+### Phase 20: Camera entity and CRUD (built)
+- Mongo `cameras`: `type` (`cctv`|`mobile`), `name` (unique), `location` GeoJSON `Point` (`[lng, lat]`, `2dsphere` index), `heading` (`0-359`), `fovDeg` (`10-360`), `rangeM` (`5-300`), `rtspUrlEncrypted` (AES-256-GCM `iv.tag.cipher` base64), `deviceId?`, `clockOffsetMs`, `status`, `lastHeartbeatAt?`, `createdBy`, `deletedAt`. Migration: `20261128-2000-create-cameras-indexes`. Redis: `cache:cameras:obj:{id}` and `cache:cameras:list:*` (60 s TTL).
 
 ### Phase 21: Mobile registration and admin approval
 - Mongo `camera_devices`. Redis `cache:devices:*`.

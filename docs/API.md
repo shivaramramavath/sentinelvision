@@ -96,8 +96,12 @@ Status: planned. Base path `/api/v1`. Roles: super_admin, investigator, reviewer
 - `GET /api/v1/admin/audit/verify`: Bearer + `super_admin` + `audit:read`; optional `fromSeq`, `toSeq`; streams entries and returns `{ ok, checked, firstBadSeq?, reason? }`.
 - Queue: `audit-write` (serialized `concurrency: 1` in `worker` via `AuditQueueModule` -> `AuditProcessor`).
 
-### Phase 20: Camera entity and CRUD
-- API: `GET/POST /cameras`, `GET/PATCH/DELETE /cameras/:id`, `GET /cameras/map`, `POST /cameras/:id/reveal-rtsp`.
+### Phase 20: Camera entity and CRUD (built)
+- `GET /api/v1/cameras/map`: `cameras:read`; Redis-cached (`cache:cameras:list:*`, 60 s TTL) lightweight map list.
+- `GET /api/v1/cameras`: `cameras:read`; filters `type`, `status`, `bbox` (`minLng,minLat,maxLng,maxLat`), cursor pagination (`cursor`, `limit`).
+- `GET /api/v1/cameras/:id`: `cameras:read`; Redis-cached (`cache:cameras:obj:{id}`, 60 s TTL); never returns RTSP URLs.
+- `POST /api/v1/cameras`, `PATCH /api/v1/cameras/:id`, `DELETE /api/v1/cameras/:id` (soft delete): `cameras:manage` (`super_admin`, `investigator`); invalidates caches and records audit entries.
+- `POST /api/v1/cameras/:id/reveal-rtsp`: `super_admin` + `cameras:manage` + `@RequireStepUp()`; decrypts `rtspUrlEncrypted` and records `camera.rtsp.revealed`.
 
 ### Phase 21: Mobile registration and admin approval
 - API: `POST /auth/mobile/register`, `/auth/mobile/login`, `POST /devices/register`, `GET /devices/mine`, `GET /devices`, `PATCH /devices/:id/{approve,reject,revoke}`. Web: `/mobile/register`, `/mobile/login`, `/mobile/device`.

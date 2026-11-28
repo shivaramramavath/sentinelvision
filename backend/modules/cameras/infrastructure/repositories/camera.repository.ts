@@ -23,13 +23,13 @@ export class CameraRepository
 {
   constructor(
     @InjectModel(Camera.name) model: Model<CameraDocument>,
-    private readonly mapper: CameraMapper,
+    mapper: CameraMapper,
   ) {
-    super(model);
+    super(model, mapper);
   }
 
   protected toEntity(doc: CameraDocument): CameraEntity {
-    return this.mapper.fromPersistence(doc);
+    return this.mapper.toDomain(doc);
   }
 
   protected toDocument(entity: Partial<CameraEntity>): Record<string, unknown> {

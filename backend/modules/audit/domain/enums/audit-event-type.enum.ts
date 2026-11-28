@@ -13,6 +13,10 @@ export enum AuditEventType {
   UserDisabled = 'user.disabled',
   UserDeleted = 'user.deleted',
   CameraCreated = 'camera.created',
+  CameraUpdated = 'camera.updated',
+  CameraDisabled = 'camera.disabled',
+  CameraDeleted = 'camera.deleted',
+  CameraRtspRevealed = 'camera.rtsp.revealed',
   CaseStatusChanged = 'case.status.changed',
   EvidenceAccessed = 'evidence.accessed',
 }

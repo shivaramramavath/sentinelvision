@@ -4,6 +4,10 @@ One entry per phase, newest first. Format: Added, Changed, Removed, Docs updated
 
 ## Unreleased
 
+### Phase 29: Cameras page, map and topology (2026-11-28)
+- Added: `TopologyModule` (`TopologyEdge` schema with unique `{ fromCamera, toCamera }` index, `TopologyEdgeRepository`, `TopologyListCacheService` + `TopologyCacheListener` syncing Redis `ctx:topology`, `ListEdgesUseCase`, `UpsertEdgeUseCase`, `UpdateEdgeUseCase`, `DeleteEdgeUseCase`, `TopologyController` `GET/POST /topology/edges` & `PATCH/DELETE /topology/edges/:id`, audited via `AuditEventType.TopologyEdgeUpserted`/`TopologyEdgeDeleted`), `maplibre-gl` `CameraMap` (`FovLayer` + `fovPolygon` unit tests, `MarkerLayer` clustering, `TopologyLayer` edges & midpoint travel labels, `MapLegend`), `CameraFormSheet` (click-to-place, draggable marker, compass dial, FOV/range sliders, live cone preview), `CamerasWorkspace` (`Map`, `Table`, `Devices`, `Topology` tabs), `CameraTable`, `TopologyEditor`, `@modal` intercepting route (`cameras/layout.tsx`, `cameras/@modal/(.)[id]/page.tsx`, `cameras/@modal/default.tsx`), and `backend/test/e2e/topology.e2e-spec.ts`.
+- Docs updated: `PROGRESS.md`, `CHANGELOG.md`.
+
 ### Phase 28: Clock synchronisation (2026-11-28)
 - Added: `TimeModule` (`TimeController` `POST /time/sync` returning `{ t1, t2 }`, `SyncTimeUseCase`), `IClockEstimator` / `MedianClockEstimator` (discards `rtt > 800` ms, keeps 5 samples, stores median), `ClockOffsetService` (syncing Mongo `clockOffsetMs`/`clockSamples`/`clockSyncedAt`/`clockOffsetSource` and Redis `ctx:cameras`), `POST /cameras/:id/clock-offset` (`RecordClockOffsetUseCase`, mobile owner), `PATCH /cameras/:id/clock-offset` (`SetManualClockOffsetUseCase`, `@RequireStepUp`, audited via `AuditEventType.CameraClockOffsetSet`), frontend `useClockSync` (start + 5m interval) and `ClockCard` (with >15m stale badge & manual override dialog) on `/cameras/[id]`, and `backend/test/e2e/clock-sync.e2e-spec.ts`.
 - Docs updated: `PROGRESS.md`, `CHANGELOG.md`.

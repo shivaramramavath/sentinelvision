@@ -22,7 +22,7 @@ Tick a phase only when code, tests, docs and commits are done. Add the final com
 - [x] Phase 11b: Experiment tracking and dataset versioning (MLflow internal compose service, `MlflowTracker`, `DatasetManifest`/`DatasetRegistry`, 21/21 ML pytest verified; real-footage spike runs await Phase 10 capture)
 
 ## Part 3: Auth and access
-- [ ] Phase 12: Registration, email verification and password reset
+- [x] Phase 12: Registration, email verification and password reset (Mongo/Redis/BullMQ auth E2E + unit/integration verified; live Brevo email send BLOCKED without `BREVO_API_KEY`)
 - [ ] Phase 13: Login, access token and refresh token
 - [ ] Phase 14: Session management and reuse detection
 - [ ] Phase 15: Roles, permissions and four-eyes guard

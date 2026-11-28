@@ -57,6 +57,7 @@ Every integration test run uses `withTestNamespace()` (`backend/test/support/nam
 | 10 | 2026-11-28 | `research/tests/test_verify_manifest.py` (2) | BLOCKED (partial) | `ManifestVerifier` unit tests passed; real consented multi-day recording, signed consent register, CVAT annotations, and encrypted footage storage are BLOCKED pending physical capture |
 | 11 | 2026-11-28 | `research/tests/test_feasibility_harness.py` (3) | BLOCKED (partial) | Feasibility math/CSV harness unit tests passed; real-footage gate pass rates, AUC/EER, and GPU FP32/FP16 benchmarks are BLOCKED pending Phase 10 footage & pinned weights |
 | 11b | 2026-11-28 | `test_experiment_tracking.py` (3: run naming/tag validation, `DatasetManifest.load` tamper detection, real local SQLite `MlflowTracker` params/metrics/artifact/hash round-trip), `docker compose --profile mlflow config` | Passed | 21/21 ML pytest + 5/5 research pytest + ruff passed |
+| 12 | 2026-11-28 | `users-repository.spec.ts` (1, Atlas), `password-policy.spec.ts` (3), `mail-adapter.spec.ts` (3), `auth-registration.e2e-spec.ts` (1 full flow: register, anti-enum, single-use verify, 3/hr resend limit, forgot/reset, domain events), `contracts:export` + `contracts:gen` | Passed (live Brevo send BLOCKED) | All unit, Atlas integration, and E2E tests passed; live Brevo email delivery BLOCKED (`BREVO_API_KEY` not set) |
 
 ## Measured metrics (fill only with measured values)
 | Metric | Value | Dataset | Hardware | Command | Date |

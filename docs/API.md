@@ -53,9 +53,13 @@ Status: planned. Base path `/api/v1`. Roles: super_admin, investigator, reviewer
 ### Phase 11b: Experiment tracking and dataset versioning
 - MLflow UI (internal only).
 
-### Phase 12: Registration, email verification and password reset
-- API: `POST /auth/register`, `/auth/verify-email`, `/auth/resend-verification`, `/auth/forgot-password`, `/auth/reset-password`.
-- Queue: `email`.
+### Phase 12: Registration, email verification and password reset (built)
+- `POST /api/v1/auth/register` (`202` uniform response regardless of existing email; creates `pending` user, stores `verify:{sha256(token)}` in Redis for 24h, enqueues `email` job).
+- `POST /api/v1/auth/verify-email` (`200`, single-use token, activates user & deletes key).
+- `POST /api/v1/auth/resend-verification` (`202`, Redis rate limit `rl:resend:{emailHash}` max 3/hour -> `429`).
+- `POST /api/v1/auth/forgot-password` (`202` uniform response; stores `reset:{sha256(token)}` in Redis for 30m, enqueues `email` job).
+- `POST /api/v1/auth/reset-password` (`200`, validates `PasswordPolicy`, updates `argon2id` hash, deletes single-use key).
+- Queue: `email` (`EmailProcessor` -> `IMailer` / `BrevoAdapter`).
 
 ### Phase 13: Login, access token and refresh token
 - API: `POST /auth/login`, `/auth/refresh`, `/auth/logout`, `GET /auth/me`.

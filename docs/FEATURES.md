@@ -19,7 +19,7 @@ Status: `planned`, `in progress`, `done`, `BLOCKED` (missing data, licensed data
 | 10 | Data collection, consent and annotation | Data plan, consent forms, recording protocol, annotation protocol, dataset splits, storage rules. | planned |
 | 11 | Offline ML feasibility spike | Gate pass-rate analysis, separability (AUC, EER), latency benchmarks, go/no-go decision. | planned |
 | 11b | Experiment tracking and dataset versioning | Every run logged with params, metrics, artifacts, dataset hash, git sha, seed. | planned |
-| 12 | Registration, email verification and password reset | Register, verify email, resend, forgot and reset password via Brevo; password policy; domain events. | planned |
+| 12 | Registration, email verification and password reset | Register, verify email, resend, forgot and reset password via Brevo; password policy; domain events. | done |
 | 13 | Login, access token and refresh token | Login with throttling, refresh rotation, logout, me, immediate session invalidation. | planned |
 | 14 | Session management and reuse detection | List and revoke sessions, per-role limits, theft detection, revoke on password change or disable. | planned |
 | 15 | Roles, permissions and four-eyes guard | Five roles, permission map, user admin API, permission endpoint. | planned |

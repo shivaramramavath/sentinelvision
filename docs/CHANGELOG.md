@@ -4,6 +4,10 @@ One entry per phase, newest first. Format: Added, Changed, Removed, Docs updated
 
 ## Unreleased
 
+### Phase 12: Registration, email verification and password reset (2026-11-28)
+- Added: `modules/users` (`UserEntity`, `IUserRepository`, `UserMapper`, `UsersService`, `UserSchema`, `UserRepository`, `UsersObjectCacheService`, migration `20261128-1400-create-users-indexes`), `modules/mail` (`IMailer`, `BrevoAdapter`, `EmailProcessor`, `MailQueueService`, minimal B&W HTML templates), `modules/auth` (`Argon2Hasher`, `PasswordPolicy` + common password list, `AuthRegistrationService`, `PasswordResetService`, `AuthController` 5 endpoints, `@nestjs/event-emitter` immutable events `UserRegistered`, `EmailVerified`, `PasswordChanged`), regenerated `contracts/openapi.json` + `schema.d.ts`, and unit/integration/E2E tests.
+- Docs updated: `API.md`, `FEATURES.md`, `ENVIRONMENT.md`, `TESTING.md`, `PROGRESS.md`, `CHANGELOG.md`.
+
 ### Phase 11b: Experiment tracking and dataset versioning (2026-11-28)
 - Added: internal `mlflow` service in `infra/docker-compose.yml` (`expose: ['5000']` only, SQLite backend + `mlflow_data` volume), `IExperimentTracker` / `NullExperimentTracker` / `MlflowTracker` with `task/model/dataset/YYYYMMDD-n` naming and required tag enforcement, `DatasetManifest` / `DatasetRegistry` with SHA-256 tamper detection, `log_spike_run` in `research/pipeline.py`, and `ml-service/tests/unit/test_experiment_tracking.py`.
 - Docs updated: `RUNBOOK.md`, `ARCHITECTURE.md`, `DECISIONS.md`, `ENVIRONMENT.md`, `TESTING.md`, `PROGRESS.md`, `CHANGELOG.md`.

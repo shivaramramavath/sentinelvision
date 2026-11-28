@@ -1,15 +1,22 @@
-import { Module } from '@nestjs/common';
+import {
+  type MiddlewareConsumer,
+  Module,
+  type NestModule,
+} from '@nestjs/common';
+import { RequestIdMiddleware } from '../../../libs/common/middleware/request-id.middleware.js';
+import { TimeService } from '../../../libs/common/time/time.service.js';
 import { ConfigurationModule } from '../../../libs/configuration/configuration.module.js';
 import { DatabaseModule } from '../../../libs/infrastructure/database/database.module.js';
 import { VectorModule } from '../../../libs/infrastructure/external/vector/vector.module.js';
 import { StorageModule } from '../../../libs/infrastructure/storage/storage.module.js';
 import { ConnectionsStatusService } from '../../../libs/observability/health/connections-status.service.js';
-import { TimeService } from '../../../libs/common/time/time.service.js';
+import { LoggingModule } from '../../../libs/observability/logging/logging.module.js';
 import { HealthModule } from '../../../modules/health/health.module.js';
 
 @Module({
   imports: [
     ConfigurationModule,
+    LoggingModule,
     DatabaseModule,
     VectorModule,
     StorageModule,
@@ -18,4 +25,8 @@ import { HealthModule } from '../../../modules/health/health.module.js';
   providers: [TimeService, ConnectionsStatusService],
   exports: [TimeService, ConnectionsStatusService],
 })
-export class ApiModule {}
+export class ApiModule implements NestModule {
+  configure(consumer: MiddlewareConsumer): void {
+    consumer.apply(RequestIdMiddleware).forRoutes('*');
+  }
+}

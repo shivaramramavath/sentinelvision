@@ -1,4 +1,5 @@
 import { Logger } from '@nestjs/common';
+import { RequestContext } from '../../../common/context/request-context.js';
 
 export abstract class BaseService {
   protected abstract readonly serviceName: string;
@@ -9,5 +10,9 @@ export abstract class BaseService {
       this._logger = new Logger(this.serviceName);
     }
     return this._logger;
+  }
+
+  protected get requestId(): string | undefined {
+    return RequestContext.getRequestId();
   }
 }

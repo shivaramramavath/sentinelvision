@@ -3,6 +3,8 @@ import { MailModule } from '../mail/mail.module.js';
 import { UsersModule } from '../users/users.module.js';
 import { AuthRegistrationService } from './application/services/auth-registration.service.js';
 import { AuthService } from './application/services/auth.service.js';
+import { OAuthStateService } from './application/services/oauth-state.service.js';
+import { OAuthService } from './application/services/oauth.service.js';
 import { PasswordResetService } from './application/services/password-reset.service.js';
 import { RoleSessionLimitStrategy } from './application/services/session-limit.strategy.js';
 import { PasswordPolicy } from './application/validators/password.policy.js';
@@ -13,18 +15,22 @@ import {
   SESSION_STORE,
   TOKEN_SERVICE,
 } from './auth.tokens.js';
+import { GithubProvider } from './infrastructure/adapters/github.provider.js';
+import { GoogleProvider } from './infrastructure/adapters/google.provider.js';
+import { OAuthProviderRegistry } from './infrastructure/adapters/oauth-provider.registry.js';
 import { SessionRevocationListeners } from './infrastructure/messaging/listeners/session-revocation.listeners.js';
 import { LoginThrottleService } from './infrastructure/security/login-throttle.js';
 import { Argon2Hasher } from './infrastructure/security/password-hasher.js';
 import { RedisSessionStore } from './infrastructure/security/redis-session.store.js';
 import { JwtTokenService } from './infrastructure/security/token.service.js';
 import { AuthController } from './presentation/controllers/auth.controller.js';
+import { OAuthController } from './presentation/controllers/oauth.controller.js';
 import { SessionsController } from './presentation/controllers/sessions.controller.js';
 import { JwtAuthGuard } from './presentation/guards/jwt-auth.guard.js';
 
 @Module({
   imports: [UsersModule, MailModule],
-  controllers: [AuthController, SessionsController],
+  controllers: [AuthController, SessionsController, OAuthController],
   providers: [
     { provide: PASSWORD_HASHER, useClass: Argon2Hasher },
     { provide: TOKEN_SERVICE, useClass: JwtTokenService },
@@ -35,6 +41,11 @@ import { JwtAuthGuard } from './presentation/guards/jwt-auth.guard.js';
     AuthRegistrationService,
     PasswordResetService,
     AuthService,
+    GoogleProvider,
+    GithubProvider,
+    OAuthProviderRegistry,
+    OAuthStateService,
+    OAuthService,
     JwtAuthGuard,
     SessionRevocationListeners,
   ],

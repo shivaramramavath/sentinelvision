@@ -41,7 +41,13 @@ All vectors of a case are deleted when the case closes.
 - None.
 
 ### Phase 05: Redis cache and BullMQ foundation
-- Redis keys: `cache:{module}:{entity}:{id}`, `cache:{module}:list:ver`, `cache:{module}:list:v{n}:{hash}`, `lock:{name}`, `buf:{name}`, BullMQ `bull:{queue}:*`. Queues: email, enroll-reference, evidence-store, audit-write, feedback, report-pdf, notification-fanout, watchlist-sync, db-flush, cleanup.
+- Redis key catalogue (built):
+  - `cache:{module}:obj:{id}` — JSON object cache-aside (TTL per use)
+  - `cache:{module}:list:ver` — integer version counter for O(1) list invalidation
+  - `cache:{module}:list:v{n}:{hash}` — JSON filtered list cache (TTL per use)
+  - `lock:{name}` — random UUID token with `PX` TTL (Lua compare-and-delete)
+  - `buf:{name}` / `buf:{name}:processing` — Redis hash for write-behind accumulation and crash-safe drain
+  - `bull:{queue}:*` — BullMQ internals (`email`, `enroll-reference`, `evidence-store`, `audit-write`, `feedback`, `report-pdf`, `notification-fanout`, `watchlist-sync`, `db-flush`, `cleanup`)
 
 ### Phase 05b: Worker app, unit of work and transactional outbox
 - Mongo `outbox`. Redis: queues, relay lock.

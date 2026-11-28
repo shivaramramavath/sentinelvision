@@ -8,7 +8,7 @@ Tick a phase only when code, tests, docs and commits are done. Add the final com
 - [x] Phase 03: MongoDB, Pinecone and Cloudinary adapters (commit `7886a2e`, all live round-trips verified)
 - [x] Phase 03b: Migrations and index management (local + Atlas + Redis lock verified; CI job added)
 - [x] Phase 04: NestJS core skeleton (18/18 e2e + 12/12 unit/integration tests verified)
-- [ ] Phase 05: Redis cache and BullMQ foundation
+- [x] Phase 05: Redis cache and BullMQ foundation (19/19 unit/integration + 18/18 e2e tests verified)
 - [ ] Phase 05b: Worker app, unit of work and transactional outbox
 - [ ] Phase 06: FastAPI skeleton
 - [ ] Phase 07: Next.js shell and design system

@@ -4,6 +4,10 @@ One entry per phase, newest first. Format: Added, Changed, Removed, Docs updated
 
 ## Unreleased
 
+### Phase 05: Redis cache and BullMQ foundation (2026-11-28)
+- Added: `RedisModule` (`ioredis`, `REDIS_CLIENT`, `RedisService`, `RedisHealthIndicatorService`), `ICache`/`RedisCache`/`CacheKeys`/`BaseCacheService`/`BaseObjectCacheService`/`BaseListCacheService`/`CacheModule`, `ILock`/`RedisLock`, `QUEUE_NAMES`/`QueueFactory`/`MessagingModule` (10 BullMQ queues with 5 attempts + exponential backoff), `BaseProcessor`, `BasePublisher`, `WriteBehindBuffer`, and real Redis contract tests.
+- Docs updated: `DATA_MODEL.md`, `ARCHITECTURE.md`, `DECISIONS.md`, `TESTING.md`, `PROGRESS.md`, `CHANGELOG.md`.
+
 ### Phase 04: NestJS core skeleton (2026-11-28)
 - Added: `/api` global prefix + URI versioning `v1`, `helmet` + CORS allowlist, `nestjs-pino` structured logging with secret redaction + `RequestIdMiddleware` + `RequestContext`, `AppException` + `AllExceptionsFilter` + `ResponseInterceptor` + `@RawResponse()`, global `ValidationPipe` (`details.fields`), `@nestjs/terminus` `/api/v1/health` and `/api/v1/health/ready` (5 probes + 2s cache), `KafkaAdminService`, `@nestjs/swagger` at `/api/docs` (non-prod), `enableShutdownHooks()`, and 18 e2e tests.
 - Docs updated: `API.md`, `ENVIRONMENT.md`, `RUNBOOK.md`, `TESTING.md`, `PROGRESS.md`, `CHANGELOG.md`.

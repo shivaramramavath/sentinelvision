@@ -42,6 +42,16 @@
 - Context: Schema evolution, indexes, and TTL rules must be versioned, reversible, TypeScript-native, and safe under concurrent deployments (`autoIndex: false`).
 - Decision: Use `umzug` with a custom `MongoMigrationStorage` recording `{ name, appliedAt, checksum }` in `migrations`, wrapped in a Redis distributed lock (`lock:migrate`, 10-min TTL) for `migrate:up`, paired with `migrate:drift` comparing Mongoose `schema.indexes()` against live `listIndexes()`.
 - Consequences: No runtime `autoIndex`; every collection/index change is code-reviewed, reversible, and drift-checked in CI.
+
+### ADR-033: Write-Behind Buffer & Versioned List Cache
+- Date: 2026-11-28
+- Context: High-frequency counters/stats would overload MongoDB if written synchronously, and filtered list caches cannot be invalidated cleanly with wildcard `KEYS`/`SCAN`.
+- Decision: Use `WriteBehindBuffer` (`HINCRBY` into `buf:{name}`, atomic `RENAME` to `buf:{name}:processing` during drain, `DEL` only after handler success) and `BaseListCacheService` (O(1) `INCR` on `cache:{ns}:list:ver` instead of prefix scans).
+- Consequences: Crash-safe batch flushing and O(1) list cache invalidation.
+- Date: 2026-11-28
+- Context: Schema evolution, indexes, and TTL rules must be versioned, reversible, TypeScript-native, and safe under concurrent deployments (`autoIndex: false`).
+- Decision: Use `umzug` with a custom `MongoMigrationStorage` recording `{ name, appliedAt, checksum }` in `migrations`, wrapped in a Redis distributed lock (`lock:migrate`, 10-min TTL) for `migrate:up`, paired with `migrate:drift` comparing Mongoose `schema.indexes()` against live `listIndexes()`.
+- Consequences: No runtime `autoIndex`; every collection/index change is code-reviewed, reversible, and drift-checked in CI.
 - Date: 2026-11-28
 - Context: External datastores (MongoDB, Pinecone, Cloudinary) must be swappable and isolated from business/domain logic, with uniform retryable error handling.
 - Decision: Define small interfaces (`IRepository<T>`, `IVectorStore`, `IMediaStorage`) and DI tokens (`VECTOR_STORE`, `MEDIA_STORAGE`) in `backend/libs`. Adapters (`PineconeAdapter`, `CloudinaryAdapter`) wrap vendor SDKs, translate errors into `InfraError` (`retryable` for timeouts/429/5xx), and `dependency-cruiser` enforces that vendor SDKs are never imported outside `backend/libs/infrastructure` or `backend/scripts`.

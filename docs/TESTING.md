@@ -47,6 +47,7 @@ Every integration test run uses `withTestNamespace()` (`backend/test/support/nam
 | 03 | 2026-11-28 | `env.schema.spec.ts` (4), `mongo-repository.spec.ts` (Atlas), `pinecone.adapter.spec.ts` (`test` ns), `cloudinary.adapter.spec.ts` (authenticated upload + signed URL + delete), `infra:pinecone` x2, startup ping | Passed | All 9 backend tests passed (Mongo, Pinecone, Cloudinary, Redis DB 15, unit) |
 | 03b | 2026-11-28 | `migrate:up/status/drift/down` on clean Atlas DB, `migration-helpers.spec.ts`, `index-drift.spec.ts`, `migration-lock.spec.ts` (concurrent Redis lock) | Passed | All 12 backend tests passed; drift check catches manual index; lock prevents double-apply |
 | 04 | 2026-11-28 | `security-versioning.e2e-spec.ts` (2), `logging-request-id.e2e-spec.ts` (2), `envelope-errors.e2e-spec.ts` (6), `validation.e2e-spec.ts` (3), `health-readiness.e2e-spec.ts` (3), `swagger-shutdown.e2e-spec.ts` (2) | Passed | 18/18 e2e tests passed; `/api/v1/health` p95 < 50ms; `/health/ready` 503 when Redis unreachable; Authorization redacted |
+| 05 | 2026-11-28 | `cache.spec.ts` (2: 50-caller stampede + O(1) list version), `redis-lock.spec.ts` (1), `queue-factory.spec.ts` (1), `base-processor.spec.ts` (2: 3-attempt retry + final failure), `base-publisher.spec.ts` (2), `write-behind-buffer.spec.ts` (2: 100 increments + crash recovery) | Passed | All 19 unit/integration tests + 18 e2e tests passed against real Redis |
 
 ## Measured metrics (fill only with measured values)
 | Metric | Value | Dataset | Hardware | Command | Date |

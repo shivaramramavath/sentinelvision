@@ -1,16 +1,33 @@
-"""FastAPI application factory for SentinelVision ML Service."""
+"""FastAPI application factory with lifespan client management."""
+
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
 from src.api.middleware.request_id import RequestIdMiddleware
 from src.api.routes.health import router as health_router
+from src.config.settings import get_settings
 from src.core.exceptions.errors import register_exception_handlers
 from src.infrastructure.logging.logger import configure_logging
+from src.infrastructure.pinecone.client import create_pinecone_client
+from src.infrastructure.redis.client import create_redis_client
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+    settings = get_settings()
+    app.state.redis = create_redis_client(settings)
+    app.state.pinecone = create_pinecone_client(settings)
+    try:
+        yield
+    finally:
+        await app.state.redis.aclose()
 
 
 def create_app() -> FastAPI:
     configure_logging()
-    app = FastAPI(title="SentinelVision ML Service", version="0.1.0")
+    app = FastAPI(title="SentinelVision ML Service", version="0.1.0", lifespan=lifespan)
     app.add_middleware(RequestIdMiddleware)
     register_exception_handlers(app)
     app.include_router(health_router)

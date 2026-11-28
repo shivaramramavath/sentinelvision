@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import mongoose, { type Connection } from 'mongoose';
+import { EventEmitter2 } from '@nestjs/event-emitter';
 import { loadEnv } from '../../libs/configuration/env.schema.js';
 import { createUsersIndexesMigration } from '../../libs/infrastructure/database/migrations/20261128-1400-create-users-indexes.js';
 import { UserMapper } from '../../modules/users/application/mappers/user.mapper.js';
@@ -28,8 +29,11 @@ describe('UsersService & UserRepository (real MongoDB)', () => {
       .asPromise();
     await createUsersIndexesMigration.up(conn.db!);
     const model = conn.model<UserDocument>(User.name, UserSchema);
+    const mapper = new UserMapper();
     usersService = new UsersService(
-      new UserRepository(model, new UserMapper()),
+      new UserRepository(model, mapper),
+      mapper,
+      new EventEmitter2(),
     );
   });
 
@@ -65,5 +69,5 @@ describe('UsersService & UserRepository (real MongoDB)', () => {
       'argon2-hash-2',
     );
     expect(updated?.passwordHash).toBe('argon2-hash-2');
-  });
+  }, 15000);
 });

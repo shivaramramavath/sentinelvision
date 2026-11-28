@@ -4,6 +4,10 @@ One entry per phase, newest first. Format: Added, Changed, Removed, Docs updated
 
 ## Unreleased
 
+### Phase 11: Offline ML feasibility spike (2026-11-28)
+- Added: isolated `research/{pipeline,gate_rates,separability,benchmark}.py`, `research/requirements.txt`, `research/tests/test_feasibility_harness.py`, `research/reports/spike-20261128.md`, and `docs/decisions/ml-feasibility.md` (`BLOCKED` pending Phase 10 footage & pinned weights).
+- Docs updated: `decisions/ml-feasibility.md`, `DECISIONS.md`, `TESTING.md`, `DATA_PLAN.md`, `PROGRESS.md`, `CHANGELOG.md`.
+
 ### Phase 10: Data collection, consent and annotation (2026-11-28)
 - Added: `docs/DATA_PLAN.md` (multi-day, midnight-crossing, clothing-change, and look-alike recording/annotation/split/storage plan), `docs/consent/{participant-consent-template,site-authorisation-template}.md`, `research/verify_manifest.py` (`ManifestVerifier`, `Annotation`) + `research/tests/test_verify_manifest.py`, and `data/` in `.gitignore`. Real footage capture, signed consent, and CVAT annotations marked `BLOCKED`.
 - Docs updated: `DATA_PLAN.md`, `SECURITY.md`, `TESTING.md`, `PROGRESS.md`, `CHANGELOG.md`.

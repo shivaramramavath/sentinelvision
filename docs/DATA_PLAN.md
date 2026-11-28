@@ -36,7 +36,7 @@ Status: **Protocol & tooling ready; physical recording, signed consent, and huma
 
 ## 5. Dataset Splits & Public Dataset Licences
 - **Disjoint splits**: Every identity (`P001`, ...) is assigned to **exactly one** split (`train`, `validation`, `calibration`, `test`), balanced across the 6 scenarios. Verified by `research/verify_manifest.py`.
-- **Frozen manifest**: `data/manifests/manifest.v1.json` records `version`, `path`, `sha256`, `split`, `camera`, and `identities` for every file.
+- **Frozen manifest**: `data/manifests/manifest.v1.json` records `version`, `path`, `sha256`, `split`, `camera`, and `identities` for every file. Validation-split annotated pairs feed `research/separability.py` in Phase 11.
 - **Public dataset licence & status check**:
   - **Market-1501**: Academic research only; check current institutional distribution availability before use.
   - **MSMT17**: Academic non-commercial licence with signed agreement; do not redistribute.

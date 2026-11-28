@@ -66,3 +66,9 @@
 - Context: Frontend, NestJS backend, and Python ML service must never drift on REST payloads or Kafka event shapes.
 - Decision: Export NestJS Swagger OpenAPI deterministically to `contracts/openapi.json`, generate `frontend/src/infrastructure/api/generated/schema.d.ts` via `openapi-typescript` (consumed only through `frontend/src/lib/api/http.ts`), and validate all 6 Kafka event families against `contracts/events/*.v1.json` in both NestJS (`AjvEventValidator` + `BaseEventHandler`) and ML (`ml-service/src/core/types/events.py` Pydantic v2 models), gated in CI with `git diff --exit-code` and round-trip sample tests.
 - Consequences: Any unregenerated DTO/route change or invalid event schema fails CI immediately; breaking event changes require `v2` schemas and a consumer-first dual-read rollout.
+
+### ADR-037: Offline ML Feasibility Spike (`BLOCKED` Pending Phase 10 Footage)
+- Date: 2026-11-28
+- Context: Before building production ML pipelines, candidate models (YOLO, SCRFD, ArcFace, OSNet) must be evaluated on real consented multi-day footage for gate pass rates, cross-camera separability (AUC/EER), and FP32/FP16 throughput.
+- Decision: Built the isolated `research/` feasibility harness (`IEmbedder`, `pipeline.py`, `gate_rates.py`, `separability.py`, `benchmark.py`) and documented the `>= 20%` usable-face threshold for Re-ID-first cameras in `docs/decisions/ml-feasibility.md`. Actual numeric model selection and threshold ranges remain `BLOCKED` until Phase 10 capture and pinned weights are available.
+- Consequences: Zero fabricated metrics; production pipelines will trace thresholds directly to `research/reports/` once unblocked.

@@ -18,7 +18,7 @@ Tick a phase only when code, tests, docs and commits are done. Add the final com
 
 ## Part 2: ML groundwork
 - [ ] Phase 10: Data collection, consent and annotation (BLOCKED: protocol, consent templates, and `ManifestVerifier` ready; physical multi-day capture, signed consent, and human CVAT annotations pending)
-- [ ] Phase 11: Offline ML feasibility spike
+- [ ] Phase 11: Offline ML feasibility spike (BLOCKED: `research/` harness, `docs/decisions/ml-feasibility.md`, and unit tests ready; real-footage gate/AUC/EER/GPU benchmarks await Phase 10 capture & pinned weights)
 - [ ] Phase 11b: Experiment tracking and dataset versioning
 
 ## Part 3: Auth and access

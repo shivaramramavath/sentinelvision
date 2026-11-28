@@ -100,7 +100,6 @@ export class CamerasService extends BaseService {
       clockOffsetMs: 0,
       status: CameraStatus.Registered,
       createdBy: input.createdBy,
-      deletedAt: null,
     });
 
     await this.invalidateCaches(entity.id);

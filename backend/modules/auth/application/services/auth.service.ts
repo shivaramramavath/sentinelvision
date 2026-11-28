@@ -77,6 +77,7 @@ export class AuthService extends BaseService {
   async login(
     dto: LoginDto,
     meta: { ip: string; userAgent: string },
+    audience: 'web' | 'mobile' = 'web',
   ): Promise<AuthSessionTokens> {
     const email = dto.email.trim().toLowerCase();
 
@@ -159,14 +160,14 @@ export class AuthService extends BaseService {
       userAgent: meta.userAgent,
       createdAt: now,
       lastUsedAt: now,
-      aud: 'web',
+      aud: audience,
     });
 
     const accessToken = this.tokenService.signAccess({
       sub: user.id,
       role: user.role,
       sid,
-      aud: 'web',
+      aud: audience,
     });
 
     this.eventEmitter.emit(

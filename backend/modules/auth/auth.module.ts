@@ -27,6 +27,7 @@ import { PasswordStepUpVerifier } from './infrastructure/security/password-step-
 import { RedisSessionStore } from './infrastructure/security/redis-session.store.js';
 import { JwtTokenService } from './infrastructure/security/token.service.js';
 import { AuthController } from './presentation/controllers/auth.controller.js';
+import { MobileAuthController } from './presentation/controllers/mobile-auth.controller.js';
 import { OAuthController } from './presentation/controllers/oauth.controller.js';
 import { SessionsController } from './presentation/controllers/sessions.controller.js';
 import { StepUpController } from './presentation/controllers/step-up.controller.js';
@@ -37,6 +38,7 @@ import { StepUpGuard } from './presentation/guards/step-up.guard.js';
   imports: [forwardRef(() => UsersModule), MailModule],
   controllers: [
     AuthController,
+    MobileAuthController,
     SessionsController,
     OAuthController,
     StepUpController,

@@ -8,7 +8,7 @@ export const createCamerasIndexesMigration: Migration = {
     await createIndexSafe(
       db,
       'cameras',
-      { location: '2dsphere' },
+      { location: '2dsphere' } as unknown as Record<string, 1 | -1>,
       { name: 'idx_location_2dsphere' },
     );
     await createIndexSafe(

@@ -7,7 +7,7 @@ import { AppException } from '../../../../libs/core/application/exceptions/base.
 import { BaseService } from '../../../../libs/core/application/services/base.service.js';
 import { REDIS_CLIENT } from '../../../../libs/infrastructure/redis/redis.constants.js';
 import { MailQueueService } from '../../../mail/application/services/mail-queue.service.js';
-import { UserStatus } from '../../../users/domain/enums/user.enums.js';
+import { Role, UserStatus } from '../../../users/domain/enums/user.enums.js';
 import { UsersService } from '../../../users/application/services/users.service.js';
 import { PASSWORD_HASHER } from '../../auth.tokens.js';
 import {
@@ -50,7 +50,10 @@ export class AuthRegistrationService extends BaseService {
     super();
   }
 
-  async register(dto: RegisterDto): Promise<{ message: string }> {
+  async register(
+    dto: RegisterDto,
+    role: Role = Role.Viewer,
+  ): Promise<{ message: string }> {
     const email = dto.email.trim().toLowerCase();
     const violations = this.passwordPolicy.validate(dto.password, email);
     if (violations.length > 0) {
@@ -73,6 +76,7 @@ export class AuthRegistrationService extends BaseService {
       email,
       passwordHash,
       name: dto.name,
+      role,
     });
 
     await this.issueVerificationToken(user.id, user.email);

@@ -14,6 +14,7 @@ import type {
   AccessClaims,
   ITokenService,
 } from '../../domain/interfaces/token-service.interface.js';
+import { AUDIENCE_KEY } from '../decorators/audience.decorator.js';
 
 @Injectable()
 export class JwtAuthGuard implements CanActivate {
@@ -57,6 +58,21 @@ export class JwtAuthGuard implements CanActivate {
         'AUTH_SESSION_REVOKED',
         'Session is no longer active',
         401,
+      );
+    }
+
+    const requiredAudiences = this.reflector.getAllAndOverride<
+      Array<'web' | 'mobile'>
+    >(AUDIENCE_KEY, [context.getHandler(), context.getClass()]);
+    if (
+      requiredAudiences &&
+      requiredAudiences.length > 0 &&
+      !requiredAudiences.includes(claims.aud)
+    ) {
+      throw new AppException(
+        'AUTH_AUDIENCE_MISMATCH',
+        'Token audience is not permitted for this route',
+        403,
       );
     }
 

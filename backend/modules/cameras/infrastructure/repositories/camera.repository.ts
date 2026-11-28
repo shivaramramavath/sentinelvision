@@ -141,15 +141,4 @@ export class CameraRepository
       .exec();
     return docs.map((d) => this.toEntity(d));
   }
-
-  async softDelete(id: string): Promise<CameraEntity | null> {
-    const doc = await this.model
-      .findOneAndUpdate(
-        { _id: id, deletedAt: null },
-        { $set: { deletedAt: new Date() } },
-        { new: true },
-      )
-      .exec();
-    return doc ? this.toEntity(doc) : null;
-  }
 }

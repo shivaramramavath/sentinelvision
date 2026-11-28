@@ -42,8 +42,9 @@ export class CameraEntity extends BaseEntity {
   constructor(props: CameraProps) {
     super({
       id: props.id,
-      createdAt: props.createdAt,
-      updatedAt: props.updatedAt,
+      createdAt: props.createdAt ?? new Date(),
+      updatedAt: props.updatedAt ?? new Date(),
+      deletedAt: props.deletedAt,
     });
     this.type = props.type;
     this.name = props.name;

@@ -31,5 +31,4 @@ export interface ICameraRepository extends IRepository<CameraEntity> {
   findByStatus(status: CameraStatus): Promise<CameraEntity[]>;
   listCursor(query: ListCamerasQuery): Promise<CursorCamerasResult>;
   findAllForMap(): Promise<CameraEntity[]>;
-  softDelete(id: string): Promise<CameraEntity | null>;
 }

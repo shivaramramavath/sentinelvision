@@ -1,4 +1,12 @@
-import { Controller, HttpCode, HttpStatus, Param, Post } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  HttpCode,
+  HttpStatus,
+  Param,
+  Patch,
+  Post,
+} from '@nestjs/common';
 import {
   ApiBearerAuth,
   ApiOkResponse,
@@ -12,7 +20,9 @@ import { Permission } from '../../../rbac/domain/enums/permissions.enum.js';
 import { Permissions } from '../../../rbac/presentation/decorators/rbac.decorators.js';
 import { IssuePublishTokenUseCase } from '../../application/use-cases/issue-publish-token.use-case.js';
 import { IssueViewTokenUseCase } from '../../application/use-cases/issue-view-token.use-case.js';
+import { UpdateMobileCameraLocationUseCase } from '../../application/use-cases/update-mobile-camera-location.use-case.js';
 import { PublishTokenResponseDto } from '../dto/publish-token.dto.js';
+import { UpdateMobileLocationDto } from '../dto/update-location.dto.js';
 import { ViewTokenResponseDto } from '../dto/view-token.dto.js';
 
 @ApiTags('Stream')
@@ -22,6 +32,7 @@ export class StreamController {
   constructor(
     private readonly issueViewToken: IssueViewTokenUseCase,
     private readonly issuePublishToken: IssuePublishTokenUseCase,
+    private readonly updateMobileLocation: UpdateMobileCameraLocationUseCase,
   ) {}
 
   @Post('cameras/:id/view-token')
@@ -55,6 +66,26 @@ export class StreamController {
     return this.issuePublishToken.execute({
       userId: user.sub,
       deviceId,
+    });
+  }
+
+  @Patch('cameras/:id/location')
+  @HttpCode(HttpStatus.OK)
+  @Audience('mobile')
+  @Permissions(Permission.StreamPublish)
+  @ApiOperation({
+    summary: 'Update location of a mobile camera owned by the caller',
+  })
+  async updateCameraLocation(
+    @Param('id') cameraId: string,
+    @Body() body: UpdateMobileLocationDto,
+    @CurrentUser() user: AccessClaims,
+  ) {
+    return this.updateMobileLocation.execute({
+      cameraId,
+      userId: user.sub,
+      lat: body.lat,
+      lng: body.lng,
     });
   }
 }

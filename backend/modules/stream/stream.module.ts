@@ -9,6 +9,7 @@ import { IssuePublishTokenUseCase } from './application/use-cases/issue-publish-
 import { IssueViewTokenUseCase } from './application/use-cases/issue-view-token.use-case.js';
 import { ProvisionPathsUseCase } from './application/use-cases/provision-paths.use-case.js';
 import { RemovePathsUseCase } from './application/use-cases/remove-paths.use-case.js';
+import { UpdateMobileCameraLocationUseCase } from './application/use-cases/update-mobile-camera-location.use-case.js';
 import { MediaMtxAdapter } from './infrastructure/adapters/media-mtx.adapter.js';
 import { MediaMtxAuthController } from './presentation/controllers/mediamtx-auth.controller.js';
 import { StreamController } from './presentation/controllers/stream.controller.js';
@@ -38,6 +39,7 @@ import {
     RemovePathsUseCase,
     IssueViewTokenUseCase,
     IssuePublishTokenUseCase,
+    UpdateMobileCameraLocationUseCase,
     AuthorizeStreamAccessUseCase,
     StreamProvisioningListener,
   ],

@@ -14,6 +14,14 @@ export interface IWhipClient {
     maxBitrateKbps?: number;
     onConnectionStateChange: (state: RTCPeerConnectionState) => void;
   }): Promise<void>;
+  restartIce(): Promise<boolean>;
+  applyQuality(params: {
+    maxBitrate: number;
+    width: number;
+    height: number;
+    fps: number;
+    videoTrack?: MediaStreamTrack;
+  }): Promise<void>;
   updateToken(token: string): void;
   getStats(): Promise<WhipStatsSnapshot>;
   disconnect(): void;
@@ -22,6 +30,7 @@ export interface IWhipClient {
 export class WhipClient extends BasePeerClient implements IWhipClient {
   private abortController: AbortController | null = null;
   private currentToken = '';
+  private currentWhipUrl = '';
   private lastBytesSent = 0;
   private lastStatsTs = 0;
 
@@ -35,6 +44,7 @@ export class WhipClient extends BasePeerClient implements IWhipClient {
     this.disconnect();
     this.abortController = new AbortController();
     this.currentToken = params.token;
+    this.currentWhipUrl = params.whipUrl;
     this.lastBytesSent = 0;
     this.lastStatsTs = 0;
 
@@ -57,30 +67,52 @@ export class WhipClient extends BasePeerClient implements IWhipClient {
     };
 
     const offer = await pc.createOffer();
-    await pc.setLocalDescription(offer);
-    await this.waitForIceGathering(pc);
+    await this.negotiateOffer(pc, offer);
+  }
 
-    const localSdp = pc.localDescription?.sdp ?? offer.sdp ?? '';
-    const response = await fetch(params.whipUrl, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/sdp',
-        Authorization: `Bearer ${this.currentToken}`,
-      },
-      body: localSdp,
-      signal: this.abortController.signal,
-    });
-
-    if (!response.ok) {
-      this.disconnect();
-      throw new Error(`WHIP publish failed (${response.status})`);
+  async restartIce(): Promise<boolean> {
+    if (!this.pc || !this.currentWhipUrl || !this.currentToken) {
+      return false;
     }
 
-    const answerSdp = await response.text();
-    await pc.setRemoteDescription({
-      type: 'answer',
-      sdp: answerSdp,
-    });
+    try {
+      this.pc.restartIce();
+      const offer = await this.pc.createOffer({ iceRestart: true });
+      await this.negotiateOffer(this.pc, offer);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  async applyQuality(params: {
+    maxBitrate: number;
+    width: number;
+    height: number;
+    fps: number;
+    videoTrack?: MediaStreamTrack;
+  }): Promise<void> {
+    if (this.pc) {
+      const videoSender = this.pc.getSenders().find((s) => s.track?.kind === 'video');
+      if (videoSender) {
+        const senderParams = videoSender.getParameters();
+        if (!senderParams.encodings || senderParams.encodings.length === 0) {
+          senderParams.encodings = [{}];
+        }
+        senderParams.encodings[0].maxBitrate = params.maxBitrate;
+        await videoSender.setParameters(senderParams).catch(() => undefined);
+      }
+    }
+
+    if (params.videoTrack) {
+      await params.videoTrack
+        .applyConstraints({
+          width: { ideal: params.width },
+          height: { ideal: params.height },
+          frameRate: { ideal: params.fps, max: params.fps },
+        })
+        .catch(() => undefined);
+    }
   }
 
   updateToken(token: string): void {
@@ -128,5 +160,34 @@ export class WhipClient extends BasePeerClient implements IWhipClient {
       this.abortController = null;
     }
     this.closePeerConnection();
+  }
+
+  private async negotiateOffer(
+    pc: RTCPeerConnection,
+    offer: RTCSessionDescriptionInit,
+  ): Promise<void> {
+    await pc.setLocalDescription(offer);
+    await this.waitForIceGathering(pc);
+
+    const localSdp = pc.localDescription?.sdp ?? offer.sdp ?? '';
+    const response = await fetch(this.currentWhipUrl, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/sdp',
+        Authorization: `Bearer ${this.currentToken}`,
+      },
+      body: localSdp,
+      signal: this.abortController?.signal,
+    });
+
+    if (!response.ok) {
+      throw new Error(`WHIP publish failed (${response.status})`);
+    }
+
+    const answerSdp = await response.text();
+    await pc.setRemoteDescription({
+      type: 'answer',
+      sdp: answerSdp,
+    });
   }
 }

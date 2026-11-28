@@ -15,6 +15,8 @@ const QUALITY_CONFIG: Record<
   '480p': { width: 854, height: 480, maxBitrateKbps: 800 },
 };
 
+const MAX_RECONNECT_BACKOFF_MS = 15_000;
+
 export function usePublisher(injectedClient?: IWhipClient) {
   const client = useMemo(() => injectedClient ?? new WhipClient(), [injectedClient]);
 
@@ -25,6 +27,10 @@ export function usePublisher(injectedClient?: IWhipClient) {
   const [permissionDenied, setPermissionDenied] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [elapsedSec, setElapsedSec] = useState(0);
+  const [isOffline, setIsOffline] = useState(
+    typeof navigator !== 'undefined' ? !navigator.onLine : false,
+  );
+  const [reconnectAttempt, setReconnectAttempt] = useState(0);
   const [stats, setStats] = useState<StreamStats>({
     state: 'idle',
     bitrateKbps: 0,
@@ -37,6 +43,9 @@ export function usePublisher(injectedClient?: IWhipClient) {
   const deviceIdRef = useRef<string | null>(null);
   const cameraIdRef = useRef<string | null>(null);
   const renewTimerRef = useRef<number | null>(null);
+  const reconnectTimerRef = useRef<number | null>(null);
+  const attemptRef = useRef(0);
+  const shouldStreamRef = useRef(false);
 
   const stopMediaTracks = useCallback(() => {
     if (streamRef.current) {
@@ -53,6 +62,13 @@ export function usePublisher(injectedClient?: IWhipClient) {
     }
   }, []);
 
+  const clearReconnectTimer = useCallback(() => {
+    if (reconnectTimerRef.current !== null) {
+      window.clearTimeout(reconnectTimerRef.current);
+      reconnectTimerRef.current = null;
+    }
+  }, []);
+
   const scheduleTokenRenewal = useCallback(
     (deviceId: string, expiresAtIso: string) => {
       clearRenewTimer();
@@ -65,7 +81,7 @@ export function usePublisher(injectedClient?: IWhipClient) {
           client.updateToken(next.token);
           scheduleTokenRenewal(deviceId, next.expiresAt);
         } catch {
-          // If renewal fails because device was revoked, stop gracefully.
+          // Device may have been revoked; handled by device.updated or next reconnect.
         }
       }, renewDelayMs);
     },
@@ -73,16 +89,22 @@ export function usePublisher(injectedClient?: IWhipClient) {
   );
 
   const stop = useCallback(() => {
+    shouldStreamRef.current = false;
+    attemptRef.current = 0;
+    setReconnectAttempt(0);
     clearRenewTimer();
+    clearReconnectTimer();
     client.disconnect();
     stopMediaTracks();
     setState('stopped');
-  }, [clearRenewTimer, client, stopMediaTracks]);
+  }, [clearReconnectTimer, clearRenewTimer, client, stopMediaTracks]);
 
   // Listen for live device revocation over Socket.IO
   useSocketEvent('device.updated', (payload) => {
     if (payload.status === 'revoked' || payload.status === 'rejected') {
+      shouldStreamRef.current = false;
       clearRenewTimer();
+      clearReconnectTimer();
       client.disconnect();
       stopMediaTracks();
       setState('revoked');
@@ -101,6 +123,71 @@ export function usePublisher(injectedClient?: IWhipClient) {
       { enableHighAccuracy: true, timeout: 8000 },
     );
   }, []);
+
+  const connectWithMedia = useCallback(
+    async (deviceId: string, media: MediaStream, maxBitrateKbps: number) => {
+      const tokenRes = await mobileStreamService.issuePublishToken(deviceId);
+      scheduleTokenRenewal(deviceId, tokenRes.expiresAt);
+
+      await client.connect({
+        whipUrl: tokenRes.whipUrl,
+        token: tokenRes.token,
+        stream: media,
+        maxBitrateKbps,
+        onConnectionStateChange: (pcState) => {
+          if (!shouldStreamRef.current) return;
+          if (pcState === 'connected') {
+            attemptRef.current = 0;
+            setReconnectAttempt(0);
+            setState('live');
+          } else if (pcState === 'disconnected' || pcState === 'failed') {
+            void attemptIceRestartOrReconnect();
+          }
+        },
+      });
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [client, scheduleTokenRenewal],
+  );
+
+  const scheduleFullReconnect = useCallback(() => {
+    if (!shouldStreamRef.current || reconnectTimerRef.current !== null) return;
+
+    const delay = Math.min(MAX_RECONNECT_BACKOFF_MS, 1000 * 2 ** Math.min(attemptRef.current, 4));
+    attemptRef.current += 1;
+    setReconnectAttempt(attemptRef.current);
+    setState('reconnecting');
+
+    reconnectTimerRef.current = window.setTimeout(async () => {
+      reconnectTimerRef.current = null;
+      if (!shouldStreamRef.current) return;
+      const deviceId = deviceIdRef.current;
+      const media = streamRef.current;
+      if (!deviceId || !media) return;
+
+      try {
+        await connectWithMedia(deviceId, media, QUALITY_CONFIG[quality].maxBitrateKbps);
+        attemptRef.current = 0;
+        setReconnectAttempt(0);
+        setState('live');
+      } catch {
+        scheduleFullReconnect();
+      }
+    }, delay);
+  }, [connectWithMedia, quality]);
+
+  const attemptIceRestartOrReconnect = useCallback(async () => {
+    if (!shouldStreamRef.current) return;
+    setState('reconnecting');
+    const restarted = await client.restartIce();
+    if (restarted) {
+      attemptRef.current = 0;
+      setReconnectAttempt(0);
+      setState('live');
+      return;
+    }
+    scheduleFullReconnect();
+  }, [client, scheduleFullReconnect]);
 
   const start = useCallback(async () => {
     setErrorMessage(null);
@@ -146,6 +233,7 @@ export function usePublisher(injectedClient?: IWhipClient) {
 
       streamRef.current = media;
       setLocalStream(media);
+      shouldStreamRef.current = true;
       setState('connecting');
 
       const trackSettings = media.getVideoTracks()[0]?.getSettings();
@@ -154,40 +242,28 @@ export function usePublisher(injectedClient?: IWhipClient) {
           ? `${trackSettings.width}x${trackSettings.height}`
           : `${q.width}x${q.height}`;
 
-      const tokenRes = await mobileStreamService.issuePublishToken(device.id);
-      scheduleTokenRenewal(device.id, tokenRes.expiresAt);
       syncGeolocation(device.cameraId);
-
-      await client.connect({
-        whipUrl: tokenRes.whipUrl,
-        token: tokenRes.token,
-        stream: media,
-        maxBitrateKbps: q.maxBitrateKbps,
-        onConnectionStateChange: (pcState) => {
-          if (pcState === 'connected') {
-            setState('live');
-          } else if (pcState === 'disconnected' || pcState === 'failed') {
-            setState('reconnecting');
-          }
-        },
-      });
+      await connectWithMedia(device.id, media, q.maxBitrateKbps);
 
       setElapsedSec(0);
       setStats((prev) => ({ ...prev, state: 'live', resolution: resLabel }));
       setState('live');
     } catch (err) {
+      shouldStreamRef.current = false;
       clearRenewTimer();
+      clearReconnectTimer();
       client.disconnect();
       stopMediaTracks();
       setErrorMessage(err instanceof Error ? err.message : 'Failed to start stream.');
       setState('idle');
     }
   }, [
+    clearReconnectTimer,
     clearRenewTimer,
     client,
+    connectWithMedia,
     facingMode,
     quality,
-    scheduleTokenRenewal,
     stopMediaTracks,
     syncGeolocation,
   ]);
@@ -199,6 +275,28 @@ export function usePublisher(injectedClient?: IWhipClient) {
       stop();
     }
   }, [facingMode, state, stop]);
+
+  useEffect(() => {
+    const onOffline = (): void => {
+      setIsOffline(true);
+      if (shouldStreamRef.current) {
+        setState('reconnecting');
+      }
+    };
+    const onOnline = (): void => {
+      setIsOffline(false);
+      if (shouldStreamRef.current) {
+        void attemptIceRestartOrReconnect();
+      }
+    };
+
+    window.addEventListener('offline', onOffline);
+    window.addEventListener('online', onOnline);
+    return () => {
+      window.removeEventListener('offline', onOffline);
+      window.removeEventListener('online', onOnline);
+    };
+  }, [attemptIceRestartOrReconnect]);
 
   useEffect(() => {
     if (state !== 'live') return;
@@ -217,11 +315,13 @@ export function usePublisher(injectedClient?: IWhipClient) {
 
   useEffect(() => {
     return () => {
+      shouldStreamRef.current = false;
       clearRenewTimer();
+      clearReconnectTimer();
       client.disconnect();
       stopMediaTracks();
     };
-  }, [clearRenewTimer, client, stopMediaTracks]);
+  }, [clearReconnectTimer, clearRenewTimer, client, stopMediaTracks]);
 
   return {
     state,
@@ -232,6 +332,8 @@ export function usePublisher(injectedClient?: IWhipClient) {
     permissionDenied,
     errorMessage,
     elapsedSec,
+    isOffline,
+    reconnectAttempt,
     stats,
     start,
     stop,

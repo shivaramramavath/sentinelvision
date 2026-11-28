@@ -1,0 +1,10 @@
+# Isolated research dependencies (never imported by backend/frontend/ml-service)
+pydantic>=2.10.0
+numpy>=2.0.0
+# Optional heavy ML dependencies required once Phase 10 footage & pinned weights are available:
+# opencv-python-headless
+# ultralytics
+# insightface
+# onnxruntime-gpu
+# torch
+# torchreid

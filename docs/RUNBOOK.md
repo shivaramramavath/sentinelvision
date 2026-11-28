@@ -1,0 +1,39 @@
+# Runbook
+
+## Start and stop
+```
+pnpm infra:up      pnpm infra:topics      pnpm infra:down
+pnpm --filter backend migrate:up
+# Phase 01 individual app start commands:
+pnpm --filter frontend dev                  # http://localhost:3000
+pnpm --filter backend start:dev             # http://localhost:4000/api/v1/health
+pnpm --filter backend start:worker:dev      # NestJS worker context
+ml-service\.venv\Scripts\python.exe -m uvicorn src.app:app --host 127.0.0.1 --port 8000   # http://127.0.0.1:8000/health
+# Or start api + frontend together:
+pnpm dev
+```
+
+## Health
+API `GET /api/v1/health/ready`; ML `GET /ready` and `GET /models`; Grafana dashboards; Bull Board (admin); outbox metrics (pending count and age of oldest pending message).
+
+## Common problems
+| Symptom | Check | Fix |
+|---|---|---|
+| Camera offline | `hb:{id}`, MediaMTX path, publish token | restart stream; re-issue token |
+| No candidates | active fusion artifact, consent, Kafka lag, namespace `active` | activate artifact; fix consent; restart consumer |
+| Auto-verification paused | verification status reason (readiness gate) | fix the cause (drift, stale model, precision bound); admin resumes |
+| Many needs-human items | reason codes, camera warm-up, threshold profile | review settings; check camera stats |
+| Events not reaching consumers | outbox pending age, relay logs, DLQ | restart worker; fix failing destination; replay |
+| Duplicate alerts | `evt:` keys, mail throttle | check eventId generation |
+| Enrollment stuck | `enroll-reference` failed jobs | retry; check ML and Pinecone |
+| Model load refused | artifact hash | re-register artifact; never bypass |
+| Training skipped | training run reason | check gold label counts and training permission |
+| Login loop | cookie domain, rewrite config, session in Redis | check COOKIE_DOMAIN and proxy |
+| Audit verify fails | first bad seq | investigate; never edit ledger rows |
+| Migration blocked | `lock:migrate` | wait or release after confirming no run |
+
+## Operations
+- Queues: Bull Board; never clear `audit-write` without checking pending entries.
+- Models: activate, promote or roll back from the admin Models page (step-up). Re-ID promotion reindexes; keep the old index until proven.
+- Backups: Atlas snapshots with restore drills; Pinecone rebuild from Mongo plus Cloudinary (`rebuild-vectors`).
+- Test camera: loop a real video to RTSP with ffmpeg (phase 23).

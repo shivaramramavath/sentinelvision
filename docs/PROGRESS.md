@@ -1,0 +1,103 @@
+# Progress
+
+Tick a phase only when code, tests, docs and commits are done. Add the final commit hash. BLOCKED means missing data, a licensed dataset, a trained model or a credential.
+
+## Part 1: Foundation
+- [ ] Phase 01: Monorepo and CI pipeline (local tasks 1–6 complete on `phase/01-monorepo-ci`; remote CI push/PR BLOCKED: no remote configured)
+- [ ] Phase 02: Docker infra (Redis, Kafka) and test-data strategy
+- [ ] Phase 03: MongoDB, Pinecone and Cloudinary adapters
+- [ ] Phase 03b: Migrations and index management
+- [ ] Phase 04: NestJS core skeleton
+- [ ] Phase 05: Redis cache and BullMQ foundation
+- [ ] Phase 05b: Worker app, unit of work and transactional outbox
+- [ ] Phase 06: FastAPI skeleton
+- [ ] Phase 07: Next.js shell and design system
+- [ ] Phase 07b: Frontend rendering foundation
+- [ ] Phase 08: API and event contracts
+- [ ] Phase 09: Observability baseline
+
+## Part 2: ML groundwork
+- [ ] Phase 10: Data collection, consent and annotation
+- [ ] Phase 11: Offline ML feasibility spike
+- [ ] Phase 11b: Experiment tracking and dataset versioning
+
+## Part 3: Auth and access
+- [ ] Phase 12: Registration, email verification and password reset
+- [ ] Phase 13: Login, access token and refresh token
+- [ ] Phase 14: Session management and reuse detection
+- [ ] Phase 15: Roles, permissions and four-eyes guard
+- [ ] Phase 16: OAuth sign-in (Google and GitHub)
+- [ ] Phase 17: Frontend auth and protected routes
+- [ ] Phase 18: Step-up authentication and profile
+- [ ] Phase 19: Audit ledger (hash chain)
+
+## Part 4: Cameras and streaming
+- [ ] Phase 20: Camera entity and CRUD
+- [ ] Phase 21: Mobile registration and admin approval
+- [ ] Phase 22: Socket gateway
+- [ ] Phase 23: MediaMTX infra and path provisioning
+- [ ] Phase 24: CCTV ingest and live preview
+- [ ] Phase 25: Mobile WebRTC publishing
+- [ ] Phase 26: Mobile resilience
+- [ ] Phase 27: Heartbeat and camera status
+- [ ] Phase 28: Clock synchronisation
+- [ ] Phase 29: Cameras page, map and topology
+
+## Part 5: Cases and privacy
+- [ ] Phase 30: Case entity and CRUD
+- [ ] Phase 31: Reference photo upload and storage
+- [ ] Phase 32: Camera consent and purpose registry
+
+## Part 6: ML pipeline
+- [ ] Phase 33: ML detection and quality gate service
+- [ ] Phase 34: Embeddings and enrollment
+- [ ] Phase 35: Frame sampler and Kafka
+- [ ] Phase 36: Detection, tracking and the consumer
+- [ ] Phase 37: Matcher, pose weighting and per-camera normalisation
+- [ ] Phase 38: Temporal consistency and camera plausibility
+- [ ] Phase 38b: Re-ID training pipeline
+- [ ] Phase 39: Fusion training and calibration
+- [ ] Phase 39b: Model registry and artifact integrity
+- [ ] Phase 40: Hard negatives, corroboration and candidate emission
+- [ ] Phase 40b: ML verification evidence and trail vectors
+- [ ] Phase 41: ML performance and capacity
+
+## Part 7: Review and results
+- [ ] Phase 42: Candidates and evidence
+- [ ] Phase 42b: Sightings, dwell merging and stored images
+- [ ] Phase 42c: Verification policy, readiness gate and re-evaluation
+- [ ] Phase 43: Alerts and notifications
+- [ ] Phase 44: Watchlist search
+- [ ] Phase 45: Review and feedback loop
+- [ ] Phase 46: Journey reconstruction
+- [ ] Phase 47: Command Center and target lock
+
+## Part 8: Speed, UX, learning
+- [ ] Phase 48: API performance
+- [ ] Phase 49: Web performance and responsiveness
+- [ ] Phase 50: Accessibility, responsive QA and resilient states
+- [ ] Phase 51: Realtime resilience and chaos tests
+- [ ] Phase 51b: ML monitoring and drift detection
+- [ ] Phase 51c: Learning data policy and dataset builder
+- [ ] Phase 51d: Continuous training with gates
+- [ ] Phase 51e: Shadow mode and promotion
+
+## Part 9: Operations and compliance
+- [ ] Phase 52: Background jobs and cron
+- [ ] Phase 53: Evidence, reports and admin
+- [ ] Phase 54: Retention and data-protection workflows
+- [ ] Phase 55: Backups and disaster recovery
+- [ ] Phase 56: Security hardening and threat model
+- [ ] Phase 57: Staging deployment and CD
+
+## Part 10: Evaluation and delivery
+- [ ] Phase 58: Face and Re-ID model evaluation
+- [ ] Phase 59: System and ablation evaluation
+- [ ] Phase 60: Full rehearsal, demo and delivery
+
+## Known gaps
+(none yet)
+
+## Docs audit log (every 5 phases)
+| After phase | Date | Drift found | Fixed |
+|---|---|---|---|

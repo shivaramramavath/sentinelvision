@@ -1,0 +1,41 @@
+# Testing
+
+## Strategy
+| Level | Tools | Scope |
+|---|---|---|
+| Unit | Jest, Vitest, pytest | use cases, policies, strategies, formulas, base classes through concrete subclasses |
+| Integration | Jest, Supertest, HTTPX against real Docker services | repositories, queues, outbox, consumers, caches (write and read paths) |
+| Contract | OpenAPI diff, event schema tests | API and Kafka contracts |
+| E2E | Playwright (desktop and 390 px) | auth per role, device approval, photo-gated case opening, sighting verification |
+| ML | pytest, eval scripts | gate, embedders, matcher, evidence, fusion, calibration, registry, training gates |
+| Pipeline | real recorded multi-day replay | detection to sighting to route with per-stage scores |
+| Performance | k6, Lighthouse CI, ML load test | budgets in PERFORMANCE.md |
+| Resilience | chaos and soak | recovery without manual repair; outbox delivery |
+| Security | authorisation, abuse, scans | IDOR, JWT, upload, SSRF |
+
+Rules: no mocks of our own code; real infra with isolated namespaces; helpers in `support`, real data in `fixtures`; every phase records results here.
+
+## ML and verification evaluation protocol
+- Splits: train, validation, calibration, test with disjoint identities (and disjoint cases for learning data), frozen manifest with hashes; recordings include multi-day sessions, a midnight crossing, clothing changes and look-alike pairs.
+- Thresholds are chosen on calibration only; the test set is used once (phase 59).
+- Metrics: face TAR at FAR 1e-3 and 1e-4; Re-ID Rank-1 and mAP; fusion precision, recall, F1, FMR at 1% and 0.1%, ECE (15 bins), Brier; tracking IDF1 and MOTA; operational time-to-alert p50 and p95, false alerts per camera-hour, reviewer minutes per true candidate.
+- **Auto-verification tier:** auto-accept precision with a Clopper-Pearson lower bound, coverage (share automated), human workload, override rate, behaviour across day gaps.
+- Learning: gate reports (frozen test not worse, recent holdout better, ECE, per-camera), shadow agreement.
+- Statistics: five seeds, mean and SD, 95% bootstrap CIs over identities, Clopper-Pearson for rates, McNemar with Holm-Bonferroni.
+- Expect a drop from public benchmarks to your cameras; report the gap.
+
+## Commands
+- Workspace tests: `pnpm test` (`pnpm --filter frontend test`, `pnpm --filter backend test`, `pnpm test:ml`)
+- Workspace lint & boundaries: `pnpm lint` (`pnpm -r lint`, `pnpm lint:ml`, `pnpm lint:boundaries`)
+- Workspace format check: `pnpm format:check`
+- Workspace build: `pnpm build`
+
+## Results log
+| Phase | Date | Tests run | Result | Notes |
+|---|---|---|---|---|
+| 01 | 2026-11-28 | `pnpm lint`, `pnpm test`, `pnpm build`, health checks on ports 3000/4000/8000 | Passed | 1 test per app (backend, frontend, ml-service); remote CI push BLOCKED (no remote) |
+
+## Measured metrics (fill only with measured values)
+| Metric | Value | Dataset | Hardware | Command | Date |
+|---|---|---|---|---|---|
+| [TBD] | | | | | |

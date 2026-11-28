@@ -1,0 +1,32 @@
+# Environment
+
+Never commit secrets. Keep each app's `.env.example` in sync. Typed config only; no `process.env` outside the configuration lib.
+
+## Prerequisites
+Node 20+, pnpm, Python 3.11+, Docker, a GPU host (CUDA) for training and the pipeline (training must not share the live GPU), accounts for MongoDB Atlas (transactions), Pinecone, Cloudinary, Brevo, Google and GitHub OAuth.
+
+Verified local tool versions (2026-11-28):
+- Node: `v24.11.1`
+- pnpm: `12.15.0`
+- Python: `3.14.0`
+- Git: `2.49.0.windows.1`
+
+Default local ports:
+- `frontend`: `3000`
+- `backend` (API): `4000`
+- `ml-service`: `8000`
+
+## backend (api and worker)
+NODE_ENV, PORT, CORS_ORIGINS, SITE_TIMEZONE (IANA, display only), MONGODB_URI, REDIS_URL, KAFKA_BROKERS, JWT_ACCESS_SECRET, JWT_ACCESS_TTL, REFRESH_TTL, COOKIE_DOMAIN, SECRET_BOX_KEY, PINECONE_API_KEY, PINECONE_INDEX_FACE, PINECONE_INDEX_REID, ACTIVE_VECTOR_INDEX, EMBEDDING_DIM, CLOUDINARY_*, BREVO_API_KEY, MAIL_FROM, GOOGLE_*, GITHUB_*, OAUTH_REDIRECT_BASE, WEB_URL, ML_BASE_URL, ML_SERVICE_TOKEN, MEDIAMTX_API_URL, SIGNED_URL_TTL_SEC (300), TURN_URL, TURN_SECRET, OUTBOX_BATCH_SIZE, OUTBOX_MAX_ATTEMPTS, WORKER_CONCURRENCY.
+
+## ml-service
+KAFKA_BROKERS, REDIS_URL, PINECONE_*, ACTIVE_VECTOR_INDEX, API_BASE_URL, ML_SERVICE_TOKEN, MODEL_DIR, MODEL_VERSION, DEVICE, FP16, EMBEDDER_BACKEND (torch|onnx|trt), BATCH_SIZE, BATCH_MAX_WAIT_MS, MLFLOW_TRACKING_URI, IMAGE_HOST_ALLOWLIST, CLOTHING_WINDOW_HOURS (default 12), TRAIN_GPU_LEASE_TTL.
+
+## frontend
+NEXT_PUBLIC_API_URL, NEXT_PUBLIC_SOCKET_URL, NEXT_PUBLIC_MAP_STYLE_URL, API_ORIGIN (rewrite target).
+
+## Setup
+1. Copy `.env.example` to `.env` in backend, frontend and ml-service and fill values.
+2. `pnpm infra:up`, `pnpm infra:topics`.
+3. `pnpm --filter backend migrate:up`, then the Pinecone index script; `create-admin` CLI.
+4. Start api, worker, ml, sampler, frontend.

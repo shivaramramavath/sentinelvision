@@ -18,6 +18,8 @@ export function StreamControls({
   stats,
   facingMode,
   quality,
+  dataSaver,
+  onDataSaverChange,
   onQualityChange,
   onSwitchCamera,
   onStart,
@@ -27,6 +29,8 @@ export function StreamControls({
   stats: StreamStats;
   facingMode: 'environment' | 'user';
   quality: StreamQualityPreset;
+  dataSaver?: boolean;
+  onDataSaverChange?: (enabled: boolean) => void;
   onQualityChange: (q: StreamQualityPreset) => void;
   onSwitchCamera: () => void;
   onStart: () => void;
@@ -71,6 +75,20 @@ export function StreamControls({
               ))}
             </div>
           </div>
+          {onDataSaverChange ? (
+            <div className="flex items-center justify-between">
+              <span className="text-zinc-300">Data saver (max 400 kbps)</span>
+              <Button
+                type="button"
+                size="sm"
+                variant={dataSaver ? 'default' : 'outline'}
+                onClick={() => onDataSaverChange(!dataSaver)}
+                className="h-7 px-2.5 text-xs"
+              >
+                {dataSaver ? 'On' : 'Off'}
+              </Button>
+            </div>
+          ) : null}
         </div>
       ) : null}
 

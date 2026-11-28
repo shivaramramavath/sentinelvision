@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { deviceService } from '@/lib/api';
 import { WhipClient, type IWhipClient } from '@/infrastructure/webrtc/whip-client';
 import { useSocketEvent } from '@/shared/hooks/use-socket-event';
+import { useNetworkQuality } from './use-network-quality';
 import { mobileStreamService } from '../services/mobile-stream.service';
 import type { PublishState, StreamQualityPreset, StreamStats } from '../types/stream.types';
 
@@ -37,6 +38,12 @@ export function usePublisher(injectedClient?: IWhipClient) {
     rttMs: 0,
     packetLossPct: 0,
     resolution: '1280x720',
+  });
+
+  const { dataSaver, setDataSaver, weakSignal } = useNetworkQuality({
+    client,
+    state,
+    stream: localStream,
   });
 
   const streamRef = useRef<MediaStream | null>(null);
@@ -334,6 +341,9 @@ export function usePublisher(injectedClient?: IWhipClient) {
     elapsedSec,
     isOffline,
     reconnectAttempt,
+    dataSaver,
+    setDataSaver,
+    weakSignal,
     stats,
     start,
     stop,

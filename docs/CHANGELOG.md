@@ -4,6 +4,10 @@ One entry per phase, newest first. Format: Added, Changed, Removed, Docs updated
 
 ## Unreleased
 
+### Phase 07: Next.js shell and design system (2026-11-28)
+- Added: shadcn/ui black-and-white design system (`globals.css` tokens, light/dark `ThemeProvider`, `ThemeToggle`, 19 UI primitives), Server Component app shell (`Sidebar`, `Topbar`, `Breadcrumbs`, `BottomTabs`, `CommandPalette`, `EmptyState`), route stubs across `(dashboard)`, `(auth)`, `(mobile)`, `(public)` plus `/api/health`, `createQueryClient` + `qk` + `QueryProvider`, Axios envelope client (`apiClient`, `ApiError`, `BaseApiService`), `useUiStore`, shared UI components (`PageHeader`, `StatusDot`, `DataTable`, `ConfirmDialog`, `TableSkeleton`, `CardGridSkeleton`, `PageSkeleton`), 9 Vitest unit tests, and 6 Playwright E2E smoke tests (1280px desktop & 390px mobile) wired into CI.
+- Docs updated: `CODEMAP.md`, `ARCHITECTURE.md`, `DECISIONS.md`, `ENVIRONMENT.md`, `FEATURES.md`, `PROGRESS.md`, `CHANGELOG.md`, `TESTING.md`.
+
 ### Phase 06: FastAPI skeleton (2026-11-28)
 - Added: layered `ml-service/src/` layout + ABCs (`BaseMLModel`, `BaseModelTrainer`, `BaseModelPredictor`, `BaseModelLoader`, `BaseEvaluator`, `BasePreprocessor`, `BasePipeline`, `Stage`), `pydantic-settings` `Settings`, JSON logging + `RequestIdMiddleware` + envelope exception handlers, lifespan Redis/Pinecone clients + `/ready` probe (Redis, Kafka, Pinecone), `require_service_token` (`hmac.compare_digest`), lazy `ModelRegistry` + `GET /models`, `PipelineRunner`, `Dockerfile`, and 11 pytest tests.
 - Changed: anchored `/models/` in `.gitignore` so `ml-service/src/models/` is tracked.

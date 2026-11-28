@@ -118,10 +118,10 @@ ml-service/{datasets,artifacts,configs}/  ml-service/tests/{unit,integration,api
 ### Phase 07: Next.js shell and design system
 ```text
 frontend/src/app/{(public),(auth),(dashboard),(mobile)}/...  app/layout.tsx  app/providers.tsx  app/loading.tsx  app/error.tsx  app/not-found.tsx  app/globals.css  app/api/health/route.ts
-frontend/src/shared/components/{ui,layout/{sidebar,topbar,bottom-tabs,command-palette}.tsx,navigation,feedback,data-display,forms}
-frontend/src/shared/{providers/{query,theme}-provider.tsx,stores/{ui,sidebar}.store.ts,config/nav.ts,hooks,utils,constants}
-frontend/src/infrastructure/{api/{base/base-api.service.ts,client/{axios.client,axios.interceptors,axios.config}.ts,errors/},state/{query/{query-client,query-keys}.ts,zustand/}}
-frontend/src/middleware.ts  frontend/components.json  frontend/next.config.ts
+frontend/src/shared/components/{ui/,layout/{sidebar,topbar,bottom-tabs,breadcrumbs,command-palette,page-header,theme-toggle}.tsx,feedback/{empty-state,confirm-dialog}.tsx,data-display/{data-table,status-dot}.tsx,skeletons/index.tsx}
+frontend/src/shared/{providers/{query,theme}-provider.tsx,stores/ui.store.ts,config/nav.ts,utils/cn.ts}
+frontend/src/infrastructure/{api/{base/base-api.service.ts,client/{axios.client,axios.interceptors,axios.config}.ts,errors/api-error.ts},state/query/{query-client,query-keys}.ts}
+frontend/components.json  frontend/playwright.config.ts  frontend/tests/{unit/,e2e/shell.spec.ts}
 ```
 
 ### Phase 07b: Frontend rendering foundation

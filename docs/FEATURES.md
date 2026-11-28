@@ -12,7 +12,7 @@ Status: `planned`, `in progress`, `done`, `BLOCKED` (missing data, licensed data
 | 05 | Redis cache and BullMQ foundation | Cache-aside with stampede protection, O(1) list invalidation by version counter, distributed lock, queue factory with retries, template-method processors and publishers, write-behind buffer. | planned |
 | 05b | Worker app, unit of work and transactional outbox | Reliable event publishing after commit; background work isolated from the API. | planned |
 | 06 | FastAPI skeleton | ML health and readiness, service token auth, lazy model registry, stage runner with timings. | planned |
-| 07 | Next.js shell and design system | Black-and-white design system, light and dark, icon-rail sidebar, bottom tabs on mobile, command palette, route stubs. | planned |
+| 07 | Next.js shell and design system | Black-and-white design system, light and dark, icon-rail sidebar, bottom tabs on mobile, command palette, route stubs. | done |
 | 07b | Frontend rendering foundation | Skeletons for every view type, per-slot error isolation, admin System status slot with real readiness data, ESLint boundary rule. | planned |
 | 08 | API and event contracts | Typed client that cannot drift, validated events, versioning policy. | planned |
 | 09 | Observability baseline | Trace ids across web, API, ML and Kafka headers; Prometheus metrics; Grafana dashboards; slow request logs; alert rules. | planned |

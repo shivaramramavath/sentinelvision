@@ -11,7 +11,7 @@ Tick a phase only when code, tests, docs and commits are done. Add the final com
 - [x] Phase 05: Redis cache and BullMQ foundation (19/19 unit/integration + 18/18 e2e tests verified)
 - [x] Phase 05b: Worker app, unit of work and transactional outbox (25/25 unit/integration + 18/18 e2e tests verified)
 - [x] Phase 06: FastAPI skeleton (11/11 pytest + ruff verified)
-- [ ] Phase 07: Next.js shell and design system
+- [x] Phase 07: Next.js shell and design system (9/9 unit + 6/6 Playwright e2e verified)
 - [ ] Phase 07b: Frontend rendering foundation
 - [ ] Phase 08: API and event contracts
 - [ ] Phase 09: Observability baseline

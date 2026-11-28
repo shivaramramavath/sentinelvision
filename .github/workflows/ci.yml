@@ -35,6 +35,12 @@ jobs:
       - name: Build
         run: pnpm --filter frontend build
 
+      - name: Install Playwright Chromium
+        run: pnpm --filter frontend exec playwright install --with-deps chromium
+
+      - name: E2E Smoke Tests
+        run: pnpm --filter frontend test:e2e
+
   api:
     name: API & Worker (NestJS)
     runs-on: ubuntu-latest

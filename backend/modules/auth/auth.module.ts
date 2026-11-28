@@ -7,6 +7,7 @@ import { OAuthStateService } from './application/services/oauth-state.service.js
 import { OAuthService } from './application/services/oauth.service.js';
 import { PasswordResetService } from './application/services/password-reset.service.js';
 import { RoleSessionLimitStrategy } from './application/services/session-limit.strategy.js';
+import { StepUpService } from './application/services/step-up.service.js';
 import { PasswordPolicy } from './application/validators/password.policy.js';
 import {
   LOGIN_THROTTLE,
@@ -20,17 +21,25 @@ import { GoogleProvider } from './infrastructure/adapters/google.provider.js';
 import { OAuthProviderRegistry } from './infrastructure/adapters/oauth-provider.registry.js';
 import { SessionRevocationListeners } from './infrastructure/messaging/listeners/session-revocation.listeners.js';
 import { LoginThrottleService } from './infrastructure/security/login-throttle.js';
+import { OtpStepUpVerifier } from './infrastructure/security/otp-step-up.verifier.js';
 import { Argon2Hasher } from './infrastructure/security/password-hasher.js';
+import { PasswordStepUpVerifier } from './infrastructure/security/password-step-up.verifier.js';
 import { RedisSessionStore } from './infrastructure/security/redis-session.store.js';
 import { JwtTokenService } from './infrastructure/security/token.service.js';
 import { AuthController } from './presentation/controllers/auth.controller.js';
 import { OAuthController } from './presentation/controllers/oauth.controller.js';
 import { SessionsController } from './presentation/controllers/sessions.controller.js';
+import { StepUpController } from './presentation/controllers/step-up.controller.js';
 import { JwtAuthGuard } from './presentation/guards/jwt-auth.guard.js';
 
 @Module({
   imports: [UsersModule, MailModule],
-  controllers: [AuthController, SessionsController, OAuthController],
+  controllers: [
+    AuthController,
+    SessionsController,
+    OAuthController,
+    StepUpController,
+  ],
   providers: [
     { provide: PASSWORD_HASHER, useClass: Argon2Hasher },
     { provide: TOKEN_SERVICE, useClass: JwtTokenService },
@@ -41,6 +50,9 @@ import { JwtAuthGuard } from './presentation/guards/jwt-auth.guard.js';
     AuthRegistrationService,
     PasswordResetService,
     AuthService,
+    PasswordStepUpVerifier,
+    OtpStepUpVerifier,
+    StepUpService,
     GoogleProvider,
     GithubProvider,
     OAuthProviderRegistry,
@@ -57,6 +69,7 @@ import { JwtAuthGuard } from './presentation/guards/jwt-auth.guard.js';
     SESSION_LIMIT_STRATEGY,
     PasswordPolicy,
     AuthService,
+    StepUpService,
     JwtAuthGuard,
   ],
 })

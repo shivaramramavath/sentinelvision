@@ -31,4 +31,13 @@ export class MailQueueService {
       requestId: RequestContext.getRequestId(),
     });
   }
+
+  async enqueueStepUpOtp(to: string, code: string): Promise<void> {
+    await this.emailQueue.add('step-up-otp', {
+      to,
+      template: 'stepup-otp',
+      code,
+      requestId: RequestContext.getRequestId(),
+    });
+  }
 }

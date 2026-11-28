@@ -30,6 +30,27 @@ function renderMinimalLayout(params: {
 </html>`;
 }
 
+export function renderStepUpOtpTemplate(to: string, code: string): MailMessage {
+  const safeCode = escapeHtml(code);
+  return {
+    to,
+    subject: 'Your SentinelVision verification code',
+    html: `<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8" /><title>Verification code</title></head>
+<body style="margin:0;padding:32px 16px;background:#ffffff;color:#0a0a0a;font-family:Inter,system-ui,-apple-system,sans-serif;">
+  <div style="max-width:480px;margin:0 auto;border:1px solid #e5e5e5;border-radius:8px;padding:32px;">
+    <h1 style="margin:0 0 12px;font-size:20px;font-weight:600;color:#0a0a0a;">Confirm it is you</h1>
+    <p style="margin:0 0 16px;font-size:14px;line-height:1.5;color:#262626;">Use this 6-digit verification code to confirm your sensitive action:</p>
+    <div style="font-family:monospace;font-size:28px;font-weight:700;letter-spacing:6px;padding:14px 20px;background:#f5f5f5;border-radius:6px;text-align:center;">${safeCode}</div>
+    <p style="margin:24px 0 0;font-size:12px;color:#737373;">This code expires in 5 minutes.</p>
+  </div>
+</body>
+</html>`,
+    text: `Your SentinelVision verification code is ${code}. It expires in 5 minutes.`,
+  };
+}
+
 export function renderVerifyEmailTemplate(
   to: string,
   verifyUrl: string,

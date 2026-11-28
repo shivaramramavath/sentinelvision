@@ -5,6 +5,7 @@ import type { IMailer } from '../../../domain/interfaces/mailer.interface.js';
 import { MAILER } from '../../../mail.tokens.js';
 import {
   renderResetPasswordTemplate,
+  renderStepUpOtpTemplate,
   renderVerifyEmailTemplate,
 } from '../../templates/email-templates.js';
 import type { EmailJob } from '../contracts/email.job.js';
@@ -16,11 +17,13 @@ export class EmailProcessor extends BaseProcessor<EmailJob> {
   }
 
   protected async handle(job: Job<EmailJob>): Promise<void> {
-    const { to, template, url } = job.data;
+    const { to, template, url, code } = job.data;
     const message =
       template === 'verify'
-        ? renderVerifyEmailTemplate(to, url)
-        : renderResetPasswordTemplate(to, url);
+        ? renderVerifyEmailTemplate(to, url ?? '')
+        : template === 'stepup-otp'
+          ? renderStepUpOtpTemplate(to, code ?? '')
+          : renderResetPasswordTemplate(to, url ?? '');
     await this.mailer.send(message);
   }
 }

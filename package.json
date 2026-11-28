@@ -24,6 +24,7 @@
     "infra:topics": "node scripts/infra-topics.mjs",
     "infra:reset": "node scripts/infra-reset.mjs",
     "infra:pinecone": "pnpm --filter backend infra:pinecone",
+    "contracts:export": "pnpm --filter backend contracts:export",
     "prepare": "husky"
   },
   "lint-staged": {

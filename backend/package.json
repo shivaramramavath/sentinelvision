@@ -23,6 +23,7 @@
     "migrate:down": "tsc -p tsconfig.scripts.json && node dist/scripts/scripts/migrate.js down",
     "migrate:status": "tsc -p tsconfig.scripts.json && node dist/scripts/scripts/migrate.js status",
     "migrate:drift": "tsc -p tsconfig.scripts.json && node dist/scripts/scripts/index-drift-check.js",
+    "contracts:export": "tsc -p tsconfig.openapi.json && node dist/openapi/scripts/export-openapi.js",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",

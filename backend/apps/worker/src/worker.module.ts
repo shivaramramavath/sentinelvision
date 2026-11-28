@@ -5,6 +5,7 @@ import { DatabaseModule } from '../../../libs/infrastructure/database/database.m
 import { MessagingModule } from '../../../libs/infrastructure/messaging/messaging.module.js';
 import { OutboxRelayModule } from '../../../libs/infrastructure/messaging/outbox/outbox-relay.module.js';
 import { RedisModule } from '../../../libs/infrastructure/redis/redis.module.js';
+import { WebsocketModule } from '../../../libs/infrastructure/websocket/websocket.module.js';
 import { LoggingModule } from '../../../libs/observability/logging/logging.module.js';
 import { AuditQueueModule } from '../../../modules/audit/infrastructure/messaging/audit-queue.module.js';
 import { EmailProcessor } from '../../../modules/mail/infrastructure/messaging/processors/email.processor.js';
@@ -16,6 +17,7 @@ import { MailModule } from '../../../modules/mail/mail.module.js';
     LoggingModule,
     DatabaseModule,
     RedisModule,
+    WebsocketModule,
     CacheModule,
     MessagingModule,
     OutboxRelayModule,

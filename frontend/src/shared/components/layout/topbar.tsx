@@ -4,6 +4,7 @@ import { Bell, Search } from 'lucide-react';
 import Link from 'next/link';
 import { Can } from '@/features/auth/components/can';
 import { useAuth } from '@/features/auth/hooks/use-auth';
+import { ConnectionIndicator } from '@/features/realtime/components/connection-indicator';
 import { Avatar, AvatarFallback } from '@/shared/components/ui/avatar';
 import { Button } from '@/shared/components/ui/button';
 import {
@@ -51,6 +52,7 @@ export function Topbar() {
             </Link>
           </Button>
         </Can>
+        <ConnectionIndicator />
         <div className="hidden md:block">
           <ThemeToggle />
         </div>

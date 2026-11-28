@@ -4,6 +4,10 @@ One entry per phase, newest first. Format: Added, Changed, Removed, Docs updated
 
 ## Unreleased
 
+### Phase 22: Socket gateway (2026-11-28)
+- Added: `backend/libs/infrastructure/websocket` (`RedisIoAdapter`, `BaseGateway`, `BaseSocketService`, `BaseSocketPublisher`, `WebSocketPublisher` via `@socket.io/redis-emitter`, `WebsocketExceptionFilter`, `WebsocketLoggingInterceptor`, `REALTIME_EVENTS`), `backend/modules/realtime` (`RealtimeGateway` on `/realtime`, `SocketAuthMiddleware` verifying JWT + live `ISessionStore` + audience, `SessionRevocationListener`, `PermissionRoomPolicy` + `RoomManagerService` for `user:{id}`, `sid:{sid}`, `role:{role}`, `subscribe.case`, `subscribe.camera`, `unsubscribe`, and `DevicesSocketListener` emitting `device.pending`/`device.updated`), `WebsocketModule` in `ApiModule` and `WorkerModule`, frontend `socketClient` singleton (`frontend/src/infrastructure/websocket/`), `useSocketEvent`, `RealtimeBridge` + `REALTIME_INVALIDATION_MAP` (with reconnect active-query refetch), `ConnectionIndicator` in `Topbar`, `ReconnectBanner` (>10s disconnect), and `backend/test/e2e/realtime.e2e-spec.ts`.
+- Docs updated: `EVENTS.md`, `PROGRESS.md`, `CHANGELOG.md`.
+
 ### Phase 21: Mobile registration and admin approval (2026-11-28)
 - Added: `@Audience('web'|'mobile')` + `JwtAuthGuard` audience enforcement, `MobileAuthController` (`POST /auth/mobile/{register,login}`), `CameraDevice` schema + migration `20261128-2100-create-camera-devices-indexes`, `CameraDeviceRepository`, `BaseDeviceCommand` (`ApproveDeviceCommand`, `RejectDeviceCommand`, `RevokeDeviceCommand`), `DevicesController` (`/devices/register`, `/devices/mine`, `/devices`, `/devices/:id/{approve,reject,revoke}`), mobile pages (`/mobile/register`, `/mobile/login`, `/mobile/device` 5s polling), admin `/cameras` `DevicesTab`, `devices.e2e-spec.ts`, and `mobile-devices.spec.ts`.
 - Docs updated: `API.md`, `DATA_MODEL.md`, `CODEMAP.md`, `FEATURES.md`, `PROGRESS.md`, `CHANGELOG.md`, `TESTING.md`.

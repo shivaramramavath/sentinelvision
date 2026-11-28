@@ -6,7 +6,8 @@ Status: contracts defined & validated (`contracts/events/*.v1.json`, `AjvEventVa
 A use case writes its data and an `outbox` row in one Mongo transaction. The relay (worker) claims pending rows, dispatches by type (queue, Kafka, domain event bus), marks them sent, retries with backoff and marks failed after N attempts with an alert.
 
 ## Socket events (`/realtime`, Redis adapter, JWT handshake)
-Rooms: `user:{id}`, `role:{role}`, `case:{id}`, `camera:{id}`.
+Rooms: `user:{id}`, `sid:{sid}`, `role:{role}`, `case:{id}` (`cases:read`), `camera:{id}` (`cameras:read`).
+Client subscriptions: `subscribe.case` (`{ caseId }`), `subscribe.camera` (`{ cameraId }`), `unsubscribe` (`{ room }`).
 | Event | Phase |
 |---|---|
 | candidate.created, candidate.updated | 42, 45 |
@@ -15,7 +16,7 @@ Rooms: `user:{id}`, `role:{role}`, `case:{id}`, `camera:{id}`.
 | journey.updated | 46 |
 | alert.new | 43 |
 | review.completed | 45 |
-| device.pending, device.updated | 21 |
+| device.pending, device.updated | 22 (implemented) |
 | case.updated, reference.updated | 30, 34 |
 
 ## Kafka topics

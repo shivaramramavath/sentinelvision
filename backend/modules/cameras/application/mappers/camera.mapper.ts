@@ -31,6 +31,12 @@ export class CameraMapper extends BaseMapper<
         ? { streamPaths: entity.streamPaths }
         : {}),
       clockOffsetMs: entity.clockOffsetMs,
+      ...(entity.clockSyncedAt
+        ? { clockSyncedAt: entity.clockSyncedAt.toISOString() }
+        : {}),
+      ...(entity.clockOffsetSource !== undefined
+        ? { clockOffsetSource: entity.clockOffsetSource }
+        : {}),
       ...(entity.deviceId !== undefined ? { deviceId: entity.deviceId } : {}),
       ...(entity.lastHeartbeatAt
         ? { lastHeartbeatAt: entity.lastHeartbeatAt.toISOString() }
@@ -81,6 +87,15 @@ export class CameraMapper extends BaseMapper<
     if (entity.clockOffsetMs !== undefined) {
       out.clockOffsetMs = entity.clockOffsetMs;
     }
+    if (entity.clockSamples !== undefined) {
+      out.clockSamples = entity.clockSamples;
+    }
+    if (entity.clockSyncedAt !== undefined) {
+      out.clockSyncedAt = entity.clockSyncedAt;
+    }
+    if (entity.clockOffsetSource !== undefined) {
+      out.clockOffsetSource = entity.clockOffsetSource;
+    }
     if (entity.status !== undefined) out.status = entity.status;
     if (entity.lastHeartbeatAt !== undefined) {
       out.lastHeartbeatAt = entity.lastHeartbeatAt;
@@ -108,6 +123,9 @@ export class CameraMapper extends BaseMapper<
       deviceId: doc.deviceId,
       streamPaths: doc.streamPaths,
       clockOffsetMs: doc.clockOffsetMs ?? 0,
+      clockSamples: doc.clockSamples,
+      clockSyncedAt: doc.clockSyncedAt,
+      clockOffsetSource: doc.clockOffsetSource ?? 'auto',
       status: doc.status,
       lastHeartbeatAt: doc.lastHeartbeatAt,
       createdBy: doc.createdBy,

@@ -7,6 +7,7 @@ export const CAMERA_EVENTS = {
   Deleted: 'cameras.deleted',
   RtspRevealed: 'cameras.rtsp_revealed',
   StatusChanged: 'cameras.status_changed',
+  ClockOffsetSet: 'cameras.clock_offset_set',
 } as const;
 
 export class CameraCreated {
@@ -78,6 +79,20 @@ export class CameraStatusChanged {
     public readonly from: CameraStatus,
     public readonly to: CameraStatus,
     public readonly at: string = new Date().toISOString(),
+  ) {
+    this.occurredAt = new Date();
+    Object.freeze(this);
+  }
+}
+
+export class CameraClockOffsetSet {
+  readonly occurredAt: Date;
+
+  constructor(
+    public readonly cameraId: string,
+    public readonly actorId: string,
+    public readonly offsetMs: number,
+    public readonly reason: string,
   ) {
     this.occurredAt = new Date();
     Object.freeze(this);

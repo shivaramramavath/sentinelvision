@@ -8,6 +8,7 @@ import { AuthorizeStreamAccessUseCase } from './application/use-cases/authorize-
 import { IssuePublishTokenUseCase } from './application/use-cases/issue-publish-token.use-case.js';
 import { IssueViewTokenUseCase } from './application/use-cases/issue-view-token.use-case.js';
 import { ProvisionPathsUseCase } from './application/use-cases/provision-paths.use-case.js';
+import { RecordClockOffsetUseCase } from './application/use-cases/record-clock-offset.use-case.js';
 import { RemovePathsUseCase } from './application/use-cases/remove-paths.use-case.js';
 import { UpdateMobileCameraLocationUseCase } from './application/use-cases/update-mobile-camera-location.use-case.js';
 import { MediaMtxAdapter } from './infrastructure/adapters/media-mtx.adapter.js';
@@ -40,6 +41,7 @@ import {
     IssueViewTokenUseCase,
     IssuePublishTokenUseCase,
     UpdateMobileCameraLocationUseCase,
+    RecordClockOffsetUseCase,
     AuthorizeStreamAccessUseCase,
     StreamProvisioningListener,
   ],

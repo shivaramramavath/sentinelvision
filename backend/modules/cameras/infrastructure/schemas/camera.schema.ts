@@ -63,6 +63,25 @@ export class Camera {
   @Prop({ type: Number, default: 0 })
   clockOffsetMs!: number;
 
+  @Prop({
+    type: [
+      {
+        theta: { type: Number, required: true },
+        rtt: { type: Number, required: true },
+        at: { type: Date, required: true },
+      },
+    ],
+    default: [],
+    _id: false,
+  })
+  clockSamples?: { theta: number; rtt: number; at: Date }[];
+
+  @Prop({ type: Date })
+  clockSyncedAt?: Date;
+
+  @Prop({ type: String, enum: ['auto', 'manual'], default: 'auto' })
+  clockOffsetSource?: 'auto' | 'manual';
+
   @Prop({ type: String, enum: CameraStatus, default: CameraStatus.Registered })
   status!: CameraStatus;
 

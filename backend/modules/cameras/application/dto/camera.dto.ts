@@ -49,6 +49,12 @@ export class CameraDto {
   @ApiProperty()
   clockOffsetMs!: number;
 
+  @ApiPropertyOptional({ format: 'date-time' })
+  clockSyncedAt?: string;
+
+  @ApiPropertyOptional({ enum: ['auto', 'manual'] })
+  clockOffsetSource?: 'auto' | 'manual';
+
   @ApiPropertyOptional()
   deviceId?: string;
 

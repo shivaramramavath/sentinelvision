@@ -17,6 +17,7 @@ export enum AuditEventType {
   CameraDisabled = 'camera.disabled',
   CameraDeleted = 'camera.deleted',
   CameraRtspRevealed = 'camera.rtsp.revealed',
+  CameraClockOffsetSet = 'camera.clock_offset_set',
   DevicePending = 'device.pending',
   DeviceApproved = 'device.approved',
   DeviceRejected = 'device.rejected',

@@ -35,6 +35,7 @@ import { GetCameraUseCase } from '../../application/use-cases/get-camera.use-cas
 import { ListCamerasUseCase } from '../../application/use-cases/list-cameras.use-case.js';
 import { RecordHeartbeatUseCase } from '../../application/use-cases/record-heartbeat.use-case.js';
 import { RevealRtspUrlUseCase } from '../../application/use-cases/reveal-rtsp-url.use-case.js';
+import { SetManualClockOffsetUseCase } from '../../application/use-cases/set-manual-clock-offset.use-case.js';
 import { UpdateCameraUseCase } from '../../application/use-cases/update-camera.use-case.js';
 import type { BoundingBox } from '../../domain/interfaces/camera-repository.interface.js';
 import {
@@ -42,6 +43,7 @@ import {
   ListCamerasQueryDto,
   UpdateCameraDto,
 } from '../dto/camera.request.dto.js';
+import { ManualClockOffsetDto } from '../dto/clock-offset.dto.js';
 import { HeartbeatDto } from '../dto/heartbeat.dto.js';
 
 function parseBbox(raw?: string): BoundingBox | undefined {
@@ -76,6 +78,7 @@ export class CamerasController {
     private readonly getCameraMap: GetCameraMapUseCase,
     private readonly revealRtspUrl: RevealRtspUrlUseCase,
     private readonly recordHeartbeat: RecordHeartbeatUseCase,
+    private readonly setManualClockOffset: SetManualClockOffsetUseCase,
   ) {}
 
   @Get('map')
@@ -177,6 +180,25 @@ export class CamerasController {
       cameraId: id,
       actorId: actor.sub,
       meta: dto,
+    });
+  }
+
+  @Patch(':id/clock-offset')
+  @HttpCode(HttpStatus.OK)
+  @Roles(Role.SuperAdmin, Role.Investigator)
+  @Permissions(Permission.CamerasManage)
+  @RequireStepUp()
+  @ApiOkResponse({ type: CameraDto })
+  async setClockOffset(
+    @CurrentUser() actor: AccessClaims,
+    @Param('id') id: string,
+    @Body() dto: ManualClockOffsetDto,
+  ): Promise<CameraDto> {
+    return this.setManualClockOffset.execute({
+      cameraId: id,
+      actorId: actor.sub,
+      offsetMs: dto.offsetMs,
+      reason: dto.reason,
     });
   }
 }

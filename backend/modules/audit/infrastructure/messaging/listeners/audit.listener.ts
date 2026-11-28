@@ -14,6 +14,7 @@ import {
 } from '../../../../auth/domain/events/auth.events.js';
 import {
   CAMERA_EVENTS,
+  type CameraClockOffsetSet,
   type CameraCreated,
   type CameraDeleted,
   type CameraDisabled,
@@ -189,6 +190,21 @@ export class AuditListener {
       subjectType: 'camera',
       subjectId: event.cameraId,
       payload: {},
+      ts: event.occurredAt,
+    });
+  }
+
+  @OnEvent(CAMERA_EVENTS.ClockOffsetSet)
+  async onCameraClockOffsetSet(event: CameraClockOffsetSet): Promise<void> {
+    await this.auditWriter.record({
+      type: AuditEventType.CameraClockOffsetSet,
+      actorId: event.actorId,
+      subjectType: 'camera',
+      subjectId: event.cameraId,
+      payload: {
+        offsetMs: event.offsetMs,
+        reason: event.reason,
+      },
       ts: event.occurredAt,
     });
   }

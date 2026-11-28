@@ -18,8 +18,10 @@ import { Audience } from '../../../auth/presentation/decorators/audience.decorat
 import { CurrentUser } from '../../../auth/presentation/decorators/current-user.decorator.js';
 import { Permission } from '../../../rbac/domain/enums/permissions.enum.js';
 import { Permissions } from '../../../rbac/presentation/decorators/rbac.decorators.js';
+import { ClockOffsetDto } from '../../../cameras/presentation/dto/clock-offset.dto.js';
 import { IssuePublishTokenUseCase } from '../../application/use-cases/issue-publish-token.use-case.js';
 import { IssueViewTokenUseCase } from '../../application/use-cases/issue-view-token.use-case.js';
+import { RecordClockOffsetUseCase } from '../../application/use-cases/record-clock-offset.use-case.js';
 import { UpdateMobileCameraLocationUseCase } from '../../application/use-cases/update-mobile-camera-location.use-case.js';
 import { PublishTokenResponseDto } from '../dto/publish-token.dto.js';
 import { UpdateMobileLocationDto } from '../dto/update-location.dto.js';
@@ -33,6 +35,7 @@ export class StreamController {
     private readonly issueViewToken: IssueViewTokenUseCase,
     private readonly issuePublishToken: IssuePublishTokenUseCase,
     private readonly updateMobileLocation: UpdateMobileCameraLocationUseCase,
+    private readonly recordClockOffset: RecordClockOffsetUseCase,
   ) {}
 
   @Post('cameras/:id/view-token')
@@ -86,6 +89,26 @@ export class StreamController {
       userId: user.sub,
       lat: body.lat,
       lng: body.lng,
+    });
+  }
+
+  @Post('cameras/:id/clock-offset')
+  @HttpCode(HttpStatus.OK)
+  @Audience('mobile')
+  @Permissions(Permission.StreamPublish)
+  @ApiOperation({
+    summary: 'Record an auto NTP-style clock sample for a mobile camera',
+  })
+  async syncCameraClock(
+    @Param('id') cameraId: string,
+    @Body() body: ClockOffsetDto,
+    @CurrentUser() user: AccessClaims,
+  ) {
+    return this.recordClockOffset.execute({
+      cameraId,
+      userId: user.sub,
+      theta: body.theta,
+      rtt: body.rtt,
     });
   }
 }

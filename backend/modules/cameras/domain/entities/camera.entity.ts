@@ -7,6 +7,14 @@ export interface CameraStreamPaths {
   ai: string;
 }
 
+export interface ClockSample {
+  theta: number;
+  rtt: number;
+  at: Date;
+}
+
+export type ClockOffsetSource = 'auto' | 'manual';
+
 export interface CameraProps {
   id: string;
   type: CameraType;
@@ -21,6 +29,9 @@ export interface CameraProps {
   deviceId?: string;
   streamPaths?: CameraStreamPaths;
   clockOffsetMs: number;
+  clockSamples?: ClockSample[];
+  clockSyncedAt?: Date;
+  clockOffsetSource?: ClockOffsetSource;
   status: CameraStatus;
   lastHeartbeatAt?: Date;
   createdBy: string;
@@ -42,6 +53,9 @@ export class CameraEntity extends BaseEntity {
   deviceId?: string;
   streamPaths?: CameraStreamPaths;
   clockOffsetMs: number;
+  clockSamples?: ClockSample[];
+  clockSyncedAt?: Date;
+  clockOffsetSource?: ClockOffsetSource;
   status: CameraStatus;
   lastHeartbeatAt?: Date;
   createdBy: string;
@@ -66,6 +80,9 @@ export class CameraEntity extends BaseEntity {
     this.deviceId = props.deviceId;
     this.streamPaths = props.streamPaths;
     this.clockOffsetMs = props.clockOffsetMs;
+    this.clockSamples = props.clockSamples;
+    this.clockSyncedAt = props.clockSyncedAt;
+    this.clockOffsetSource = props.clockOffsetSource;
     this.status = props.status;
     this.lastHeartbeatAt = props.lastHeartbeatAt;
     this.createdBy = props.createdBy;

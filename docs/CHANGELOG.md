@@ -4,6 +4,10 @@ One entry per phase, newest first. Format: Added, Changed, Removed, Docs updated
 
 ## Unreleased
 
+### Phase 03: MongoDB, Pinecone and Cloudinary adapters (2026-11-28)
+- Added: typed `EnvSchema` + `ConfigurationModule` + `TimeService`, `BaseEntity`/`IRepository`/`BaseException`/`InfraError`/`BaseMapper`/`BaseService`, `DatabaseModule` + `BaseRepository`, `IVectorStore`/`PineconeAdapter`/`VectorModule`, `IMediaStorage`/`CloudinaryAdapter`/`StorageModule`, `backend/scripts/pinecone-setup.ts` (`infra:pinecone`), `ConnectionsStatusService`, and vendor-SDK boundary rule in `.dependency-cruiser.cjs`.
+- Docs updated: `ENVIRONMENT.md`, `ARCHITECTURE.md`, `DECISIONS.md`, `TESTING.md`, `PROGRESS.md`, `CHANGELOG.md`.
+
 ### Phase 02: Docker infra (Redis, Kafka) and test-data strategy (2026-11-28)
 - Added: `infra/docker-compose.yml` (`redis:7-alpine`, `apache/kafka:3.9.0` KRaft, `sentinel-net`), `infra/scripts/create-topics.sh`, `scripts/infra-topics.mjs`, `scripts/infra-reset.mjs`, `infra:{up,down,topics,reset}` scripts, `backend/test/support/{namespace,redis-test-client}.ts`, `backend/test/integration/namespace-isolation.spec.ts`, `ml-service/tests/{conftest,test_namespace_isolation}.py`, `tests/data/README.md`, and CI `integration` job.
 - Changed: `.gitignore` to ignore `tests/data/**` except `README.md`.

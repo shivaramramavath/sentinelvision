@@ -44,6 +44,7 @@ Every integration test run uses `withTestNamespace()` (`backend/test/support/nam
 |---|---|---|---|---|
 | 01 | 2026-11-28 | `pnpm lint`, `pnpm test`, `pnpm build`, health checks on ports 3000/4000/8000 | Passed | 1 test per app (backend, frontend, ml-service); remote CI push BLOCKED (no remote) |
 | 02 | 2026-11-28 | `docker compose up`, `create-topics.sh` x2, Kafka round-trip, `pnpm lint`, `pnpm test` (Redis DB 15 isolation) | Passed | Both containers healthy; 10 topics idempotent; remote CI push BLOCKED (no remote) |
+| 03 | 2026-11-28 | `env.schema.spec.ts` (4), `mongo-repository.spec.ts` (Atlas), `pinecone.adapter.spec.ts` (`test` ns), `infra:pinecone` x2, startup ping (`mongo=true 91ms, pinecone=true 1681ms, cloudinary=true 1040ms`), `cloudinary.adapter.spec.ts` | Partial (Cloudinary upload BLOCKED) | Mongo & Pinecone round-trips passed; Cloudinary `api.ping()` ok, but upload returned 403 `missing permissions (actions=["create"])` for provided API key |
 
 ## Measured metrics (fill only with measured values)
 | Metric | Value | Dataset | Hardware | Command | Date |

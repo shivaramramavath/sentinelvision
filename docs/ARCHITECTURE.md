@@ -13,9 +13,9 @@ Status: target design. Mark each component `built` when its phase is verified. L
 | MediaMTX | RTSP pull, WebRTC WHIP/WHEP ingest, 3 paths per camera | 23-25 |
 | Kafka | Frame pointers, tracks, candidates, camera events, audit events | 02 (built) |
 | Redis | Cache, sessions, locks, queues, frames (TTL), stats, context, pub/sub | 02 infra (built), 05 app |
-| MongoDB | Source of truth, outbox, prediction history | 03, 03b, 05b |
-| Pinecone | Face and Re-ID vectors (`active`, `trail`, `hardneg`), versioned indexes | 03, 34, 39b |
-| Cloudinary | Reference photos, sighting images, evidence, reports | 03 |
+| MongoDB | Source of truth, outbox, prediction history | 03 (adapter built), 03b, 05b |
+| Pinecone | Face and Re-ID vectors (`active`, `trail`, `hardneg`), versioned indexes | 03 (adapter built), 34, 39b |
+| Cloudinary | Reference photos, sighting images, evidence, reports | 03 (adapter built), 31 |
 | MLflow and artifact store | Experiments, registry, model artifacts (tooling store) | 11b, 39b |
 | Prometheus, Grafana, OpenTelemetry | Metrics, dashboards, traces | 09 |
 

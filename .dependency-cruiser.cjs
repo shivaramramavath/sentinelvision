@@ -55,6 +55,19 @@ module.exports = {
       from: { path: '^backend/' },
       to: { path: '^frontend/' },
     },
+    {
+      name: 'no-vendor-sdk-outside-infra',
+      severity: 'error',
+      comment:
+        'Vendor SDKs (Pinecone, Cloudinary) must only be imported inside backend/libs/infrastructure or scripts.',
+      from: {
+        path: '^backend/',
+        pathNot: '^backend/(libs/infrastructure|scripts)/',
+      },
+      to: {
+        path: 'node_modules/(@pinecone-database/pinecone|cloudinary)/',
+      },
+    },
   ],
   options: {
     doNotFollow: {

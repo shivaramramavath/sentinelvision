@@ -17,6 +17,8 @@ Default local ports & infrastructure endpoints:
 - `ml-service`: `8000`
 - `redis`: `127.0.0.1:6379` (host) / `redis:6379` (Docker network `sentinel-net`)
 - `kafka`: `localhost:9094` (host apps via `EXTERNAL` listener) / `kafka:9092` (containers via `PLAINTEXT` listener)
+- `SITE_TIMEZONE`: IANA timezone validated at startup via `Intl.DateTimeFormat` (display only; all stored, event, and API timestamps are UTC).
+- `infra:pinecone`: `pnpm infra:pinecone` creates `sentinel-face` and `sentinel-reid` (512-d, cosine) if missing.
 
 ## backend (api and worker)
 NODE_ENV, PORT, CORS_ORIGINS, SITE_TIMEZONE (IANA, display only), MONGODB_URI, REDIS_URL, KAFKA_BROKERS, JWT_ACCESS_SECRET, JWT_ACCESS_TTL, REFRESH_TTL, COOKIE_DOMAIN, SECRET_BOX_KEY, PINECONE_API_KEY, PINECONE_INDEX_FACE, PINECONE_INDEX_REID, ACTIVE_VECTOR_INDEX, EMBEDDING_DIM, CLOUDINARY_*, BREVO_API_KEY, MAIL_FROM, GOOGLE_*, GITHUB_*, OAUTH_REDIRECT_BASE, WEB_URL, ML_BASE_URL, ML_SERVICE_TOKEN, MEDIAMTX_API_URL, SIGNED_URL_TTL_SEC (300), TURN_URL, TURN_SECRET, OUTBOX_BATCH_SIZE, OUTBOX_MAX_ATTEMPTS, WORKER_CONCURRENCY.

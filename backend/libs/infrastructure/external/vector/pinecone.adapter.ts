@@ -133,6 +133,14 @@ export class PineconeAdapter implements IVectorStore {
     }
   }
 
+  async ping(indexName = this.config.PINECONE_INDEX_FACE): Promise<void> {
+    try {
+      await this.client.describeIndex(indexName);
+    } catch (err) {
+      throw this.toInfraError('VECTOR_PING_FAILED', err);
+    }
+  }
+
   private toInfraError(code: string, err: unknown): InfraError {
     const status = (err as { status?: number })?.status;
     const name = (err as { name?: string })?.name ?? '';

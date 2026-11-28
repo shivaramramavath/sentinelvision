@@ -45,6 +45,15 @@ export const EnvSchema = z.object({
   WEB_URL: z.string().url().default('http://localhost:3000'),
   BREVO_API_KEY: z.string().optional(),
   MAIL_FROM: z.string().min(1).default('noreply@sentinelvision.local'),
+
+  JWT_ACCESS_SECRET: z
+    .string()
+    .min(16)
+    .default('dev-only-jwt-secret-change-me-32chars'),
+  JWT_ACCESS_TTL_SEC: z.coerce.number().int().positive().default(900),
+  JWT_ISSUER: z.string().min(1).default('sentinel-vision-ai'),
+  REFRESH_TTL_SEC: z.coerce.number().int().positive().default(604800),
+  COOKIE_DOMAIN: z.string().optional(),
 });
 
 export type AppConfig = z.infer<typeof EnvSchema>;

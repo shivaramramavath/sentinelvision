@@ -56,6 +56,7 @@ Every integration test run uses `withTestNamespace()` (`backend/test/support/nam
 | 09 | 2026-11-28 | `trace-propagation.spec.ts` (2), `metrics.spec.ts` (1), `slow-log.spec.ts` (1), `test_metrics.py` (1), `docker compose --profile observability config`, `pnpm --filter backend build/lint`, `pnpm --filter frontend lint/typecheck/test`, `pnpm test:ml`, `pnpm lint:ml`, `pnpm format:check` | Passed | All unit, API, lint, build, and compose config checks passed; live Prometheus/Grafana container scrape not started in this run |
 | 10 | 2026-11-28 | `research/tests/test_verify_manifest.py` (2) | BLOCKED (partial) | `ManifestVerifier` unit tests passed; real consented multi-day recording, signed consent register, CVAT annotations, and encrypted footage storage are BLOCKED pending physical capture |
 | 11 | 2026-11-28 | `research/tests/test_feasibility_harness.py` (3) | BLOCKED (partial) | Feasibility math/CSV harness unit tests passed; real-footage gate pass rates, AUC/EER, and GPU FP32/FP16 benchmarks are BLOCKED pending Phase 10 footage & pinned weights |
+| 11b | 2026-11-28 | `test_experiment_tracking.py` (3: run naming/tag validation, `DatasetManifest.load` tamper detection, real local SQLite `MlflowTracker` params/metrics/artifact/hash round-trip), `docker compose --profile mlflow config` | Passed | 21/21 ML pytest + 5/5 research pytest + ruff passed |
 
 ## Measured metrics (fill only with measured values)
 | Metric | Value | Dataset | Hardware | Command | Date |

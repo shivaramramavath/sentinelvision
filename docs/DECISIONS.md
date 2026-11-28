@@ -72,3 +72,9 @@
 - Context: Before building production ML pipelines, candidate models (YOLO, SCRFD, ArcFace, OSNet) must be evaluated on real consented multi-day footage for gate pass rates, cross-camera separability (AUC/EER), and FP32/FP16 throughput.
 - Decision: Built the isolated `research/` feasibility harness (`IEmbedder`, `pipeline.py`, `gate_rates.py`, `separability.py`, `benchmark.py`) and documented the `>= 20%` usable-face threshold for Re-ID-first cameras in `docs/decisions/ml-feasibility.md`. Actual numeric model selection and threshold ranges remain `BLOCKED` until Phase 10 capture and pinned weights are available.
 - Consequences: Zero fabricated metrics; production pipelines will trace thresholds directly to `research/reports/` once unblocked.
+
+### ADR-038: MLflow as Internal Tooling Store & Hashed Dataset Registry
+- Date: 2026-11-28
+- Context: Training and evaluation runs must be reproducible with exact parameters, metrics, artifacts, git SHA, seed, hardware, and dataset manifest SHA-256, without violating the single application database rule or exposing experiment UIs publicly.
+- Decision: Run MLflow (`mlflow` compose profile, SQLite store + artifact volume, `expose: ['5000']` only — no public port) as an internal ML tooling store accessed via `IExperimentTracker` / `MlflowTracker`, enforcing `task/model/dataset/YYYYMMDD-n` naming and `DatasetManifest.load()` SHA-256 verification.
+- Consequences: Experiment metadata is isolated from MongoDB application data; tampered dataset files fail manifest loading before any run starts; `mlflow_data` is backed up alongside infrastructure volumes.

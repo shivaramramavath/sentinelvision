@@ -4,6 +4,9 @@
 ```
 pnpm infra:up      # Start local Redis and Kafka containers and wait for healthy
 docker compose -f infra/docker-compose.yml --profile observability up -d  # Start Prometheus (9090), Grafana (3002), OTel Collector (4318)
+docker compose -f infra/docker-compose.yml --profile mlflow up -d         # Start internal MLflow server (port 5000 exposed on sentinel-net only; use SSH tunnel for UI)
+# Backup MLflow tooling store & artifacts:
+# docker run --rm -v sentinelvision_mlflow_data:/data -v $(pwd)/backups:/backup alpine tar czf /backup/mlflow-$(date +%F).tar.gz -C /data .
 pnpm infra:topics  # Idempotently provision all Kafka topics and DLQs
 pnpm infra:down    # Stop local Redis and Kafka containers (preserves volumes)
 pnpm infra:reset   # Stop containers and wipe volumes (requires typing "RESET")

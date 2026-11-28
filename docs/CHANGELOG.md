@@ -4,6 +4,10 @@ One entry per phase, newest first. Format: Added, Changed, Removed, Docs updated
 
 ## Unreleased
 
+### Phase 11b: Experiment tracking and dataset versioning (2026-11-28)
+- Added: internal `mlflow` service in `infra/docker-compose.yml` (`expose: ['5000']` only, SQLite backend + `mlflow_data` volume), `IExperimentTracker` / `NullExperimentTracker` / `MlflowTracker` with `task/model/dataset/YYYYMMDD-n` naming and required tag enforcement, `DatasetManifest` / `DatasetRegistry` with SHA-256 tamper detection, `log_spike_run` in `research/pipeline.py`, and `ml-service/tests/unit/test_experiment_tracking.py`.
+- Docs updated: `RUNBOOK.md`, `ARCHITECTURE.md`, `DECISIONS.md`, `ENVIRONMENT.md`, `TESTING.md`, `PROGRESS.md`, `CHANGELOG.md`.
+
 ### Phase 11: Offline ML feasibility spike (2026-11-28)
 - Added: isolated `research/{pipeline,gate_rates,separability,benchmark}.py`, `research/requirements.txt`, `research/tests/test_feasibility_harness.py`, `research/reports/spike-20261128.md`, and `docs/decisions/ml-feasibility.md` (`BLOCKED` pending Phase 10 footage & pinned weights).
 - Docs updated: `decisions/ml-feasibility.md`, `DECISIONS.md`, `TESTING.md`, `DATA_PLAN.md`, `PROGRESS.md`, `CHANGELOG.md`.

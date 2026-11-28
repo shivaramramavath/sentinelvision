@@ -97,7 +97,9 @@ export interface StepUpResponse {
 
 export interface IAuthService {
   login(input: LoginRequest): Promise<AuthSessionResult>;
+  mobileLogin(input: LoginRequest): Promise<AuthSessionResult>;
   register(input: RegisterRequest): Promise<AuthActionMessage>;
+  mobileRegister(input: RegisterRequest): Promise<AuthActionMessage>;
   verifyEmail(input: VerifyEmailRequest): Promise<AuthActionMessage>;
   resendVerification(input: ResendVerificationRequest): Promise<AuthActionMessage>;
   forgotPassword(input: ForgotPasswordRequest): Promise<AuthActionMessage>;

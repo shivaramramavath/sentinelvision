@@ -1,10 +1,13 @@
 ﻿import type { ReactNode } from 'react';
-import { RoleGuard } from '@/features/auth/components/role-guard';
 
-export default function GroupLayout({ children }: { children: ReactNode }) {
+export default function MobileLayout({ children }: { children: ReactNode }) {
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-[1280px] items-center justify-center p-6">
-      <RoleGuard>{children}</RoleGuard>
+    <main className="mx-auto flex min-h-screen w-full max-w-[440px] flex-col justify-center p-4">
+      <div className="mb-6 flex items-center justify-center gap-2">
+        <span className="h-2 w-2 rounded-full bg-black" aria-hidden="true" />
+        <span className="text-sm font-semibold tracking-tight">SentinelVision</span>
+      </div>
+      {children}
     </main>
   );
 }

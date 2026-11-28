@@ -25,6 +25,8 @@ export const ROUTE_RULES: RouteRule[] = [
   { pattern: /^\/oauth\/callback(?:\/|$)/, public: true },
   { pattern: /^\/privacy(?:\/|$)/, public: true },
   { pattern: /^\/403(?:\/|$)/, public: true },
+  { pattern: /^\/mobile\/login(?:\/|$)/, public: true },
+  { pattern: /^\/mobile\/register(?:\/|$)/, public: true },
   {
     pattern: /^\/mobile(?:\/|$)/,
     roles: ['mobile_operator', 'super_admin'],

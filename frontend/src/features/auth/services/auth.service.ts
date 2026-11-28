@@ -32,9 +32,27 @@ export class AuthService extends BaseApiService implements IAuthService {
     }
   }
 
+  async mobileLogin(input: LoginRequest): Promise<AuthSessionResult> {
+    try {
+      const res = await this.client.post<AuthSessionResult>('/auth/mobile/login', input);
+      return res.data;
+    } catch (error) {
+      throw this.mapError(error);
+    }
+  }
+
   async register(input: RegisterRequest): Promise<AuthActionMessage> {
     try {
       const res = await this.client.post<AuthActionMessage>('/auth/register', input);
+      return res.data;
+    } catch (error) {
+      throw this.mapError(error);
+    }
+  }
+
+  async mobileRegister(input: RegisterRequest): Promise<AuthActionMessage> {
+    try {
+      const res = await this.client.post<AuthActionMessage>('/auth/mobile/register', input);
       return res.data;
     } catch (error) {
       throw this.mapError(error);

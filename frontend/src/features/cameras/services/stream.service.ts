@@ -29,6 +29,22 @@ export class StreamService extends BaseApiService {
       throw this.mapError(error);
     }
   }
+
+  async setManualClockOffset(
+    cameraId: string,
+    offsetMs: number,
+    reason: string,
+  ): Promise<CameraDetailDto> {
+    try {
+      const res = await this.client.patch<CameraDetailDto>(
+        `/cameras/${encodeURIComponent(cameraId)}/clock-offset`,
+        { offsetMs, reason },
+      );
+      return res.data;
+    } catch (error) {
+      throw this.mapError(error);
+    }
+  }
 }
 
 export const streamService = new StreamService();

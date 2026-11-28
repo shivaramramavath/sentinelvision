@@ -4,6 +4,10 @@ One entry per phase, newest first. Format: Added, Changed, Removed, Docs updated
 
 ## Unreleased
 
+### Phase 28: Clock synchronisation (2026-11-28)
+- Added: `TimeModule` (`TimeController` `POST /time/sync` returning `{ t1, t2 }`, `SyncTimeUseCase`), `IClockEstimator` / `MedianClockEstimator` (discards `rtt > 800` ms, keeps 5 samples, stores median), `ClockOffsetService` (syncing Mongo `clockOffsetMs`/`clockSamples`/`clockSyncedAt`/`clockOffsetSource` and Redis `ctx:cameras`), `POST /cameras/:id/clock-offset` (`RecordClockOffsetUseCase`, mobile owner), `PATCH /cameras/:id/clock-offset` (`SetManualClockOffsetUseCase`, `@RequireStepUp`, audited via `AuditEventType.CameraClockOffsetSet`), frontend `useClockSync` (start + 5m interval) and `ClockCard` (with >15m stale badge & manual override dialog) on `/cameras/[id]`, and `backend/test/e2e/clock-sync.e2e-spec.ts`.
+- Docs updated: `PROGRESS.md`, `CHANGELOG.md`.
+
 ### Phase 27: Heartbeat and camera status (2026-11-28)
 - Added: `IHeartbeatSource` / `HeartbeatService` (`hb:{cameraId}` 45s TTL + `buf:camera:lastHeartbeat` write-behind buffer), `RecordHeartbeatUseCase` + `POST /cameras/:id/heartbeat` (`@Audience('mobile')`), `CameraStatusService` (immediate Mongo status transition + cache invalidation + `ctx:cameras` Redis hash for ML), `BaseScheduledJob` + `CctvPollerJob` (15s) + `OfflineSweeperJob` (30s with `ILock`) in `CamerasQueueModule` / `WorkerModule`, `IEventPublisher` / `KafkaEventPublisher` + `CameraStatusEventsListener` emitting `camera.status` socket + `camera.events` (`ONLINE`/`OFFLINE`) on Kafka, frontend `useCameraStatus` + `StatusDot` + 10s mobile heartbeat & `"Heartbeat OK"` chip, and `backend/test/e2e/camera-heartbeat.e2e-spec.ts`.
 - Docs updated: `EVENTS.md`, `PROGRESS.md`, `CHANGELOG.md`.

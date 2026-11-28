@@ -11,6 +11,7 @@ import { Button } from '@/shared/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/components/ui/card';
 import { Skeleton } from '@/shared/components/ui/skeleton';
 import { streamService } from '../services/stream.service';
+import { ClockCard } from './clock-card';
 import { StatusDot } from './status-dot';
 
 const LazyLivePreview = dynamic(() => import('./live-preview').then((m) => m.LivePreview), {
@@ -79,7 +80,8 @@ export function CameraDetailView({ cameraId }: { cameraId: string }) {
 
       <LazyLivePreview cameraId={camera.id} cameraName={camera.name} />
 
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-4">
+        <ClockCard camera={camera} />
         <Card>
           <CardHeader className="pb-2">
             <CardTitle className="text-xs font-medium text-muted-foreground">Orientation</CardTitle>

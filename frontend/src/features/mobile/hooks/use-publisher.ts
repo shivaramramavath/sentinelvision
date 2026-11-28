@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { deviceService } from '@/lib/api';
 import { WhipClient, type IWhipClient } from '@/infrastructure/webrtc/whip-client';
 import { useSocketEvent } from '@/shared/hooks/use-socket-event';
+import { useClockSync } from './use-clock-sync';
 import { useNetworkQuality } from './use-network-quality';
 import { mobileStreamService } from '../services/mobile-stream.service';
 import type { PublishState, StreamQualityPreset, StreamStats } from '../types/stream.types';
@@ -54,6 +55,8 @@ export function usePublisher(injectedClient?: IWhipClient) {
   const reconnectTimerRef = useRef<number | null>(null);
   const attemptRef = useRef(0);
   const shouldStreamRef = useRef(false);
+
+  useClockSync(cameraIdRef.current, state === 'live');
 
   const stopMediaTracks = useCallback(() => {
     if (streamRef.current) {

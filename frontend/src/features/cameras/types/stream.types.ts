@@ -16,6 +16,9 @@ export interface CameraDetailDto {
   heading: number;
   fovDeg: number;
   rangeM: number;
+  clockOffsetMs: number;
+  clockSyncedAt?: string;
+  clockOffsetSource?: 'auto' | 'manual';
   status: 'registered' | 'online' | 'offline' | 'disabled';
   lastHeartbeatAt?: string;
   streamPaths?: {

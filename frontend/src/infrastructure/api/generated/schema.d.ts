@@ -180,6 +180,38 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v1/auth/mobile/login': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['MobileAuthController_login_v1'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/auth/mobile/register': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['MobileAuthController_register_v1'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/v1/auth/oauth/exchange': {
     parameters: {
       query?: never;
@@ -356,6 +388,166 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v1/cameras': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['CamerasController_list_v1'];
+    put?: never;
+    post: operations['CamerasController_create_v1'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/cameras/map': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['CamerasController_map_v1'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/cameras/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['CamerasController_getById_v1'];
+    put?: never;
+    post?: never;
+    delete: operations['CamerasController_remove_v1'];
+    options?: never;
+    head?: never;
+    patch: operations['CamerasController_update_v1'];
+    trace?: never;
+  };
+  '/api/v1/cameras/{id}/reveal-rtsp': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['CamerasController_revealRtsp_v1'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/devices': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['DevicesController_list_v1'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/devices/mine': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['DevicesController_mine_v1'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/devices/register': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['DevicesController_register_v1'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/devices/{id}/approve': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch: operations['DevicesController_approve_v1'];
+    trace?: never;
+  };
+  '/api/v1/devices/{id}/reject': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch: operations['DevicesController_reject_v1'];
+    trace?: never;
+  };
+  '/api/v1/devices/{id}/revoke': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch: operations['DevicesController_revoke_v1'];
+    trace?: never;
+  };
   '/api/v1/health': {
     parameters: {
       query?: never;
@@ -491,12 +683,74 @@ export interface components {
     AuthActionResponseDto: {
       message: string;
     };
+    CameraDto: {
+      clockOffsetMs: number;
+      createdAt?: string;
+      description?: string;
+      deviceId?: string;
+      fovDeg: number;
+      heading: number;
+      id: string;
+      lastHeartbeatAt?: string;
+      lat: number;
+      lng: number;
+      name: string;
+      rangeM: number;
+      /** @enum {string} */
+      status: 'registered' | 'online' | 'offline' | 'disabled';
+      /** @enum {string} */
+      type: 'cctv' | 'mobile';
+      updatedAt?: string;
+    };
+    CameraMapItemDto: {
+      fovDeg: number;
+      heading: number;
+      id: string;
+      lat: number;
+      lng: number;
+      name: string;
+      rangeM: number;
+      /** @enum {string} */
+      status: 'registered' | 'online' | 'offline' | 'disabled';
+      /** @enum {string} */
+      type: 'cctv' | 'mobile';
+    };
     ChangePasswordDto: {
       currentPassword: string;
       newPassword: string;
     };
     ChangePasswordResponseDto: {
       message: string;
+    };
+    CreateCameraDto: {
+      description?: string;
+      deviceId?: string;
+      /** @example 90 */
+      fovDeg: number;
+      /** @example 90 */
+      heading: number;
+      /** @example 17.385 */
+      lat: number;
+      /** @example 78.4867 */
+      lng: number;
+      /** @example Main Gate Cam 01 */
+      name: string;
+      /** @example 40 */
+      rangeM: number;
+      /** @example rtsp://user:pass@10.0.0.10:554/stream1 */
+      rtspUrl?: string;
+      /** @enum {string} */
+      type: 'cctv' | 'mobile';
+    };
+    DeviceDto: {
+      /** @enum {string} */
+      approvalStatus: 'pending' | 'approved' | 'rejected' | 'revoked';
+      cameraId?: string;
+      createdAt: string;
+      id: string;
+      name: string;
+      ownerId: string;
+      ownerName?: string;
     };
     ForgotPasswordDto: {
       /** @example alice@example.com */
@@ -515,6 +769,15 @@ export interface components {
     OAuthExchangeDto: {
       code: string;
     };
+    PaginatedCamerasDto: {
+      items: components['schemas']['CameraDto'][];
+      nextCursor?: Record<string, never>;
+    };
+    RegisterDeviceDto: {
+      fingerprint?: string;
+      /** @example Pixel 8 Field Unit */
+      name: string;
+    };
     RegisterDto: {
       /** @example alice@example.com */
       email: string;
@@ -530,6 +793,10 @@ export interface components {
       password: string;
       token: string;
     };
+    RevealRtspResponseDto: {
+      cameraId: string;
+      rtspUrl: string;
+    };
     StepUpDto: {
       /** @example 123456 */
       otp?: string;
@@ -541,6 +808,19 @@ export interface components {
     StepUpResponseDto: {
       expiresIn: number;
       verified: boolean;
+    };
+    UpdateCameraDto: {
+      clockOffsetMs?: number;
+      description?: string;
+      fovDeg?: number;
+      heading?: number;
+      lat?: number;
+      lng?: number;
+      name?: string;
+      rangeM?: number;
+      rtspUrl?: string;
+      /** @enum {string} */
+      status?: 'registered' | 'online' | 'offline' | 'disabled';
     };
     UpdateProfileDto: {
       /** @example Alice Investigator */
@@ -601,6 +881,14 @@ export interface operations {
           | 'user.disabled'
           | 'user.deleted'
           | 'camera.created'
+          | 'camera.updated'
+          | 'camera.disabled'
+          | 'camera.deleted'
+          | 'camera.rtsp.revealed'
+          | 'device.pending'
+          | 'device.approved'
+          | 'device.rejected'
+          | 'device.revoked'
           | 'case.status.changed'
           | 'evidence.accessed';
         actorId?: string;
@@ -800,6 +1088,52 @@ export interface operations {
           [name: string]: unknown;
         };
         content?: never;
+      };
+    };
+  };
+  MobileAuthController_login_v1: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['LoginDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['LoginResponseDto'];
+        };
+      };
+    };
+  };
+  MobileAuthController_register_v1: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['RegisterDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AuthActionResponseDto'];
+        };
       };
     };
   };
@@ -1049,6 +1383,286 @@ export interface operations {
         };
         content: {
           'application/json': components['schemas']['AuthActionResponseDto'];
+        };
+      };
+    };
+  };
+  CamerasController_list_v1: {
+    parameters: {
+      query?: {
+        type?: 'cctv' | 'mobile';
+        status?: 'registered' | 'online' | 'offline' | 'disabled';
+        /** @description Bounding box: minLng,minLat,maxLng,maxLat */
+        bbox?: string;
+        cursor?: string;
+        limit?: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['PaginatedCamerasDto'];
+        };
+      };
+    };
+  };
+  CamerasController_create_v1: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CreateCameraDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CameraDto'];
+        };
+      };
+    };
+  };
+  CamerasController_map_v1: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CameraMapItemDto'][];
+        };
+      };
+    };
+  };
+  CamerasController_getById_v1: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CameraDto'];
+        };
+      };
+    };
+  };
+  CamerasController_remove_v1: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  CamerasController_update_v1: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['UpdateCameraDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CameraDto'];
+        };
+      };
+    };
+  };
+  CamerasController_revealRtsp_v1: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['RevealRtspResponseDto'];
+        };
+      };
+    };
+  };
+  DevicesController_list_v1: {
+    parameters: {
+      query?: {
+        status?: 'pending' | 'approved' | 'rejected' | 'revoked';
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['DeviceDto'][];
+        };
+      };
+    };
+  };
+  DevicesController_mine_v1: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['DeviceDto'];
+        };
+      };
+    };
+  };
+  DevicesController_register_v1: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['RegisterDeviceDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['DeviceDto'];
+        };
+      };
+    };
+  };
+  DevicesController_approve_v1: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['DeviceDto'];
+        };
+      };
+    };
+  };
+  DevicesController_reject_v1: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['DeviceDto'];
+        };
+      };
+    };
+  };
+  DevicesController_revoke_v1: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['DeviceDto'];
         };
       };
     };

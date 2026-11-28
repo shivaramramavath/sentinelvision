@@ -8,6 +8,7 @@ import { EventEmitterModule } from '@nestjs/event-emitter';
 import { AuditModule } from '../../../modules/audit/audit.module.js';
 import { AuthModule } from '../../../modules/auth/auth.module.js';
 import { CamerasModule } from '../../../modules/cameras/cameras.module.js';
+import { DevicesModule } from '../../../modules/devices/devices.module.js';
 import { JwtAuthGuard } from '../../../modules/auth/presentation/guards/jwt-auth.guard.js';
 import { StepUpGuard } from '../../../modules/auth/presentation/guards/step-up.guard.js';
 import { MailModule } from '../../../modules/mail/mail.module.js';
@@ -45,6 +46,7 @@ import { LoggingModule } from '../../../libs/observability/logging/logging.modul
     RbacModule,
     AuditModule,
     CamerasModule,
+    DevicesModule,
   ],
   providers: [
     TimeService,

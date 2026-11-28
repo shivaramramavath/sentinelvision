@@ -10,6 +10,105 @@
         "required": ["message"],
         "type": "object"
       },
+      "CameraDto": {
+        "properties": {
+          "clockOffsetMs": {
+            "type": "number"
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "deviceId": {
+            "type": "string"
+          },
+          "fovDeg": {
+            "type": "number"
+          },
+          "heading": {
+            "type": "number"
+          },
+          "id": {
+            "type": "string"
+          },
+          "lastHeartbeatAt": {
+            "type": "string"
+          },
+          "lat": {
+            "type": "number"
+          },
+          "lng": {
+            "type": "number"
+          },
+          "name": {
+            "type": "string"
+          },
+          "rangeM": {
+            "type": "number"
+          },
+          "status": {
+            "enum": ["registered", "online", "offline", "disabled"],
+            "type": "string"
+          },
+          "type": {
+            "enum": ["cctv", "mobile"],
+            "type": "string"
+          },
+          "updatedAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "name",
+          "lat",
+          "lng",
+          "heading",
+          "fovDeg",
+          "rangeM",
+          "status",
+          "clockOffsetMs"
+        ],
+        "type": "object"
+      },
+      "CameraMapItemDto": {
+        "properties": {
+          "fovDeg": {
+            "type": "number"
+          },
+          "heading": {
+            "type": "number"
+          },
+          "id": {
+            "type": "string"
+          },
+          "lat": {
+            "type": "number"
+          },
+          "lng": {
+            "type": "number"
+          },
+          "name": {
+            "type": "string"
+          },
+          "rangeM": {
+            "type": "number"
+          },
+          "status": {
+            "enum": ["registered", "online", "offline", "disabled"],
+            "type": "string"
+          },
+          "type": {
+            "enum": ["cctv", "mobile"],
+            "type": "string"
+          }
+        },
+        "required": ["id", "type", "name", "lat", "lng", "heading", "fovDeg", "rangeM", "status"],
+        "type": "object"
+      },
       "ChangePasswordDto": {
         "properties": {
           "currentPassword": {
@@ -29,6 +128,84 @@
           }
         },
         "required": ["message"],
+        "type": "object"
+      },
+      "CreateCameraDto": {
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "deviceId": {
+            "type": "string"
+          },
+          "fovDeg": {
+            "example": 90,
+            "maximum": 360,
+            "minimum": 10,
+            "type": "number"
+          },
+          "heading": {
+            "example": 90,
+            "maximum": 359,
+            "minimum": 0,
+            "type": "number"
+          },
+          "lat": {
+            "example": 17.385,
+            "type": "number"
+          },
+          "lng": {
+            "example": 78.4867,
+            "type": "number"
+          },
+          "name": {
+            "example": "Main Gate Cam 01",
+            "type": "string"
+          },
+          "rangeM": {
+            "example": 40,
+            "maximum": 300,
+            "minimum": 5,
+            "type": "number"
+          },
+          "rtspUrl": {
+            "example": "rtsp://user:pass@10.0.0.10:554/stream1",
+            "type": "string"
+          },
+          "type": {
+            "enum": ["cctv", "mobile"],
+            "type": "string"
+          }
+        },
+        "required": ["type", "name", "lat", "lng", "heading", "fovDeg", "rangeM"],
+        "type": "object"
+      },
+      "DeviceDto": {
+        "properties": {
+          "approvalStatus": {
+            "enum": ["pending", "approved", "rejected", "revoked"],
+            "type": "string"
+          },
+          "cameraId": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "ownerId": {
+            "type": "string"
+          },
+          "ownerName": {
+            "type": "string"
+          }
+        },
+        "required": ["id", "ownerId", "name", "approvalStatus", "createdAt"],
         "type": "object"
       },
       "ForgotPasswordDto": {
@@ -78,6 +255,34 @@
         "required": ["code"],
         "type": "object"
       },
+      "PaginatedCamerasDto": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/CameraDto"
+            },
+            "type": "array"
+          },
+          "nextCursor": {
+            "type": "object"
+          }
+        },
+        "required": ["items"],
+        "type": "object"
+      },
+      "RegisterDeviceDto": {
+        "properties": {
+          "fingerprint": {
+            "type": "string"
+          },
+          "name": {
+            "example": "Pixel 8 Field Unit",
+            "type": "string"
+          }
+        },
+        "required": ["name"],
+        "type": "object"
+      },
       "RegisterDto": {
         "properties": {
           "email": {
@@ -121,6 +326,18 @@
         "required": ["token", "password"],
         "type": "object"
       },
+      "RevealRtspResponseDto": {
+        "properties": {
+          "cameraId": {
+            "type": "string"
+          },
+          "rtspUrl": {
+            "type": "string"
+          }
+        },
+        "required": ["cameraId", "rtspUrl"],
+        "type": "object"
+      },
       "StepUpDto": {
         "properties": {
           "otp": {
@@ -152,6 +369,48 @@
           }
         },
         "required": ["verified", "expiresIn"],
+        "type": "object"
+      },
+      "UpdateCameraDto": {
+        "properties": {
+          "clockOffsetMs": {
+            "type": "number"
+          },
+          "description": {
+            "type": "string"
+          },
+          "fovDeg": {
+            "maximum": 360,
+            "minimum": 10,
+            "type": "number"
+          },
+          "heading": {
+            "maximum": 359,
+            "minimum": 0,
+            "type": "number"
+          },
+          "lat": {
+            "type": "number"
+          },
+          "lng": {
+            "type": "number"
+          },
+          "name": {
+            "type": "string"
+          },
+          "rangeM": {
+            "maximum": 300,
+            "minimum": 5,
+            "type": "number"
+          },
+          "rtspUrl": {
+            "type": "string"
+          },
+          "status": {
+            "enum": ["registered", "online", "offline", "disabled"],
+            "type": "string"
+          }
+        },
         "type": "object"
       },
       "UpdateProfileDto": {
@@ -246,6 +505,14 @@
                 "user.disabled",
                 "user.deleted",
                 "camera.created",
+                "camera.updated",
+                "camera.disabled",
+                "camera.deleted",
+                "camera.rtsp.revealed",
+                "device.pending",
+                "device.approved",
+                "device.rejected",
+                "device.revoked",
                 "case.status.changed",
                 "evidence.accessed"
               ],
@@ -537,6 +804,64 @@
           }
         ],
         "tags": ["Auth"]
+      }
+    },
+    "/api/v1/auth/mobile/login": {
+      "post": {
+        "operationId": "MobileAuthController_login_v1",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginResponseDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": ["Mobile Auth"]
+      }
+    },
+    "/api/v1/auth/mobile/register": {
+      "post": {
+        "operationId": "MobileAuthController_register_v1",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthActionResponseDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": ["Mobile Auth"]
       }
     },
     "/api/v1/auth/oauth/exchange": {
@@ -843,6 +1168,460 @@
           }
         },
         "tags": ["Auth"]
+      }
+    },
+    "/api/v1/cameras": {
+      "get": {
+        "operationId": "CamerasController_list_v1",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "type",
+            "required": false,
+            "schema": {
+              "enum": ["cctv", "mobile"],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "enum": ["registered", "online", "offline", "disabled"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Bounding box: minLng,minLat,maxLng,maxLat",
+            "in": "query",
+            "name": "bbox",
+            "required": false,
+            "schema": {
+              "example": "78.40,17.30,78.55,17.45",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 25,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedCamerasDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": ["Cameras"]
+      },
+      "post": {
+        "operationId": "CamerasController_create_v1",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCameraDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CameraDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": ["Cameras"]
+      }
+    },
+    "/api/v1/cameras/map": {
+      "get": {
+        "operationId": "CamerasController_map_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/CameraMapItemDto"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": ["Cameras"]
+      }
+    },
+    "/api/v1/cameras/{id}": {
+      "delete": {
+        "operationId": "CamerasController_remove_v1",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": ["Cameras"]
+      },
+      "get": {
+        "operationId": "CamerasController_getById_v1",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CameraDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": ["Cameras"]
+      },
+      "patch": {
+        "operationId": "CamerasController_update_v1",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateCameraDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CameraDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": ["Cameras"]
+      }
+    },
+    "/api/v1/cameras/{id}/reveal-rtsp": {
+      "post": {
+        "operationId": "CamerasController_revealRtsp_v1",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RevealRtspResponseDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": ["Cameras"]
+      }
+    },
+    "/api/v1/devices": {
+      "get": {
+        "operationId": "DevicesController_list_v1",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "enum": ["pending", "approved", "rejected", "revoked"],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/DeviceDto"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": ["Devices"]
+      }
+    },
+    "/api/v1/devices/mine": {
+      "get": {
+        "operationId": "DevicesController_mine_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeviceDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": ["Devices"]
+      }
+    },
+    "/api/v1/devices/register": {
+      "post": {
+        "operationId": "DevicesController_register_v1",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterDeviceDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeviceDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": ["Devices"]
+      }
+    },
+    "/api/v1/devices/{id}/approve": {
+      "patch": {
+        "operationId": "DevicesController_approve_v1",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeviceDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": ["Devices"]
+      }
+    },
+    "/api/v1/devices/{id}/reject": {
+      "patch": {
+        "operationId": "DevicesController_reject_v1",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeviceDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": ["Devices"]
+      }
+    },
+    "/api/v1/devices/{id}/revoke": {
+      "patch": {
+        "operationId": "DevicesController_revoke_v1",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeviceDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": ["Devices"]
       }
     },
     "/api/v1/health": {

@@ -17,6 +17,10 @@ export enum AuditEventType {
   CameraDisabled = 'camera.disabled',
   CameraDeleted = 'camera.deleted',
   CameraRtspRevealed = 'camera.rtsp.revealed',
+  DevicePending = 'device.pending',
+  DeviceApproved = 'device.approved',
+  DeviceRejected = 'device.rejected',
+  DeviceRevoked = 'device.revoked',
   CaseStatusChanged = 'case.status.changed',
   EvidenceAccessed = 'evidence.accessed',
 }

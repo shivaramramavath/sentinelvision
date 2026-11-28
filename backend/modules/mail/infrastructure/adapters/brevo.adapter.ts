@@ -30,7 +30,10 @@ export class BrevoAdapter implements IMailer {
           'api-key': this.config.BREVO_API_KEY,
         },
         body: JSON.stringify({
-          sender: { email: this.config.MAIL_FROM, name: 'SentinelVision' },
+          sender: {
+            email: this.config.BREVO_SENDER_EMAIL ?? this.config.MAIL_FROM,
+            name: this.config.BREVO_SENDER_NAME ?? 'SentinelVision',
+          },
           to: [{ email: msg.to }],
           subject: msg.subject,
           htmlContent: msg.html,
@@ -47,9 +50,13 @@ export class BrevoAdapter implements IMailer {
 
     if (!response.ok) {
       const retryable = response.status === 429 || response.status >= 500;
+      const errBody =
+        typeof response.text === 'function'
+          ? await response.text().catch(() => '')
+          : '';
       throw new InfraError(
         'BrevoAdapter',
-        `Brevo API responded with status ${response.status}`,
+        `Brevo API responded with status ${response.status}${errBody ? `: ${errBody}` : ''}`,
         retryable,
       );
     }

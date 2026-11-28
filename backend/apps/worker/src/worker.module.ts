@@ -6,6 +6,8 @@ import { MessagingModule } from '../../../libs/infrastructure/messaging/messagin
 import { OutboxRelayModule } from '../../../libs/infrastructure/messaging/outbox/outbox-relay.module.js';
 import { RedisModule } from '../../../libs/infrastructure/redis/redis.module.js';
 import { LoggingModule } from '../../../libs/observability/logging/logging.module.js';
+import { EmailProcessor } from '../../../modules/mail/infrastructure/messaging/processors/email.processor.js';
+import { MailModule } from '../../../modules/mail/mail.module.js';
 
 @Module({
   imports: [
@@ -16,6 +18,8 @@ import { LoggingModule } from '../../../libs/observability/logging/logging.modul
     CacheModule,
     MessagingModule,
     OutboxRelayModule,
+    MailModule,
   ],
+  providers: [EmailProcessor],
 })
 export class WorkerModule {}

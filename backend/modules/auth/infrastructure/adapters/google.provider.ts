@@ -37,6 +37,10 @@ export class GoogleProvider extends BaseOAuthProvider {
     return this.config.OAUTH_REDIRECT_BASE;
   }
 
+  protected override callbackUrl(): string {
+    return this.config.GOOGLE_CALLBACK_URL ?? super.callbackUrl();
+  }
+
   protected async fetchProfile(accessToken: string): Promise<OAuthProfile> {
     const res = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
       headers: { Authorization: `Bearer ${accessToken}` },

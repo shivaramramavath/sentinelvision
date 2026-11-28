@@ -44,6 +44,8 @@ export const EnvSchema = z.object({
 
   WEB_URL: z.string().url().default('http://localhost:3000'),
   BREVO_API_KEY: z.string().optional(),
+  BREVO_SENDER_EMAIL: z.string().email().optional(),
+  BREVO_SENDER_NAME: z.string().min(1).optional(),
   MAIL_FROM: z.string().min(1).default('noreply@sentinelvision.local'),
 
   JWT_ACCESS_SECRET: z
@@ -61,8 +63,10 @@ export const EnvSchema = z.object({
     .default('http://localhost:4000/api/v1/auth'),
   GOOGLE_CLIENT_ID: z.string().optional(),
   GOOGLE_CLIENT_SECRET: z.string().optional(),
+  GOOGLE_CALLBACK_URL: z.string().url().optional(),
   GITHUB_CLIENT_ID: z.string().optional(),
   GITHUB_CLIENT_SECRET: z.string().optional(),
+  GITHUB_CALLBACK_URL: z.string().url().optional(),
 });
 
 export type AppConfig = z.infer<typeof EnvSchema>;

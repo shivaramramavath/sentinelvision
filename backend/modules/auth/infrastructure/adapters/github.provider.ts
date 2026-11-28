@@ -37,6 +37,10 @@ export class GithubProvider extends BaseOAuthProvider {
     return this.config.OAUTH_REDIRECT_BASE;
   }
 
+  protected override callbackUrl(): string {
+    return this.config.GITHUB_CALLBACK_URL ?? super.callbackUrl();
+  }
+
   protected async fetchProfile(accessToken: string): Promise<OAuthProfile> {
     const headers = {
       Authorization: `Bearer ${accessToken}`,

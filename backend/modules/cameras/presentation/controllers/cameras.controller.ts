@@ -13,6 +13,7 @@ import {
 import { ApiBearerAuth, ApiOkResponse, ApiTags } from '@nestjs/swagger';
 import { AppException } from '../../../../libs/core/application/exceptions/base.exception.js';
 import type { AccessClaims } from '../../../auth/domain/interfaces/token-service.interface.js';
+import { Audience } from '../../../auth/presentation/decorators/audience.decorator.js';
 import { CurrentUser } from '../../../auth/presentation/decorators/current-user.decorator.js';
 import { RequireStepUp } from '../../../auth/presentation/decorators/require-step-up.decorator.js';
 import { Permission } from '../../../rbac/domain/enums/permissions.enum.js';
@@ -32,6 +33,7 @@ import { DeleteCameraUseCase } from '../../application/use-cases/delete-camera.u
 import { GetCameraMapUseCase } from '../../application/use-cases/get-camera-map.use-case.js';
 import { GetCameraUseCase } from '../../application/use-cases/get-camera.use-case.js';
 import { ListCamerasUseCase } from '../../application/use-cases/list-cameras.use-case.js';
+import { RecordHeartbeatUseCase } from '../../application/use-cases/record-heartbeat.use-case.js';
 import { RevealRtspUrlUseCase } from '../../application/use-cases/reveal-rtsp-url.use-case.js';
 import { UpdateCameraUseCase } from '../../application/use-cases/update-camera.use-case.js';
 import type { BoundingBox } from '../../domain/interfaces/camera-repository.interface.js';
@@ -40,6 +42,7 @@ import {
   ListCamerasQueryDto,
   UpdateCameraDto,
 } from '../dto/camera.request.dto.js';
+import { HeartbeatDto } from '../dto/heartbeat.dto.js';
 
 function parseBbox(raw?: string): BoundingBox | undefined {
   if (!raw) return undefined;
@@ -72,6 +75,7 @@ export class CamerasController {
     private readonly listCameras: ListCamerasUseCase,
     private readonly getCameraMap: GetCameraMapUseCase,
     private readonly revealRtspUrl: RevealRtspUrlUseCase,
+    private readonly recordHeartbeat: RecordHeartbeatUseCase,
   ) {}
 
   @Get('map')
@@ -158,5 +162,21 @@ export class CamerasController {
     @Param('id') id: string,
   ): Promise<RevealRtspResponseDto> {
     return this.revealRtspUrl.execute({ id, actorId: actor.sub });
+  }
+
+  @Post(':id/heartbeat')
+  @HttpCode(HttpStatus.OK)
+  @Audience('mobile')
+  @Permissions(Permission.StreamPublish)
+  async heartbeat(
+    @CurrentUser() actor: AccessClaims,
+    @Param('id') id: string,
+    @Body() dto: HeartbeatDto,
+  ): Promise<{ ok: true; at: string }> {
+    return this.recordHeartbeat.execute({
+      cameraId: id,
+      actorId: actor.sub,
+      meta: dto,
+    });
   }
 }

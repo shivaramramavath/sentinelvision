@@ -4,6 +4,10 @@ One entry per phase, newest first. Format: Added, Changed, Removed, Docs updated
 
 ## Unreleased
 
+### Phase 13: Login, access token and refresh token (2026-11-28)
+- Added: `ITokenService` / `JwtTokenService` (15m JWT access tokens), `ISessionStore` / `RedisSessionStore` (`session:{userId}:{sid}` + `sessions:{userId}` + `rt:{hash}`), `ILoginThrottle` / `LoginThrottleService` (5-failure/15m lock), `AuthService` (`login`, `refresh`, `logout`, `me`), `JwtAuthGuard` (global `APP_GUARD` with `@Public()` and `@CurrentUser()`), `cookie-parser`, `LoginSucceeded`/`LoginFailed`/`LoggedOut` events, regenerated OpenAPI/client, and unit/integration/E2E tests.
+- Docs updated: `API.md`, `FEATURES.md`, `ENVIRONMENT.md`, `TESTING.md`, `PROGRESS.md`, `CHANGELOG.md`.
+
 ### Phase 12: Registration, email verification and password reset (2026-11-28)
 - Added: `modules/users` (`UserEntity`, `IUserRepository`, `UserMapper`, `UsersService`, `UserSchema`, `UserRepository`, `UsersObjectCacheService`, migration `20261128-1400-create-users-indexes`), `modules/mail` (`IMailer`, `BrevoAdapter`, `EmailProcessor`, `MailQueueService`, minimal B&W HTML templates), `modules/auth` (`Argon2Hasher`, `PasswordPolicy` + common password list, `AuthRegistrationService`, `PasswordResetService`, `AuthController` 5 endpoints, `@nestjs/event-emitter` immutable events `UserRegistered`, `EmailVerified`, `PasswordChanged`), regenerated `contracts/openapi.json` + `schema.d.ts`, and unit/integration/E2E tests.
 - Docs updated: `API.md`, `FEATURES.md`, `ENVIRONMENT.md`, `TESTING.md`, `PROGRESS.md`, `CHANGELOG.md`.

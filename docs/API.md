@@ -61,8 +61,11 @@ Status: planned. Base path `/api/v1`. Roles: super_admin, investigator, reviewer
 - `POST /api/v1/auth/reset-password` (`200`, validates `PasswordPolicy`, updates `argon2id` hash, deletes single-use key).
 - Queue: `email` (`EmailProcessor` -> `IMailer` / `BrevoAdapter`).
 
-### Phase 13: Login, access token and refresh token
-- API: `POST /auth/login`, `/auth/refresh`, `/auth/logout`, `GET /auth/me`.
+### Phase 13: Login, access token and refresh token (built)
+- `POST /api/v1/auth/login` (`200`, constant-time dummy argon2id verify, 5-failure/15m Redis throttle, returns `{ accessToken, expiresIn, user }`, sets `sv_rt` `HttpOnly; SameSite=Lax; Path=/api/v1/auth` cookie).
+- `POST /api/v1/auth/refresh` (`200`, rotates `sv_rt` refresh token and issues new access JWT).
+- `POST /api/v1/auth/logout` (`200`, Bearer-protected, deletes Redis session & clears `sv_rt` cookie).
+- `GET /api/v1/auth/me` (`200`, Bearer-protected, returns `UserDto` without hashes).
 
 ### Phase 14: Session management and reuse detection
 - API: `GET /auth/sessions`, `DELETE /auth/sessions/:sid`, `DELETE /auth/sessions`.

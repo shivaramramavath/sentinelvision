@@ -23,7 +23,11 @@ export class OutboxMessage {
   @Prop({ required: true })
   messageId: string;
 
-  @Prop({ required: true, enum: ['domain.event', 'queue.job', 'kafka.event'] })
+  @Prop({
+    type: String,
+    required: true,
+    enum: ['domain.event', 'queue.job', 'kafka.event'],
+  })
   type: OutboxType;
 
   @Prop({ required: true })
@@ -33,6 +37,7 @@ export class OutboxMessage {
   payload: Record<string, unknown>;
 
   @Prop({
+    type: String,
     required: true,
     enum: ['pending', 'claimed', 'sent', 'failed'],
     default: 'pending',

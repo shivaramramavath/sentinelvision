@@ -5,6 +5,8 @@ networks:
 volumes:
   redis_data:
   kafka_data:
+  prometheus_data:
+  grafana_data:
 
 services:
   redis:
@@ -71,5 +73,51 @@ services:
         condition: service_healthy
       kafka:
         condition: service_healthy
+    networks:
+      - sentinel-net
+
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.119.0
+    container_name: sentinel-otel-collector
+    profiles: ['observability']
+    command: ['--config=/etc/otelcol-contrib/config.yml']
+    volumes:
+      - ./otel/otel-collector-config.yml:/etc/otelcol-contrib/config.yml:ro
+    ports:
+      - '4318:4318'
+    networks:
+      - sentinel-net
+
+  prometheus:
+    image: prom/prometheus:v3.2.1
+    container_name: sentinel-prometheus
+    profiles: ['observability']
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./prometheus/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - prometheus_data:/prometheus
+    ports:
+      - '9090:9090'
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
+    networks:
+      - sentinel-net
+
+  grafana:
+    image: grafana/grafana:11.5.2
+    container_name: sentinel-grafana
+    profiles: ['observability']
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
+    volumes:
+      - ./grafana/datasources:/etc/grafana/provisioning/datasources:ro
+      - ./grafana/dashboards/dashboards.yml:/etc/grafana/provisioning/dashboards/dashboards.yml:ro
+      - ./grafana/dashboards/sentinelvision-overview.json:/var/lib/grafana/dashboards/sentinelvision-overview.json:ro
+      - grafana_data:/var/lib/grafana
+    ports:
+      - '3002:3000'
+    depends_on:
+      - prometheus
     networks:
       - sentinel-net

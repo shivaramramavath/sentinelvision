@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: SentinelVision
+    orgId: 1
+    folder: SentinelVision
+    type: file
+    disableDeletion: true
+    editable: false
+    options:
+      path: /var/lib/grafana/dashboards

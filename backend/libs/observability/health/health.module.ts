@@ -3,6 +3,8 @@ import { TerminusModule } from '@nestjs/terminus';
 import { VectorModule } from '../../infrastructure/external/vector/vector.module.js';
 import { KafkaAdminService } from '../../infrastructure/messaging/kafka/kafka-admin.service.js';
 import { StorageModule } from '../../infrastructure/storage/storage.module.js';
+import { PrometheusMetricsRegistry } from '../../common/observability/metrics.js';
+import { MetricsController } from '../metrics/metrics.controller.js';
 import { HealthController } from './health.controller.js';
 import { CloudinaryHealthProbe } from './probes/cloudinary.probe.js';
 import { HEALTH_PROBES } from './probes/health-probe.interface.js';
@@ -13,8 +15,9 @@ import { RedisHealthProbe } from './probes/redis.probe.js';
 
 @Module({
   imports: [TerminusModule, VectorModule, StorageModule],
-  controllers: [HealthController],
+  controllers: [HealthController, MetricsController],
   providers: [
+    PrometheusMetricsRegistry,
     KafkaAdminService,
     MongoHealthProbe,
     RedisHealthProbe,

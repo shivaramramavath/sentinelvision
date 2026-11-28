@@ -7,6 +7,7 @@ from fastapi import FastAPI
 
 from src.api.middleware.request_id import RequestIdMiddleware
 from src.api.routes.health import router as health_router
+from src.api.routes.metrics import router as metrics_router
 from src.api.routes.models import router as models_router
 from src.config.settings import get_settings
 from src.core.exceptions.errors import register_exception_handlers
@@ -35,6 +36,7 @@ def create_app() -> FastAPI:
     app.add_middleware(RequestIdMiddleware)
     register_exception_handlers(app)
     app.include_router(health_router)
+    app.include_router(metrics_router)
     app.include_router(models_router)
     init_otel(app)
     return app

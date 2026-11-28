@@ -72,6 +72,9 @@ export const EnvSchema = z.object({
     .string()
     .min(1)
     .default('BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc='),
+
+  MEDIAMTX_API_URL: z.string().url().default('http://mediamtx:9997'),
+  MEDIAMTX_RTSP_INTERNAL_URL: z.string().url().default('rtsp://127.0.0.1:8554'),
 });
 
 export type AppConfig = z.infer<typeof EnvSchema>;

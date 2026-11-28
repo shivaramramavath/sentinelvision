@@ -1,0 +1,37 @@
+###############################################
+# SentinelVision MediaMTX Configuration
+# Control API (:9997) is internal-network only.
+###############################################
+
+logLevel: info
+logDestinations: [stdout]
+
+api: yes
+apiAddress: :9997
+
+metrics: no
+pprof: no
+
+rtsp: yes
+rtspAddress: :8554
+rtspTransports: [tcp, udp]
+
+rtmp: no
+hls: no
+srt: no
+
+webrtc: yes
+webrtcAddress: :8889
+webrtcLocalUDPAddress: :8189
+webrtcAllowOrigin: '*'
+# Set webrtcAdditionalHosts via MTX_WEBRTCADDITIONALHOSTS when deployed behind NAT/public IP.
+webrtcAdditionalHosts: []
+
+pathDefaults:
+  record: no
+
+authMethod: http
+authHTTPAddress: http://host.docker.internal:4000/api/v1/internal/mediamtx/auth
+authHTTPExclude: []
+
+paths: {}

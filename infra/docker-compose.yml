@@ -146,3 +146,25 @@ services:
       - mlflow_data:/mlflow
     networks:
       - sentinel-net
+
+  mediamtx:
+    image: bluenviron/mediamtx:1.12.2-ffmpeg
+    container_name: sentinel-mediamtx
+    ports:
+      - '8554:8554'
+      - '8889:8889'
+      - '8189:8189/udp'
+    expose:
+      - '9997'
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
+    volumes:
+      - ./mediamtx/mediamtx.yml:/mediamtx.yml:ro
+    networks:
+      - sentinel-net
+    healthcheck:
+      test: ['CMD', 'wget', '-q', '-O', '/dev/null', 'http://127.0.0.1:9997/v3/paths/list']
+      interval: 10s
+      timeout: 3s
+      retries: 6
+      start_period: 5s

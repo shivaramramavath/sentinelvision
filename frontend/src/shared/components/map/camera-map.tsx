@@ -1,15 +1,20 @@
 'use client';
 
-import 'maplibre-gl/dist/maplibre-gl.css';
-import { Map as MapLibreMap, type MapMouseEvent, Marker, NavigationControl } from 'maplibre-gl';
+import type { MapMouseEvent } from 'maplibre-gl';
 import { useTheme } from 'next-themes';
 import { useEffect, useRef } from 'react';
 import type { MapCamera } from '@/features/cameras/types/camera.types';
+import {
+  Map as MapCn,
+  MapControls,
+  MapMarker,
+  MarkerContent,
+  useMap,
+} from '@/shared/components/ui/map';
 import { cn } from '@/shared/utils/cn';
 import type { BaseMapLayer } from './base-map-layer';
 import { FovLayer } from './fov-layer';
 import { MapLegend } from './map-legend';
-import { getGrayscaleMapStyle } from './map-styles';
 import { MarkerLayer } from './marker-layer';
 
 export interface CameraMapProps {
@@ -24,6 +29,86 @@ export interface CameraMapProps {
   className?: string;
 }
 
+function CameraMapLayers({
+  cameras,
+  previewCamera,
+  placementMode,
+  extraLayers,
+  onMapClick,
+  onSelectCamera,
+}: {
+  cameras: MapCamera[];
+  previewCamera?: MapCamera | null;
+  placementMode: boolean;
+  extraLayers: BaseMapLayer[];
+  onMapClick?: (coords: { lat: number; lng: number }) => void;
+  onSelectCamera?: (camera: MapCamera) => void;
+}) {
+  const { map, isLoaded } = useMap();
+  const fovLayerRef = useRef<FovLayer>(new FovLayer());
+  const markerLayerRef = useRef<MarkerLayer>(new MarkerLayer());
+
+  const onMapClickRef = useRef(onMapClick);
+  onMapClickRef.current = onMapClick;
+
+  useEffect(() => {
+    markerLayerRef.current.setOnSelect((cam) => onSelectCamera?.(cam));
+  }, [onSelectCamera]);
+
+  useEffect(() => {
+    if (!map || !isLoaded) return;
+
+    const fovLayer = fovLayerRef.current;
+    const markerLayer = markerLayerRef.current;
+
+    const attachAll = () => {
+      fovLayer.attach(map);
+      markerLayer.attach(map);
+      extraLayers.forEach((layer) => layer.attach(map));
+
+      const combined = previewCamera ? [...cameras, previewCamera] : cameras;
+      fovLayer.setData(combined);
+      markerLayer.setData(cameras);
+    };
+
+    attachAll();
+    map.on('style.load', attachAll);
+
+    return () => {
+      map.off('style.load', attachAll);
+      fovLayer.detach();
+      markerLayer.detach();
+      extraLayers.forEach((layer) => layer.detach());
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [map, isLoaded, extraLayers]);
+
+  useEffect(() => {
+    if (!map || !isLoaded) return;
+    const combined = previewCamera ? [...cameras, previewCamera] : cameras;
+    fovLayerRef.current.setData(combined);
+    markerLayerRef.current.setData(cameras);
+  }, [map, isLoaded, cameras, previewCamera]);
+
+  useEffect(() => {
+    if (!map) return;
+    const handleClick = (e: MapMouseEvent) => {
+      onMapClickRef.current?.({ lat: e.lngLat.lat, lng: e.lngLat.lng });
+    };
+    map.on('click', handleClick);
+    return () => {
+      map.off('click', handleClick);
+    };
+  }, [map]);
+
+  useEffect(() => {
+    if (!map) return;
+    map.getCanvas().style.cursor = placementMode ? 'crosshair' : '';
+  }, [map, placementMode]);
+
+  return null;
+}
+
 export function CameraMap({
   cameras,
   previewCamera,
@@ -35,110 +120,49 @@ export function CameraMap({
   onSelectCamera,
   className,
 }: CameraMapProps) {
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const mapRef = useRef<MapLibreMap | null>(null);
-  const fovLayerRef = useRef<FovLayer>(new FovLayer());
-  const markerLayerRef = useRef<MarkerLayer>(new MarkerLayer());
-  const dragMarkerRef = useRef<Marker | null>(null);
   const { resolvedTheme } = useTheme();
-  const isDark = resolvedTheme === 'dark';
-
-  const onMapClickRef = useRef(onMapClick);
-  onMapClickRef.current = onMapClick;
-  const onDragCoordRef = useRef(onDragCoord);
-  onDragCoordRef.current = onDragCoord;
-
-  useEffect(() => {
-    markerLayerRef.current.setOnSelect((cam) => onSelectCamera?.(cam));
-  }, [onSelectCamera]);
-
-  useEffect(() => {
-    const el = containerRef.current;
-    if (!el) return;
-
-    const first = cameras[0];
-    const map = new MapLibreMap({
-      container: el,
-      style: getGrayscaleMapStyle(isDark),
-      center: first ? [first.lng, first.lat] : [77.5946, 12.9716],
-      zoom: first ? 14 : 12,
-    });
-
-    map.addControl(new NavigationControl(), 'bottom-right');
-
-    const attachAll = (): void => {
-      fovLayerRef.current.attach(map);
-      markerLayerRef.current.attach(map);
-      extraLayers.forEach((layer) => layer.attach(map));
-    };
-
-    map.on('load', attachAll);
-    map.on('style.load', attachAll);
-    map.on('click', (e: MapMouseEvent) => {
-      onMapClickRef.current?.({ lat: e.lngLat.lat, lng: e.lngLat.lng });
-    });
-
-    mapRef.current = map;
-
-    return () => {
-      dragMarkerRef.current?.remove();
-      dragMarkerRef.current = null;
-      fovLayerRef.current.detach();
-      markerLayerRef.current.detach();
-      extraLayers.forEach((layer) => layer.detach());
-      map.remove();
-      mapRef.current = null;
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  useEffect(() => {
-    if (!mapRef.current) return;
-    mapRef.current.setStyle(getGrayscaleMapStyle(isDark));
-  }, [isDark]);
-
-  useEffect(() => {
-    const combined = previewCamera ? [...cameras, previewCamera] : cameras;
-    fovLayerRef.current.setData(combined);
-    markerLayerRef.current.setData(cameras);
-  }, [cameras, previewCamera]);
-
-  useEffect(() => {
-    const map = mapRef.current;
-    if (!map) return;
-
-    if (!draggableCoord) {
-      dragMarkerRef.current?.remove();
-      dragMarkerRef.current = null;
-      return;
-    }
-
-    if (!dragMarkerRef.current) {
-      const marker = new Marker({ draggable: true, color: '#ef4444' })
-        .setLngLat([draggableCoord.lng, draggableCoord.lat])
-        .addTo(map);
-      marker.on('dragend', () => {
-        const pos = marker.getLngLat();
-        onDragCoordRef.current?.({ lat: pos.lat, lng: pos.lng });
-      });
-      dragMarkerRef.current = marker;
-    } else {
-      dragMarkerRef.current.setLngLat([draggableCoord.lng, draggableCoord.lat]);
-    }
-  }, [draggableCoord]);
+  const theme = resolvedTheme === 'dark' ? 'dark' : 'light';
+  const first = cameras[0];
 
   return (
     <div
+      data-testid="camera-map-canvas"
       className={cn(
-        'relative min-h-[480px] w-full overflow-hidden rounded-lg border border-border',
+        'relative h-[480px] min-h-[480px] w-full overflow-hidden rounded-lg border border-border',
+        placementMode && 'cursor-crosshair',
         className,
       )}
     >
-      <div
-        ref={containerRef}
-        data-testid="camera-map-canvas"
-        className={cn('h-full min-h-[480px] w-full', placementMode && 'cursor-crosshair')}
-      />
+      <MapCn
+        theme={theme}
+        center={first ? [first.lng, first.lat] : [77.5946, 12.9716]}
+        zoom={first ? 14 : 12}
+      >
+        <MapControls position="bottom-right" showZoom showCompass />
+
+        <CameraMapLayers
+          cameras={cameras}
+          previewCamera={previewCamera}
+          placementMode={placementMode}
+          extraLayers={extraLayers}
+          onMapClick={onMapClick}
+          onSelectCamera={onSelectCamera}
+        />
+
+        {draggableCoord && (
+          <MapMarker
+            longitude={draggableCoord.lng}
+            latitude={draggableCoord.lat}
+            draggable
+            onDragEnd={({ lng, lat }) => onDragCoord?.({ lat, lng })}
+          >
+            <MarkerContent>
+              <div className="h-4 w-4 rounded-full border-2 border-white bg-rose-500 shadow-md" />
+            </MarkerContent>
+          </MapMarker>
+        )}
+      </MapCn>
+
       <div className="pointer-events-none absolute bottom-3 left-3 z-10">
         <MapLegend />
       </div>

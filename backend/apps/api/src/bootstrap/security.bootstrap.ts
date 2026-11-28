@@ -1,4 +1,5 @@
 import type { INestApplication } from '@nestjs/common';
+import cookieParser from 'cookie-parser';
 import helmet from 'helmet';
 import type { AppConfig } from '../../../../libs/configuration/env.schema.js';
 
@@ -7,6 +8,7 @@ export function configureSecurity(
   config: AppConfig,
 ): void {
   app.use(helmet());
+  app.use(cookieParser());
 
   const allowlist = new Set(
     config.CORS_ORIGINS.split(',')

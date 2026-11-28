@@ -52,3 +52,31 @@ export class AuthActionResponseDto {
   @ApiProperty()
   message!: string;
 }
+
+export class LoginDto {
+  @ApiProperty({ example: 'alice@example.com' })
+  @IsEmail()
+  email!: string;
+
+  @ApiProperty()
+  @IsString()
+  password!: string;
+}
+
+export class LoginResponseDto {
+  @ApiProperty()
+  accessToken!: string;
+
+  @ApiProperty()
+  expiresIn!: number;
+
+  @ApiProperty()
+  user!: {
+    id: string;
+    email: string;
+    name: string;
+    role: string;
+    status: string;
+    emailVerified: boolean;
+  };
+}

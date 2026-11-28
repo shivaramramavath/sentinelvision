@@ -19,6 +19,7 @@ import { RbacModule } from '../../../modules/rbac/rbac.module.js';
 import { RealtimeModule } from '../../../modules/realtime/realtime.module.js';
 import { StreamModule } from '../../../modules/stream/stream.module.js';
 import { TimeModule } from '../../../modules/time/time.module.js';
+import { TopologyModule } from '../../../modules/topology/topology.module.js';
 import { UsersModule } from '../../../modules/users/users.module.js';
 import { RequestIdMiddleware } from '../../../libs/common/middleware/request-id.middleware.js';
 import { TimeService } from '../../../libs/common/time/time.service.js';
@@ -55,6 +56,7 @@ import { LoggingModule } from '../../../libs/observability/logging/logging.modul
     RealtimeModule,
     StreamModule,
     TimeModule,
+    TopologyModule,
   ],
   providers: [
     TimeService,

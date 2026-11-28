@@ -21,6 +21,11 @@ import {
   type CameraRtspRevealed,
   type CameraUpdated,
 } from '../../../../cameras/domain/events/camera.events.js';
+import {
+  TOPOLOGY_EVENTS,
+  type TopologyEdgeDeleted,
+  type TopologyEdgeUpserted,
+} from '../../../../topology/domain/events/topology.events.js';
 import { AUDIT_WRITER } from '../../../audit.tokens.js';
 import { AuditEventType } from '../../../domain/enums/audit-event-type.enum.js';
 import type { IAuditWriter } from '../../../domain/interfaces/audit-entry-repository.interface.js';
@@ -205,6 +210,35 @@ export class AuditListener {
         offsetMs: event.offsetMs,
         reason: event.reason,
       },
+      ts: event.occurredAt,
+    });
+  }
+
+  @OnEvent(TOPOLOGY_EVENTS.EdgeUpserted)
+  async onTopologyEdgeUpserted(event: TopologyEdgeUpserted): Promise<void> {
+    await this.auditWriter.record({
+      type: AuditEventType.TopologyEdgeUpserted,
+      actorId: event.actorId,
+      subjectType: 'topology_edge',
+      subjectId: event.edgeId,
+      payload: {
+        fromCamera: event.fromCamera,
+        toCamera: event.toCamera,
+        minTravelSec: event.minTravelSec,
+        maxTravelSec: event.maxTravelSec,
+      },
+      ts: event.occurredAt,
+    });
+  }
+
+  @OnEvent(TOPOLOGY_EVENTS.EdgeDeleted)
+  async onTopologyEdgeDeleted(event: TopologyEdgeDeleted): Promise<void> {
+    await this.auditWriter.record({
+      type: AuditEventType.TopologyEdgeDeleted,
+      actorId: event.actorId,
+      subjectType: 'topology_edge',
+      subjectId: event.edgeId,
+      payload: {},
       ts: event.occurredAt,
     });
   }

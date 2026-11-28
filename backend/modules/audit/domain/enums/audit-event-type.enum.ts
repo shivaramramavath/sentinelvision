@@ -24,4 +24,6 @@ export enum AuditEventType {
   DeviceRevoked = 'device.revoked',
   CaseStatusChanged = 'case.status.changed',
   EvidenceAccessed = 'evidence.accessed',
+  TopologyEdgeUpserted = 'topology.edge.upserted',
+  TopologyEdgeDeleted = 'topology.edge.deleted',
 }

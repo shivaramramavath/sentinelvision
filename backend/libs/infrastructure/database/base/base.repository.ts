@@ -37,16 +37,12 @@ export abstract class BaseRepository<
     ctx?: TxSessionContext,
   ): Promise<T> {
     const session = this.getSession(ctx);
-    const docs = await this.model.create(
-      [
-        {
-          ...this.mapper.toPersistence(data as T),
-          deletedAt: null,
-        },
-      ],
-      session ? { session } : undefined,
-    );
-    return this.mapper.toDomain(docs[0].toObject() as TDoc);
+    const doc = new this.model({
+      ...this.mapper.toPersistence(data as T),
+      deletedAt: null,
+    });
+    const saved = await doc.save(session ? { session } : undefined);
+    return this.mapper.toDomain(saved.toObject() as TDoc);
   }
 
   async findById(id: string, ctx?: TxSessionContext): Promise<T | null> {

@@ -1,8 +1,9 @@
 import { Module } from '@nestjs/common';
 import { ConfigurationModule } from '../../../libs/configuration/configuration.module.js';
 import { DatabaseModule } from '../../../libs/infrastructure/database/database.module.js';
+import { RedisModule } from '../../../libs/infrastructure/redis/redis.module.js';
 
 @Module({
-  imports: [ConfigurationModule, DatabaseModule],
+  imports: [ConfigurationModule, DatabaseModule, RedisModule],
 })
 export class WorkerModule {}

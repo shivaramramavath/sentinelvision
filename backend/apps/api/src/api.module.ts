@@ -7,6 +7,7 @@ import { RequestIdMiddleware } from '../../../libs/common/middleware/request-id.
 import { TimeService } from '../../../libs/common/time/time.service.js';
 import { ConfigurationModule } from '../../../libs/configuration/configuration.module.js';
 import { DatabaseModule } from '../../../libs/infrastructure/database/database.module.js';
+import { RedisModule } from '../../../libs/infrastructure/redis/redis.module.js';
 import { VectorModule } from '../../../libs/infrastructure/external/vector/vector.module.js';
 import { StorageModule } from '../../../libs/infrastructure/storage/storage.module.js';
 import { ConnectionsStatusService } from '../../../libs/observability/health/connections-status.service.js';
@@ -18,6 +19,7 @@ import { LoggingModule } from '../../../libs/observability/logging/logging.modul
     ConfigurationModule,
     LoggingModule,
     DatabaseModule,
+    RedisModule,
     VectorModule,
     StorageModule,
     ObservabilityHealthModule,

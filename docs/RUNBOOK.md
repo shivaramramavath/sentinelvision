@@ -2,7 +2,10 @@
 
 ## Start and stop
 ```
-pnpm infra:up      pnpm infra:topics      pnpm infra:down
+pnpm infra:up      # Start local Redis and Kafka containers and wait for healthy
+pnpm infra:topics  # Idempotently provision all Kafka topics and DLQs
+pnpm infra:down    # Stop local Redis and Kafka containers (preserves volumes)
+pnpm infra:reset   # Stop containers and wipe volumes (requires typing "RESET")
 pnpm --filter backend migrate:up
 # Phase 01 individual app start commands:
 pnpm --filter frontend dev                  # http://localhost:3000

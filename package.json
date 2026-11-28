@@ -17,6 +17,10 @@
     "test:ml": "node scripts/run-ml.mjs pytest tests",
     "build": "pnpm -r build",
     "dev": "pnpm -r --parallel dev",
+    "infra:up": "docker compose -f infra/docker-compose.yml up -d --wait",
+    "infra:down": "docker compose -f infra/docker-compose.yml down",
+    "infra:topics": "node scripts/infra-topics.mjs",
+    "infra:reset": "node scripts/infra-reset.mjs",
     "prepare": "husky"
   },
   "lint-staged": {

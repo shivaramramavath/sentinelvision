@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "new-segment": "node scripts/new-segment.ts"
+    "new-segment": "node scripts/new-segment.ts",
+    "contracts:gen": "openapi-typescript ../contracts/openapi.json -o src/infrastructure/api/generated/schema.d.ts && prettier --write src/infrastructure/api/generated/schema.d.ts"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.108.4",
@@ -41,6 +42,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "jsdom": "^26.0.0",
+    "openapi-typescript": "^7.13.0",
     "tailwindcss": "4.3.3",
     "typescript": "^5",
     "vitest": "^3.1.1"

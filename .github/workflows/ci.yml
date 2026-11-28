@@ -183,3 +183,25 @@ jobs:
           pnpm --filter backend migrate:drift
           pnpm --filter backend migrate:down
           pnpm --filter backend migrate:status
+
+  contracts:
+    name: API & Event Contracts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Check OpenAPI & generated client drift
+        run: |
+          pnpm contracts:export
+          pnpm contracts:gen
+          git diff --exit-code contracts/openapi.json frontend/src/infrastructure/api/generated/schema.d.ts

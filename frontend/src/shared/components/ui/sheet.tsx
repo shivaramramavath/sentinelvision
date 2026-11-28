@@ -57,3 +57,24 @@ export function SheetTitle({
 }: React.ComponentPropsWithoutRef<typeof SheetPrimitive.Title>) {
   return <SheetPrimitive.Title className={cn('text-base font-semibold', className)} {...props} />;
 }
+
+export function SheetDescription({
+  className,
+  ...props
+}: React.ComponentPropsWithoutRef<typeof SheetPrimitive.Description>) {
+  return (
+    <SheetPrimitive.Description
+      className={cn('text-sm text-muted-foreground', className)}
+      {...props}
+    />
+  );
+}
+
+export function SheetFooter({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
+  return (
+    <div
+      className={cn('flex flex-col-reverse gap-2 sm:flex-row sm:justify-end', className)}
+      {...props}
+    />
+  );
+}

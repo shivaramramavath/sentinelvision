@@ -54,6 +54,15 @@ export const EnvSchema = z.object({
   JWT_ISSUER: z.string().min(1).default('sentinel-vision-ai'),
   REFRESH_TTL_SEC: z.coerce.number().int().positive().default(604800),
   COOKIE_DOMAIN: z.string().optional(),
+
+  OAUTH_REDIRECT_BASE: z
+    .string()
+    .url()
+    .default('http://localhost:4000/api/v1/auth'),
+  GOOGLE_CLIENT_ID: z.string().optional(),
+  GOOGLE_CLIENT_SECRET: z.string().optional(),
+  GITHUB_CLIENT_ID: z.string().optional(),
+  GITHUB_CLIENT_SECRET: z.string().optional(),
 });
 
 export type AppConfig = z.infer<typeof EnvSchema>;

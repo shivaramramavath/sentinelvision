@@ -1,6 +1,17 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { CameraStatus, CameraType } from '../../domain/enums/camera.enums.js';
 
+export class CameraStreamPathsDto {
+  @ApiProperty()
+  ingest!: string;
+
+  @ApiProperty()
+  preview!: string;
+
+  @ApiProperty()
+  ai!: string;
+}
+
 export class CameraDto {
   @ApiProperty()
   id!: string;
@@ -31,6 +42,9 @@ export class CameraDto {
 
   @ApiProperty({ enum: CameraStatus })
   status!: CameraStatus;
+
+  @ApiPropertyOptional({ type: CameraStreamPathsDto })
+  streamPaths?: CameraStreamPathsDto;
 
   @ApiProperty()
   clockOffsetMs!: number;

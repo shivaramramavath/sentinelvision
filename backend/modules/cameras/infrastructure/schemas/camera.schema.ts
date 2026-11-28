@@ -46,6 +46,20 @@ export class Camera {
   @Prop({ type: String })
   deviceId?: string;
 
+  @Prop({
+    type: {
+      ingest: { type: String, required: true },
+      preview: { type: String, required: true },
+      ai: { type: String, required: true },
+    },
+    _id: false,
+  })
+  streamPaths?: {
+    ingest: string;
+    preview: string;
+    ai: string;
+  };
+
   @Prop({ type: Number, default: 0 })
   clockOffsetMs!: number;
 

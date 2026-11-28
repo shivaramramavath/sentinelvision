@@ -1,6 +1,12 @@
 import { BaseEntity } from '../../../../libs/core/domain/entities/base.entity.js';
 import type { CameraStatus, CameraType } from '../enums/camera.enums.js';
 
+export interface CameraStreamPaths {
+  ingest: string;
+  preview: string;
+  ai: string;
+}
+
 export interface CameraProps {
   id: string;
   type: CameraType;
@@ -13,6 +19,7 @@ export interface CameraProps {
   rangeM: number;
   rtspUrlEncrypted?: string;
   deviceId?: string;
+  streamPaths?: CameraStreamPaths;
   clockOffsetMs: number;
   status: CameraStatus;
   lastHeartbeatAt?: Date;
@@ -33,6 +40,7 @@ export class CameraEntity extends BaseEntity {
   rangeM: number;
   rtspUrlEncrypted?: string;
   deviceId?: string;
+  streamPaths?: CameraStreamPaths;
   clockOffsetMs: number;
   status: CameraStatus;
   lastHeartbeatAt?: Date;
@@ -56,6 +64,7 @@ export class CameraEntity extends BaseEntity {
     this.rangeM = props.rangeM;
     this.rtspUrlEncrypted = props.rtspUrlEncrypted;
     this.deviceId = props.deviceId;
+    this.streamPaths = props.streamPaths;
     this.clockOffsetMs = props.clockOffsetMs;
     this.status = props.status;
     this.lastHeartbeatAt = props.lastHeartbeatAt;

@@ -27,6 +27,9 @@ export class CameraMapper extends BaseMapper<
       fovDeg: entity.fovDeg,
       rangeM: entity.rangeM,
       status: entity.status,
+      ...(entity.streamPaths !== undefined
+        ? { streamPaths: entity.streamPaths }
+        : {}),
       clockOffsetMs: entity.clockOffsetMs,
       ...(entity.deviceId !== undefined ? { deviceId: entity.deviceId } : {}),
       ...(entity.lastHeartbeatAt
@@ -74,6 +77,7 @@ export class CameraMapper extends BaseMapper<
       out.rtspUrlEncrypted = entity.rtspUrlEncrypted;
     }
     if (entity.deviceId !== undefined) out.deviceId = entity.deviceId;
+    if (entity.streamPaths !== undefined) out.streamPaths = entity.streamPaths;
     if (entity.clockOffsetMs !== undefined) {
       out.clockOffsetMs = entity.clockOffsetMs;
     }
@@ -102,6 +106,7 @@ export class CameraMapper extends BaseMapper<
       rangeM: doc.rangeM,
       rtspUrlEncrypted: doc.rtspUrlEncrypted,
       deviceId: doc.deviceId,
+      streamPaths: doc.streamPaths,
       clockOffsetMs: doc.clockOffsetMs ?? 0,
       status: doc.status,
       lastHeartbeatAt: doc.lastHeartbeatAt,

@@ -4,6 +4,10 @@ import { CaseEntity } from '../../domain/entities/case.entity.js';
 import type { CaseDocument } from '../../infrastructure/schemas/case.schema.js';
 import type { CaseDto } from '../dto/case.dto.js';
 
+function toIso(value: Date | string): string {
+  return value instanceof Date ? value.toISOString() : String(value);
+}
+
 @Injectable()
 export class CaseMapper extends BaseMapper<CaseEntity, CaseDocument, CaseDto> {
   toDto(entity: CaseEntity, includeReporter = false): CaseDto {
@@ -25,7 +29,7 @@ export class CaseMapper extends BaseMapper<CaseEntity, CaseDocument, CaseDto> {
               placeText: entity.lastSeen.placeText,
               lat: entity.lastSeen.lat,
               lng: entity.lastSeen.lng,
-              time: entity.lastSeen.time.toISOString(),
+              time: toIso(entity.lastSeen.time),
             },
           }
         : {}),
@@ -35,19 +39,17 @@ export class CaseMapper extends BaseMapper<CaseEntity, CaseDocument, CaseDto> {
       status: entity.status,
       priority: entity.priority,
       createdBy: entity.createdBy,
-      ...(entity.activatedAt
-        ? { activatedAt: entity.activatedAt.toISOString() }
-        : {}),
+      ...(entity.activatedAt ? { activatedAt: toIso(entity.activatedAt) } : {}),
       ...(entity.closedBy !== undefined ? { closedBy: entity.closedBy } : {}),
-      ...(entity.closedAt ? { closedAt: entity.closedAt.toISOString() } : {}),
+      ...(entity.closedAt ? { closedAt: toIso(entity.closedAt) } : {}),
       ...(entity.closeReason !== undefined
         ? { closeReason: entity.closeReason }
         : {}),
       autoVerify: entity.autoVerify,
       allowTraining: entity.allowTraining,
       legalHold: entity.legalHold,
-      createdAt: entity.createdAt.toISOString(),
-      updatedAt: entity.updatedAt.toISOString(),
+      createdAt: toIso(entity.createdAt),
+      updatedAt: toIso(entity.updatedAt),
     };
   }
 

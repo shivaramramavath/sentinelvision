@@ -22,6 +22,16 @@ import {
   type CameraUpdated,
 } from '../../../../cameras/domain/events/camera.events.js';
 import {
+  CASE_EVENTS,
+  type CaseActivated,
+  type CaseClosed,
+  type CaseCreated,
+  type CaseDeleted,
+  type CaseReporterViewed,
+  type CaseStatusChanged,
+  type CaseUpdated,
+} from '../../../../cases/domain/events/case.events.js';
+import {
   TOPOLOGY_EVENTS,
   type TopologyEdgeDeleted,
   type TopologyEdgeUpserted,
@@ -238,6 +248,97 @@ export class AuditListener {
       actorId: event.actorId,
       subjectType: 'topology_edge',
       subjectId: event.edgeId,
+      payload: {},
+      ts: event.occurredAt,
+    });
+  }
+
+  @OnEvent(CASE_EVENTS.Created)
+  async onCaseCreated(event: CaseCreated): Promise<void> {
+    await this.auditWriter.record({
+      type: AuditEventType.CaseCreated,
+      actorId: event.actorId,
+      subjectType: 'case',
+      subjectId: event.caseId,
+      payload: {
+        caseNumber: event.caseNumber,
+        priority: event.priority,
+      },
+      ts: event.occurredAt,
+    });
+  }
+
+  @OnEvent(CASE_EVENTS.Updated)
+  async onCaseUpdated(event: CaseUpdated): Promise<void> {
+    await this.auditWriter.record({
+      type: AuditEventType.CaseUpdated,
+      actorId: event.actorId,
+      subjectType: 'case',
+      subjectId: event.caseId,
+      payload: {},
+      ts: event.occurredAt,
+    });
+  }
+
+  @OnEvent(CASE_EVENTS.Activated)
+  async onCaseActivated(event: CaseActivated): Promise<void> {
+    await this.auditWriter.record({
+      type: AuditEventType.CaseActivated,
+      actorId: event.actorId,
+      subjectType: 'case',
+      subjectId: event.caseId,
+      payload: {},
+      ts: event.occurredAt,
+    });
+  }
+
+  @OnEvent(CASE_EVENTS.StatusChanged)
+  async onCaseStatusChanged(event: CaseStatusChanged): Promise<void> {
+    await this.auditWriter.record({
+      type: AuditEventType.CaseStatusChanged,
+      actorId: event.actorId,
+      subjectType: 'case',
+      subjectId: event.caseId,
+      payload: {
+        from: event.from,
+        to: event.to,
+        reason: event.reason,
+      },
+      ts: event.occurredAt,
+    });
+  }
+
+  @OnEvent(CASE_EVENTS.Closed)
+  async onCaseClosed(event: CaseClosed): Promise<void> {
+    await this.auditWriter.record({
+      type: AuditEventType.CaseClosed,
+      actorId: event.actorId,
+      subjectType: 'case',
+      subjectId: event.caseId,
+      payload: { reason: event.reason },
+      ts: event.occurredAt,
+    });
+  }
+
+  @OnEvent(CASE_EVENTS.Deleted)
+  async onCaseDeleted(event: CaseDeleted): Promise<void> {
+    await this.auditWriter.record({
+      type: AuditEventType.CaseDeleted,
+      actorId: event.actorId,
+      subjectType: 'case',
+      subjectId: event.caseId,
+      payload: {},
+      ts: event.occurredAt,
+    });
+  }
+
+  @OnEvent(CASE_EVENTS.ReporterViewed)
+  async onCaseReporterViewed(event: CaseReporterViewed): Promise<void> {
+    await this.auditWriter.record({
+      type: AuditEventType.CaseReporterViewed,
+      actorId: event.actorId,
+      subjectType: 'case',
+      subjectId: event.caseId,
       payload: {},
       ts: event.occurredAt,
     });

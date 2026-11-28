@@ -26,6 +26,7 @@ import {
   CaseRepository,
   MongoReferenceReadinessChecker,
 } from './infrastructure/repositories/case.repository.js';
+import { CasesSocketListener } from './infrastructure/websocket/cases-socket.listener.js';
 import { Case, CaseSchema } from './infrastructure/schemas/case.schema.js';
 import {
   Counter,
@@ -55,6 +56,7 @@ import { CasesController } from './presentation/controllers/cases.controller.js'
     CaseStateMachine,
     CasesService,
     CasesCacheListener,
+    CasesSocketListener,
     CreateCaseUseCase,
     UpdateCaseUseCase,
     GetCaseUseCase,

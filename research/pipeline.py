@@ -72,5 +72,27 @@ def main(argv: list[str]) -> int:
     return 0
 
 
+def log_spike_run(
+    tracker: object,
+    run_name: str,
+    tags: dict[str, str],
+    params: dict[str, object],
+    metrics: dict[str, float],
+    artifact_path: Path | None = None,
+) -> str:
+    """Log a Phase 11 spike run to any IExperimentTracker-compatible adapter."""
+    run_id = tracker.start_run(run_name, tags)  # type: ignore[attr-defined]
+    try:
+        tracker.log_params(params)  # type: ignore[attr-defined]
+        tracker.log_metrics(metrics)  # type: ignore[attr-defined]
+        if artifact_path is not None and artifact_path.is_file():
+            tracker.log_artifact(artifact_path)  # type: ignore[attr-defined]
+        tracker.end_run("FINISHED")  # type: ignore[attr-defined]
+    except Exception:
+        tracker.end_run("FAILED")  # type: ignore[attr-defined]
+        raise
+    return str(run_id)
+
+
 if __name__ == "__main__":
     raise SystemExit(main(sys.argv))

@@ -1,0 +1,3 @@
+export const CAMERA_REPOSITORY = Symbol('CAMERA_REPOSITORY');
+export const SECRET_BOX = Symbol('SECRET_BOX');
+export const CAMERA_INGEST_FACTORY = Symbol('CAMERA_INGEST_FACTORY');

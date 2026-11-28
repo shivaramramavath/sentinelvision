@@ -4,6 +4,10 @@ One entry per phase, newest first. Format: Added, Changed, Removed, Docs updated
 
 ## Unreleased
 
+### Phase 26: Mobile resilience (2026-11-28)
+- Added: PWA shell (`public/manifest.webmanifest`, `public/icons/icon.svg`, static-only `public/sw.js` excluding `/api/`, `/whip`, `/whep`, and `Authorization` headers, `InstallPrompt`), `WhipClient.restartIce` + `applyQuality`, `usePublisher` online/offline + ICE restart + exponential backoff reconnect, `IQualityPolicy` / `LadderQualityPolicy` + `useNetworkQuality` (2s `getStats()`, 3-sample step-down, 20s clean step-up, `localStorage` Data Saver toggle), `useWakeLock` + background warning, `useBattery` (<15% low-battery chip), `ConnectionBanner`, `quality-policy.test.ts`, and `mobile-resilience.spec.ts`.
+- Docs updated: `RUNBOOK.md`, `PROGRESS.md`, `CHANGELOG.md`.
+
 ### Phase 25: Mobile WebRTC publishing (2026-11-28)
 - Added: `IPublishTokenService` / `PublishTokenService` (300s JWT `{ sub, deviceId, camId, scope: 'publish', path }` signed with `STREAM_PUBLISH_SECRET`), `IssuePublishTokenUseCase`, `POST /devices/:id/publish-token` (`@Audience('mobile')`, `stream:publish`), `AuthorizeStreamAccessUseCase` validating `publish` on `cam_{id}` with path-bound JWT and active approved device check, `UpdateMobileCameraLocationUseCase` + `PATCH /cameras/:id/location` (owner-only mobile camera location update + `CameraRepository.update` GeoJSON mapping), `IStreamServer.kickPublisher` + `StreamProvisioningListener.onDeviceRevoked` (`devices.revoked`), frontend `IWhipClient` / `WhipClient`, `usePublisher` (60%-lifetime token renewal, geolocation sync, `device.updated` revoke handling), `MobileStreamView` + `CameraPreview` + `StreamStatus` + `StreamControls` on `/mobile/stream`, and `backend/test/e2e/mobile-publish.e2e-spec.ts`.
 - Docs updated: `PROGRESS.md`, `CHANGELOG.md`.

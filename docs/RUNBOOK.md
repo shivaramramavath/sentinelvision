@@ -63,3 +63,4 @@ API `GET /api/v1/health` (liveness) and `GET /api/v1/health/ready` (Mongo, Redis
   docker exec sentinel-mediamtx wget -q -O - http://127.0.0.1:9997/v3/paths/list
   ```
 - Note: `authMethod: http` delegates every `publish`/`read`/`playback`/`api`/`metrics` request to `POST /api/v1/internal/mediamtx/auth` (deny-by-default `401` in Phase 23; camera/stream auth rules added in Phases 24–25).
+- Mobile operator tips: Install the PWA from `/mobile/stream` for standalone full-screen streaming, keep the screen active while streaming (screen wake lock is requested automatically), and enable **Data saver** in stream settings on weak cellular links.

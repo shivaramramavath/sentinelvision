@@ -1,6 +1,7 @@
 import { Test } from '@nestjs/testing';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { ConfigurationModule } from '../../libs/configuration/configuration.module.js';
+import { DatabaseModule } from '../../libs/infrastructure/database/database.module.js';
 import { MessagingModule } from '../../libs/infrastructure/messaging/messaging.module.js';
 import {
   DEFAULT_QUEUE_JOB_OPTIONS,
@@ -18,7 +19,7 @@ describe('QueueFactory & MessagingModule (real Redis)', () => {
 
   beforeAll(async () => {
     const moduleRef = await Test.createTestingModule({
-      imports: [ConfigurationModule, MessagingModule],
+      imports: [ConfigurationModule, DatabaseModule, MessagingModule],
     }).compile();
 
     factory = moduleRef.get(QueueFactory);

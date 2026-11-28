@@ -4,6 +4,7 @@ import {
   checkIndexDrift,
   type SchemaIndexTarget,
 } from '../libs/infrastructure/database/index-drift.js';
+import { OutboxMessageSchema } from '../libs/infrastructure/messaging/outbox/outbox.entity.js';
 
 const migrationsSchema = new Schema(
   {
@@ -16,6 +17,7 @@ const migrationsSchema = new Schema(
 
 export const registeredSchemas: SchemaIndexTarget[] = [
   { collection: 'migrations', schema: migrationsSchema },
+  { collection: 'outbox', schema: OutboxMessageSchema },
 ];
 
 async function main(): Promise<void> {

@@ -7,7 +7,7 @@ Status: target design. Mark each component `built` when its phase is verified. L
 |---|---|---|
 | Web (Next.js, `frontend/`) | Server Component shells, client islands, TanStack Query, Zustand (UI and auth state), socket client, mapcn map. Authenticated data is fetched on the client | 07, 07b, 17, 29, 47 |
 | API app (NestJS, `backend/apps/api`) | HTTP, auth, RBAC, use cases, sockets | 03-57 |
-| Worker app (NestJS, `backend/apps/worker`) | BullMQ processors, cron jobs, Kafka consumers, outbox relay | 05b+ |
+| Worker app (NestJS, `backend/apps/worker`) | BullMQ processors, cron jobs, Kafka consumers, outbox relay | 05b (built) |
 | ML service (FastAPI, `ml-service/`) | Detect, track, gate, embed, match, fuse, calibrate, evidence, training, registry, shadow, monitoring | 06, 33-41, 38b, 39b, 40b, 51b-e |
 | Sampler and pipeline workers | Stream reading, frames to Redis, Kafka pointers, idempotent consumer | 35, 36 |
 | MediaMTX | RTSP pull, WebRTC WHIP/WHEP ingest, 3 paths per camera | 23-25 |

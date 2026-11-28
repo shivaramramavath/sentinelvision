@@ -4,6 +4,10 @@ One entry per phase, newest first. Format: Added, Changed, Removed, Docs updated
 
 ## Unreleased
 
+### Phase 05b: Worker app, unit of work and transactional outbox (2026-11-28)
+- Added: `WorkerModule` + `configureWorker` + `docker/worker.Dockerfile` + `worker:dev`/`worker:start`, `IUnitOfWork`/`MongoUnitOfWork` + session-aware `BaseRepository`, `OutboxMessage` + migration `20261128-1200-create-outbox-indexes` + `OutboxRepository` + `OutboxPublisher`, `OutboxRelay` + `QueueDispatcher`/`KafkaDispatcher`/`DomainEventDispatcher`, `BaseUseCase`, outbox-aware `BasePublisher`, and real Atlas+Redis delivery tests.
+- Docs updated: `ARCHITECTURE.md`, `DATA_MODEL.md`, `RUNBOOK.md`, `TESTING.md`, `PROGRESS.md`, `CHANGELOG.md`.
+
 ### Phase 05: Redis cache and BullMQ foundation (2026-11-28)
 - Added: `RedisModule` (`ioredis`, `REDIS_CLIENT`, `RedisService`, `RedisHealthIndicatorService`), `ICache`/`RedisCache`/`CacheKeys`/`BaseCacheService`/`BaseObjectCacheService`/`BaseListCacheService`/`CacheModule`, `ILock`/`RedisLock`, `QUEUE_NAMES`/`QueueFactory`/`MessagingModule` (10 BullMQ queues with 5 attempts + exponential backoff), `BaseProcessor`, `BasePublisher`, `WriteBehindBuffer`, and real Redis contract tests.
 - Docs updated: `DATA_MODEL.md`, `ARCHITECTURE.md`, `DECISIONS.md`, `TESTING.md`, `PROGRESS.md`, `CHANGELOG.md`.

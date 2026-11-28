@@ -9,7 +9,7 @@ Tick a phase only when code, tests, docs and commits are done. Add the final com
 - [x] Phase 03b: Migrations and index management (local + Atlas + Redis lock verified; CI job added)
 - [x] Phase 04: NestJS core skeleton (18/18 e2e + 12/12 unit/integration tests verified)
 - [x] Phase 05: Redis cache and BullMQ foundation (19/19 unit/integration + 18/18 e2e tests verified)
-- [ ] Phase 05b: Worker app, unit of work and transactional outbox
+- [x] Phase 05b: Worker app, unit of work and transactional outbox (25/25 unit/integration + 18/18 e2e tests verified)
 - [ ] Phase 06: FastAPI skeleton
 - [ ] Phase 07: Next.js shell and design system
 - [ ] Phase 07b: Frontend rendering foundation

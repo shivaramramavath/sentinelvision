@@ -6,6 +6,8 @@ pnpm infra:up      # Start local Redis and Kafka containers and wait for healthy
 pnpm infra:topics  # Idempotently provision all Kafka topics and DLQs
 pnpm infra:down    # Stop local Redis and Kafka containers (preserves volumes)
 pnpm infra:reset   # Stop containers and wipe volumes (requires typing "RESET")
+pnpm --filter backend worker:dev          # Start worker app in watch mode (no HTTP port)
+pnpm --filter backend worker:start        # Start compiled worker app (hosts OutboxRelay & processors)
 pnpm --filter backend migrate:up          # Acquire lock:migrate and apply pending migrations
 pnpm --filter backend migrate:status      # Show applied vs pending migrations
 pnpm --filter backend migrate:drift       # Compare Mongoose schema indexes with live DB

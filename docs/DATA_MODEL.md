@@ -50,7 +50,7 @@ All vectors of a case are deleted when the case closes.
   - `bull:{queue}:*` — BullMQ internals (`email`, `enroll-reference`, `evidence-store`, `audit-write`, `feedback`, `report-pdf`, `notification-fanout`, `watchlist-sync`, `db-flush`, `cleanup`)
 
 ### Phase 05b: Worker app, unit of work and transactional outbox
-- Mongo `outbox`. Redis: queues, relay lock.
+- Mongo `outbox` (built): `{ messageId, type, destination, payload, state, attempts, nextAttemptAt, claimedBy, claimedAt, sentAt, lastError }`. Indexes: `uq_messageId` (`{ messageId: 1 }` unique), `idx_state_nextAttemptAt` (`{ state: 1, nextAttemptAt: 1 }`), TTL on `sentAt` (`604800` s / 7 days). Redis: queues, `lock:outbox:reclaim`.
 
 ### Phase 06: FastAPI skeleton
 - None.

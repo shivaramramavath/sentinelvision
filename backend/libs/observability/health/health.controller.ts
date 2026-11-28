@@ -1,4 +1,5 @@
 import { Controller, Get, Inject } from '@nestjs/common';
+import { Public } from '../../common/decorators/public.decorator.js';
 import {
   HealthCheckService,
   type HealthIndicatorResult,
@@ -15,6 +16,7 @@ import {
 
 const READINESS_CACHE_TTL_MS = 2000;
 
+@Public()
 @Controller('health')
 export class HealthController {
   private cachedAt = 0;

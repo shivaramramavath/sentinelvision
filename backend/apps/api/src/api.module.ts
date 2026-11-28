@@ -3,8 +3,10 @@ import {
   Module,
   type NestModule,
 } from '@nestjs/common';
+import { APP_GUARD } from '@nestjs/core';
 import { EventEmitterModule } from '@nestjs/event-emitter';
 import { AuthModule } from '../../../modules/auth/auth.module.js';
+import { JwtAuthGuard } from '../../../modules/auth/presentation/guards/jwt-auth.guard.js';
 import { MailModule } from '../../../modules/mail/mail.module.js';
 import { UsersModule } from '../../../modules/users/users.module.js';
 import { RequestIdMiddleware } from '../../../libs/common/middleware/request-id.middleware.js';
@@ -34,7 +36,11 @@ import { LoggingModule } from '../../../libs/observability/logging/logging.modul
     MailModule,
     AuthModule,
   ],
-  providers: [TimeService, ConnectionsStatusService],
+  providers: [
+    TimeService,
+    ConnectionsStatusService,
+    { provide: APP_GUARD, useClass: JwtAuthGuard },
+  ],
   exports: [TimeService, ConnectionsStatusService],
 })
 export class ApiModule implements NestModule {

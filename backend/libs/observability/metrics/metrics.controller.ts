@@ -8,6 +8,7 @@ import {
 } from '@nestjs/common';
 import type { Request, Response } from 'express';
 import { RawResponse } from '../../common/decorators/raw-response.decorator.js';
+import { Public } from '../../common/decorators/public.decorator.js';
 import { PrometheusMetricsRegistry } from '../../common/observability/metrics.js';
 
 function isInternalIp(ip: string | undefined): boolean {
@@ -20,6 +21,7 @@ function isInternalIp(ip: string | undefined): boolean {
   return false;
 }
 
+@Public()
 @Controller({ path: 'metrics', version: VERSION_NEUTRAL })
 export class MetricsController {
   constructor(private readonly registry: PrometheusMetricsRegistry) {}

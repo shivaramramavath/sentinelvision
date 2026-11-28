@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
 import { RequestContext } from '../../../common/context/request-context.js';
 import type { TxContext } from '../../database/transactions/unit-of-work.interface.js';
-import type { IOutbox } from './outbox/outbox.entity.js';
+import type { IOutbox } from '../outbox/outbox.entity.js';
 import type {
   EventEnvelope,
   IDomainEventBus,

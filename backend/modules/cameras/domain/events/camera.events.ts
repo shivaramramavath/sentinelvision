@@ -1,4 +1,4 @@
-import type { CameraType } from '../enums/camera.enums.js';
+import type { CameraStatus, CameraType } from '../enums/camera.enums.js';
 
 export const CAMERA_EVENTS = {
   Created: 'cameras.created',
@@ -6,6 +6,7 @@ export const CAMERA_EVENTS = {
   Disabled: 'cameras.disabled',
   Deleted: 'cameras.deleted',
   RtspRevealed: 'cameras.rtsp_revealed',
+  StatusChanged: 'cameras.status_changed',
 } as const;
 
 export class CameraCreated {
@@ -63,6 +64,20 @@ export class CameraRtspRevealed {
   constructor(
     public readonly cameraId: string,
     public readonly actorId: string,
+  ) {
+    this.occurredAt = new Date();
+    Object.freeze(this);
+  }
+}
+
+export class CameraStatusChanged {
+  readonly occurredAt: Date;
+
+  constructor(
+    public readonly cameraId: string,
+    public readonly from: CameraStatus,
+    public readonly to: CameraStatus,
+    public readonly at: string = new Date().toISOString(),
   ) {
     this.occurredAt = new Date();
     Object.freeze(this);

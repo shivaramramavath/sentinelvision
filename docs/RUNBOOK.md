@@ -6,7 +6,10 @@ pnpm infra:up      # Start local Redis and Kafka containers and wait for healthy
 pnpm infra:topics  # Idempotently provision all Kafka topics and DLQs
 pnpm infra:down    # Stop local Redis and Kafka containers (preserves volumes)
 pnpm infra:reset   # Stop containers and wipe volumes (requires typing "RESET")
-pnpm --filter backend migrate:up
+pnpm --filter backend migrate:up          # Acquire lock:migrate and apply pending migrations
+pnpm --filter backend migrate:status      # Show applied vs pending migrations
+pnpm --filter backend migrate:drift       # Compare Mongoose schema indexes with live DB
+pnpm --filter backend migrate:down        # Revert the latest migration (or pass step count)
 # Phase 01 individual app start commands:
 pnpm --filter frontend dev                  # http://localhost:3000
 pnpm --filter backend start:dev             # http://localhost:4000/api/v1/health

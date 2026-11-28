@@ -36,3 +36,13 @@
 - Context: External datastores (MongoDB, Pinecone, Cloudinary) must be swappable and isolated from business/domain logic, with uniform retryable error handling.
 - Decision: Define small interfaces (`IRepository<T>`, `IVectorStore`, `IMediaStorage`) and DI tokens (`VECTOR_STORE`, `MEDIA_STORAGE`) in `backend/libs`. Adapters (`PineconeAdapter`, `CloudinaryAdapter`) wrap vendor SDKs, translate errors into `InfraError` (`retryable` for timeouts/429/5xx), and `dependency-cruiser` enforces that vendor SDKs are never imported outside `backend/libs/infrastructure` or `backend/scripts`.
 - Consequences: Business modules depend only on interfaces and tokens; contract tests verify adapter behaviour against real services.
+
+### ADR-032: Umzug with Custom Mongo Storage & Redis Lock for Migrations
+- Date: 2026-11-28
+- Context: Schema evolution, indexes, and TTL rules must be versioned, reversible, TypeScript-native, and safe under concurrent deployments (`autoIndex: false`).
+- Decision: Use `umzug` with a custom `MongoMigrationStorage` recording `{ name, appliedAt, checksum }` in `migrations`, wrapped in a Redis distributed lock (`lock:migrate`, 10-min TTL) for `migrate:up`, paired with `migrate:drift` comparing Mongoose `schema.indexes()` against live `listIndexes()`.
+- Consequences: No runtime `autoIndex`; every collection/index change is code-reviewed, reversible, and drift-checked in CI.
+- Date: 2026-11-28
+- Context: External datastores (MongoDB, Pinecone, Cloudinary) must be swappable and isolated from business/domain logic, with uniform retryable error handling.
+- Decision: Define small interfaces (`IRepository<T>`, `IVectorStore`, `IMediaStorage`) and DI tokens (`VECTOR_STORE`, `MEDIA_STORAGE`) in `backend/libs`. Adapters (`PineconeAdapter`, `CloudinaryAdapter`) wrap vendor SDKs, translate errors into `InfraError` (`retryable` for timeouts/429/5xx), and `dependency-cruiser` enforces that vendor SDKs are never imported outside `backend/libs/infrastructure` or `backend/scripts`.
+- Consequences: Business modules depend only on interfaces and tokens; contract tests verify adapter behaviour against real services.

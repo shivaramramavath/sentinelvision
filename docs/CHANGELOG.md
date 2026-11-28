@@ -4,6 +4,10 @@ One entry per phase, newest first. Format: Added, Changed, Removed, Docs updated
 
 ## Unreleased
 
+### Phase 03b: Migrations and index management (2026-11-28)
+- Added: `umzug`-based `MongoMigrationRunner` (`IMigrationRunner`, `Migration`), `0001-baseline` migration, `createIndexSafe`/`createTtlIndex`/`ensureValidator` helpers, `checkIndexDrift` (`migrate:drift`), `RedisMigrationLock` (`lock:migrate`, 10m TTL), `migrate:{up,down,status,drift}` scripts, CI `migrations` job, and integration tests against real Atlas + Redis.
+- Docs updated: `MIGRATIONS.md`, `DATA_MODEL.md`, `RUNBOOK.md`, `DECISIONS.md`, `TESTING.md`, `PROGRESS.md`, `CHANGELOG.md`.
+
 ### Phase 03: MongoDB, Pinecone and Cloudinary adapters (2026-11-28)
 - Added: typed `EnvSchema` + `ConfigurationModule` + `TimeService`, `BaseEntity`/`IRepository`/`BaseException`/`InfraError`/`BaseMapper`/`BaseService`, `DatabaseModule` + `BaseRepository`, `IVectorStore`/`PineconeAdapter`/`VectorModule`, `IMediaStorage`/`CloudinaryAdapter`/`StorageModule`, `backend/scripts/pinecone-setup.ts` (`infra:pinecone`), `ConnectionsStatusService`, and vendor-SDK boundary rule in `.dependency-cruiser.cjs`.
 - Docs updated: `ENVIRONMENT.md`, `ARCHITECTURE.md`, `DECISIONS.md`, `TESTING.md`, `PROGRESS.md`, `CHANGELOG.md`.

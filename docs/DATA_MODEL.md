@@ -35,7 +35,7 @@ All vectors of a case are deleted when the case closes.
 - Mongo: none (a throwaway `healthcheck` collection in tests). Pinecone: indexes `sentinel-face`, `sentinel-reid` (512-d, cosine). Cloudinary: folder `sentinel/`.
 
 ### Phase 03b: Migrations and index management
-- Mongo: `migrations`. Redis: `lock:migrate`.
+- Mongo: `migrations` (`{ name: string, appliedAt: Date, checksum: string }`, unique index `uq_name` on `{ name: 1 }`). Redis: `lock:migrate` (10-minute TTL).
 
 ### Phase 04: NestJS core skeleton
 - None.

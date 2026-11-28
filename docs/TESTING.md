@@ -45,6 +45,7 @@ Every integration test run uses `withTestNamespace()` (`backend/test/support/nam
 | 01 | 2026-11-28 | `pnpm lint`, `pnpm test`, `pnpm build`, health checks on ports 3000/4000/8000 | Passed | 1 test per app (backend, frontend, ml-service); remote CI push BLOCKED (no remote) |
 | 02 | 2026-11-28 | `docker compose up`, `create-topics.sh` x2, Kafka round-trip, `pnpm lint`, `pnpm test` (Redis DB 15 isolation) | Passed | Both containers healthy; 10 topics idempotent; remote CI push BLOCKED (no remote) |
 | 03 | 2026-11-28 | `env.schema.spec.ts` (4), `mongo-repository.spec.ts` (Atlas), `pinecone.adapter.spec.ts` (`test` ns), `cloudinary.adapter.spec.ts` (authenticated upload + signed URL + delete), `infra:pinecone` x2, startup ping | Passed | All 9 backend tests passed (Mongo, Pinecone, Cloudinary, Redis DB 15, unit) |
+| 03b | 2026-11-28 | `migrate:up/status/drift/down` on clean Atlas DB, `migration-helpers.spec.ts`, `index-drift.spec.ts`, `migration-lock.spec.ts` (concurrent Redis lock) | Passed | All 12 backend tests passed; drift check catches manual index; lock prevents double-apply |
 
 ## Measured metrics (fill only with measured values)
 | Metric | Value | Dataset | Hardware | Command | Date |

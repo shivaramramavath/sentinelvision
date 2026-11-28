@@ -103,8 +103,11 @@ Status: planned. Base path `/api/v1`. Roles: super_admin, investigator, reviewer
 - `POST /api/v1/cameras`, `PATCH /api/v1/cameras/:id`, `DELETE /api/v1/cameras/:id` (soft delete): `cameras:manage` (`super_admin`, `investigator`); invalidates caches and records audit entries.
 - `POST /api/v1/cameras/:id/reveal-rtsp`: `super_admin` + `cameras:manage` + `@RequireStepUp()`; decrypts `rtspUrlEncrypted` and records `camera.rtsp.revealed`.
 
-### Phase 21: Mobile registration and admin approval
-- API: `POST /auth/mobile/register`, `/auth/mobile/login`, `POST /devices/register`, `GET /devices/mine`, `GET /devices`, `PATCH /devices/:id/{approve,reject,revoke}`. Web: `/mobile/register`, `/mobile/login`, `/mobile/device`.
+### Phase 21: Mobile registration and admin approval (built)
+- `POST /api/v1/auth/mobile/register` (`202`, forces `role: mobile_operator`, pending until verified) and `POST /api/v1/auth/mobile/login` (`200`, issues `aud: 'mobile'` JWT with 1-session limit).
+- `POST /api/v1/devices/register` (`@Audience('mobile')`, `stream:publish`, rejects second active/pending device with `409 DEVICE_ALREADY_ACTIVE`) and `GET /api/v1/devices/mine` (`@Audience('mobile')`).
+- `GET /api/v1/devices` (`@Audience('web')`, `devices:approve`), `PATCH /api/v1/devices/:id/{approve,reject,revoke}` (`BaseDeviceCommand`: approve creates linked mobile `Camera`, revoke ends operator sessions, all audited).
+- Web: `/mobile/register`, `/mobile/login`, `/mobile/device`, and `/cameras` Devices tab.
 
 ### Phase 22: Socket gateway
 - Socket namespace `/realtime`. Server events: `candidate.created`, `candidate.updated`, `camera.status`, `camera.sighting`, `journey.updated`, `alert.new`, `review.completed`, `device.pending`, `device.updated`, `case.updated`, `reference.updated`.

@@ -103,8 +103,8 @@ All vectors of a case are deleted when the case closes.
 ### Phase 20: Camera entity and CRUD (built)
 - Mongo `cameras`: `type` (`cctv`|`mobile`), `name` (unique), `location` GeoJSON `Point` (`[lng, lat]`, `2dsphere` index), `heading` (`0-359`), `fovDeg` (`10-360`), `rangeM` (`5-300`), `rtspUrlEncrypted` (AES-256-GCM `iv.tag.cipher` base64), `deviceId?`, `clockOffsetMs`, `status`, `lastHeartbeatAt?`, `createdBy`, `deletedAt`. Migration: `20261128-2000-create-cameras-indexes`. Redis: `cache:cameras:obj:{id}` and `cache:cameras:list:*` (60 s TTL).
 
-### Phase 21: Mobile registration and admin approval
-- Mongo `camera_devices`. Redis `cache:devices:*`.
+### Phase 21: Mobile registration and admin approval (built)
+- Mongo `camera_devices`: `ownerId` (indexed), `name`, `fingerprint`, `userAgent`, `approvalStatus` (`pending`|`approved`|`rejected`|`revoked`, indexed), `approvedBy?`, `approvedAt?`, `cameraId?`, `deletedAt`. Index: `{ ownerId: 1, approvalStatus: 1 }`. Migration: `20261128-2100-create-camera-devices-indexes`. Redis: operator session revocation on `revoke`.
 
 ### Phase 22: Socket gateway
 - Redis: Socket.IO adapter keys.

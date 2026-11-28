@@ -28,7 +28,7 @@ Status: `planned`, `in progress`, `done`, `BLOCKED` (missing data, licensed data
 | 18 | Step-up authentication and profile | Password or emailed OTP step-up, protected sensitive actions, profile and sessions UI. | done |
 | 19 | Audit ledger (hash chain) | Record auth and later events, verify chain, search ledger. | done |
 | 20 | Camera entity and CRUD | Camera CRUD, map list, audited RTSP reveal. | done |
-| 21 | Mobile registration and admin approval | Mobile register and login, device request, admin approve, reject, revoke. | planned |
+| 21 | Mobile registration and admin approval | Mobile register and login, device request, admin approve, reject, revoke. | done |
 | 22 | Socket gateway | Authenticated sockets, rooms with permission checks, live device updates, connection indicator. | planned |
 | 23 | MediaMTX infra and path provisioning | Provisioned paths, MediaMTX auth hook skeleton, ffmpeg test runbook. | planned |
 | 24 | CCTV ingest and live preview | RTSP pull with AI substream, authenticated live preview in the browser. | planned |

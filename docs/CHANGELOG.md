@@ -4,6 +4,10 @@ One entry per phase, newest first. Format: Added, Changed, Removed, Docs updated
 
 ## Unreleased
 
+### Phase 21: Mobile registration and admin approval (2026-11-28)
+- Added: `@Audience('web'|'mobile')` + `JwtAuthGuard` audience enforcement, `MobileAuthController` (`POST /auth/mobile/{register,login}`), `CameraDevice` schema + migration `20261128-2100-create-camera-devices-indexes`, `CameraDeviceRepository`, `BaseDeviceCommand` (`ApproveDeviceCommand`, `RejectDeviceCommand`, `RevokeDeviceCommand`), `DevicesController` (`/devices/register`, `/devices/mine`, `/devices`, `/devices/:id/{approve,reject,revoke}`), mobile pages (`/mobile/register`, `/mobile/login`, `/mobile/device` 5s polling), admin `/cameras` `DevicesTab`, `devices.e2e-spec.ts`, and `mobile-devices.spec.ts`.
+- Docs updated: `API.md`, `DATA_MODEL.md`, `CODEMAP.md`, `FEATURES.md`, `PROGRESS.md`, `CHANGELOG.md`, `TESTING.md`.
+
 ### Phase 20: Camera entity and CRUD (2026-11-28)
 - Added: `Camera` schema + migration `20261128-2000-create-cameras-indexes` (`2dsphere`, `{ status, type }`, unique `name`), `CameraMapper` (GeoJSON `[lng, lat]` ↔ `{ lat, lng }`), `ISecretBox` / `AesGcmSecretBox` (AES-256-GCM with `SECRET_BOX_KEY`), `CameraRepository` (`findInBbox`, `findByStatus`, `listCursor`, `softDelete`), `CameraIngestFactory` (`rtsp-pull` / `webrtc-publish`), `CamerasService`, 7 `BaseUseCase` classes, `CamerasController` (`/cameras*`, `/cameras/map`, step-up `/cameras/:id/reveal-rtsp`), `CamerasObjectCacheService` / `CamerasListCacheService`, `AuditListener` camera event handlers, `secret-box.spec.ts`, and `cameras.e2e-spec.ts`.
 - Docs updated: `API.md`, `DATA_MODEL.md`, `SECURITY.md`, `EVENTS.md`, `CODEMAP.md`, `FEATURES.md`, `ENVIRONMENT.md`, `PROGRESS.md`, `CHANGELOG.md`, `TESTING.md`.

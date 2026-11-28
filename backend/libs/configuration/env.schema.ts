@@ -16,6 +16,7 @@ export const EnvSchema = z.object({
     .enum(['development', 'test', 'production'])
     .default('development'),
   PORT: z.coerce.number().int().positive().default(4000),
+  CORS_ORIGINS: z.string().default('http://localhost:3000'),
   SITE_TIMEZONE: z.string().default('UTC').refine(isValidTimeZone, {
     message: 'Invalid IANA timezone in SITE_TIMEZONE',
   }),

@@ -49,4 +49,17 @@ API `GET /api/v1/health` (liveness) and `GET /api/v1/health/ready` (Mongo, Redis
 - Queues: Bull Board; never clear `audit-write` without checking pending entries.
 - Models: activate, promote or roll back from the admin Models page (step-up). Re-ID promotion reindexes; keep the old index until proven.
 - Backups: Atlas snapshots with restore drills; Pinecone rebuild from Mongo plus Cloudinary (`rebuild-vectors`).
-- Test camera: loop a real video to RTSP with ffmpeg (phase 23).
+- Test camera: loop a real video to RTSP with ffmpeg (see MediaMTX section below).
+
+## MediaMTX streaming & test RTSP loop
+- Start MediaMTX: `docker compose -f infra/docker-compose.yml up -d mediamtx`
+- Ports: RTSP `8554`, WebRTC HTTP/WHIP/WHEP `8889`, WebRTC UDP `8189`, Control API `9997` (`sentinel-net` internal only; not exposed on host).
+- Loop a real video to a test RTSP path:
+  ```bash
+  ffmpeg -re -stream_loop -1 -i real.mp4 -c copy -f rtsp rtsp://localhost:8554/cam_test
+  ```
+- Inspect runtime paths from inside the internal network:
+  ```bash
+  docker exec sentinel-mediamtx wget -q -O - http://127.0.0.1:9997/v3/paths/list
+  ```
+- Note: `authMethod: http` delegates every `publish`/`read`/`playback`/`api`/`metrics` request to `POST /api/v1/internal/mediamtx/auth` (deny-by-default `401` in Phase 23; camera/stream auth rules added in Phases 24–25).

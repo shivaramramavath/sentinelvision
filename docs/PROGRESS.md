@@ -35,7 +35,7 @@ Tick a phase only when code, tests, docs and commits are done. Add the final com
 - [x] Phase 20: Camera entity and CRUD (`CameraRepository` + `2dsphere` migration, `AesGcmSecretBox`, `CameraIngestFactory`, 7 `BaseUseCase` handlers, `CamerasController`, Redis object/list cache + audit listener, `secret-box.spec.ts` + `cameras.e2e-spec.ts` verified)
 - [x] Phase 21: Mobile registration and admin approval (`MobileAuthController` `aud: mobile` + `@Audience()` guard, `CameraDevice` schema + migration, `BaseDeviceCommand` `Approve`/`Reject`/`Revoke`, `DevicesController`, `/mobile/{register,login,device}` + `/cameras` Devices tab, backend + Playwright E2E verified)
 - [x] Phase 22: Socket gateway (`RedisIoAdapter` + `@socket.io/redis-emitter` `WebSocketPublisher`, `RealtimeGateway` `/realtime` + `SocketAuthMiddleware` JWT/session/audience check + `SessionRevocationListener`, `PermissionRoomPolicy` + `RoomManagerService`, `DevicesSocketListener` `device.pending`/`device.updated`, frontend `socketClient` + `RealtimeBridge` + `ConnectionIndicator` + `ReconnectBanner`, two-instance `realtime.e2e-spec.ts` verified)
-- [ ] Phase 23: MediaMTX infra and path provisioning
+- [x] Phase 23: MediaMTX infra and path provisioning (`mediamtx` compose service + `mediamtx.yml` internal API `9997` + HTTP auth hook, `IStreamServer` / `MediaMtxAdapter`, 3-path layout `cam_{id}` / `cam_{id}_preview` / `cam_{id}_ai` + `Camera.streamPaths`, `StreamProvisioningListener` + `stream-provision` BullMQ retry queue, `POST /internal/mediamtx/auth` 401 skeleton, `stream-provisioning.e2e-spec.ts` verified)
 - [ ] Phase 24: CCTV ingest and live preview
 - [ ] Phase 25: Mobile WebRTC publishing
 - [ ] Phase 26: Mobile resilience

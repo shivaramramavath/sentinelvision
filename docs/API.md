@@ -72,8 +72,10 @@ Status: planned. Base path `/api/v1`. Roles: super_admin, investigator, reviewer
 - `DELETE /api/v1/auth/sessions/:sid` (`200`, owner-only, revokes one session).
 - `DELETE /api/v1/auth/sessions` (`200`, revokes all except current unless `?includeCurrent=true`).
 
-### Phase 15: Roles, permissions and four-eyes guard
-- API: `GET /users`, `GET /users/:id`, `PATCH /users/:id/role`, `PATCH /users/:id/status`, `DELETE /users/:id`, `GET /auth/permissions`. CLI: `create-admin`.
+### Phase 15: Roles, permissions and four-eyes guard (built)
+- `GET /api/v1/auth/permissions`: Bearer-protected (all 5 roles), returns `{ role, permissions }`.
+- `GET /api/v1/users`, `GET /api/v1/users/:id`, `PATCH /api/v1/users/:id/role`, `PATCH /api/v1/users/:id/status`, `DELETE /api/v1/users/:id` (soft delete): `super_admin` + `users:manage` only; self-demotion/self-disable and last-`super_admin` removal blocked.
+- CLI: `pnpm --filter backend create-admin`.
 
 ### Phase 16: OAuth sign-in (Google and GitHub)
 - API: `GET /auth/google`, `/auth/google/callback`, `/auth/github`, `/auth/github/callback`, `POST /auth/oauth/exchange`.

@@ -16,6 +16,7 @@ pnpm --filter backend migrate:up          # Acquire lock:migrate and apply pendi
 pnpm --filter backend migrate:status      # Show applied vs pending migrations
 pnpm --filter backend migrate:drift       # Compare Mongoose schema indexes with live DB
 pnpm --filter backend migrate:down        # Revert the latest migration (or pass step count)
+pnpm --filter backend create-admin        # Interactive CLI to create the first verified active super_admin (no default accounts)
 # Phase 01 individual app start commands:
 pnpm --filter frontend dev                  # http://localhost:3000
 pnpm --filter backend start:dev             # http://localhost:4000/api/v1/health

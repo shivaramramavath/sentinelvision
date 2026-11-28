@@ -4,6 +4,10 @@ One entry per phase, newest first. Format: Added, Changed, Removed, Docs updated
 
 ## Unreleased
 
+### Phase 15: Roles, permissions and four-eyes guard (2026-11-28)
+- Added: `modules/rbac` (`Role` 5 roles, `Permission` 23 permissions including `cases:close`, `sightings:read`, `verification:manage`, `learning:manage`, `ROLE_PERMISSIONS`, `StaticRolePermissionsResolver`, `@Roles`, `@Permissions`, `@RequireSecondApprover`, `DenyByDefaultGuard`, `RolesGuard`, `PermissionsGuard`, `FourEyesGuard`, `GET /api/v1/auth/permissions`), `UsersAdminController` (`/api/v1/users*` with self/last-admin guards), `backend/scripts/create-admin.ts` (`create-admin` CLI), regenerated OpenAPI/client, and unit/E2E matrix tests.
+- Docs updated: `API.md`, `FEATURES.md`, `RUNBOOK.md`, `TESTING.md`, `PROGRESS.md`, `CHANGELOG.md`.
+
 ### Phase 14: Session management and reuse detection (2026-11-28)
 - Added: `parseDeviceLabel`, `ISessionLimitStrategy` / `RoleSessionLimitStrategy` (`super_admin: 3`, `investigator: 3`, `reviewer: 3`, `viewer: 5`, `mobile_operator: 1`), `SessionsController` (`GET /auth/sessions`, `DELETE /auth/sessions/:sid`, `DELETE /auth/sessions`), refresh reuse detection (`rt_prev:{hash}` -> `revokeAll` + `401 AUTH_REFRESH_REUSE`), `SessionEvicted` / `RefreshReuseDetected` / `UserDisabled` events, `SessionRevocationListeners`, regenerated OpenAPI/client, and `auth-sessions.e2e-spec.ts`.
 - Docs updated: `API.md`, `FEATURES.md`, `TESTING.md`, `PROGRESS.md`, `CHANGELOG.md`.

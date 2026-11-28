@@ -1,0 +1,63 @@
+import path from 'node:path';
+import dotenv from 'dotenv';
+import { z } from 'zod';
+
+function isValidTimeZone(tz: string): boolean {
+  try {
+    Intl.DateTimeFormat(undefined, { timeZone: tz });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export const EnvSchema = z.object({
+  NODE_ENV: z
+    .enum(['development', 'test', 'production'])
+    .default('development'),
+  PORT: z.coerce.number().int().positive().default(4000),
+  SITE_TIMEZONE: z
+    .string()
+    .default('UTC')
+    .refine(isValidTimeZone, {
+      message: 'Invalid IANA timezone in SITE_TIMEZONE',
+    }),
+
+  MONGODB_URI: z
+    .string()
+    .url({ message: 'MONGODB_URI must be a valid connection URL' }),
+
+  PINECONE_API_KEY: z.string().min(10, 'PINECONE_API_KEY is required'),
+  PINECONE_INDEX_FACE: z.string().min(1, 'PINECONE_INDEX_FACE is required'),
+  PINECONE_INDEX_REID: z.string().min(1, 'PINECONE_INDEX_REID is required'),
+  PINECONE_FACE_DIM: z.coerce.number().int().positive().default(512),
+  PINECONE_REID_DIM: z.coerce.number().int().positive().default(512),
+  PINECONE_METRIC: z
+    .enum(['cosine', 'euclidean', 'dotproduct'])
+    .default('cosine'),
+
+  CLOUDINARY_CLOUD_NAME: z.string().min(1, 'CLOUDINARY_CLOUD_NAME is required'),
+  CLOUDINARY_API_KEY: z.string().min(1, 'CLOUDINARY_API_KEY is required'),
+  CLOUDINARY_API_SECRET: z.string().min(1, 'CLOUDINARY_API_SECRET is required'),
+  CLOUDINARY_ROOT_FOLDER: z.string().min(1).default('sentinel/dev'),
+});
+
+export type AppConfig = z.infer<typeof EnvSchema>;
+
+export function parseEnv(raw: NodeJS.ProcessEnv): AppConfig {
+  const parsed = EnvSchema.safeParse(raw);
+  if (!parsed.success) {
+    const issues = parsed.error.issues
+      .map((issue) => `${issue.path.join('.') || 'ENV'}: ${issue.message}`)
+      .join('; ');
+    throw new Error(`Invalid environment configuration: ${issues}`);
+  }
+  return parsed.data;
+}
+
+export function loadEnv(
+  envFilePath = path.resolve(process.cwd(), '.env'),
+): AppConfig {
+  dotenv.config({ path: envFilePath, quiet: true });
+  return parseEnv(process.env);
+}

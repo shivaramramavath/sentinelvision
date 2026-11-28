@@ -1,5 +1,7 @@
 import crypto from 'node:crypto';
 import { RequestContext } from '../../../common/context/request-context.js';
+import type { TxContext } from '../../database/transactions/unit-of-work.interface.js';
+import type { IOutbox } from './outbox/outbox.entity.js';
 import type {
   EventEnvelope,
   IDomainEventBus,
@@ -21,13 +23,14 @@ export abstract class BasePublisher<TEvent> {
     protected readonly domainBus?: IDomainEventBus,
     protected readonly kafkaPublisher?: IEventPublisher,
     protected readonly realtimePublisher?: IRealtimePublisher,
+    protected readonly outbox?: IOutbox,
   ) {}
 
   protected abstract validate(event: TEvent): void;
   protected abstract toPayload(event: TEvent): Record<string, unknown>;
   protected abstract channels(event: TEvent): PublishChannels;
 
-  async publish(event: TEvent): Promise<EventEnvelope> {
+  async publish(event: TEvent, tx?: TxContext): Promise<EventEnvelope> {
     this.validate(event);
 
     const envelope: EventEnvelope = {
@@ -40,6 +43,33 @@ export abstract class BasePublisher<TEvent> {
     };
 
     const targets = this.channels(event);
+
+    if (this.outbox) {
+      if (targets.domain !== false) {
+        await this.outbox.add(
+          {
+            messageId: `${envelope.eventId}:domain`,
+            type: 'domain.event',
+            destination: this.eventName,
+            payload: envelope as unknown as Record<string, unknown>,
+          },
+          tx,
+        );
+      }
+      if (targets.kafka) {
+        await this.outbox.add(
+          {
+            messageId: `${envelope.eventId}:kafka`,
+            type: 'kafka.event',
+            destination: targets.kafka.topic,
+            payload: { ...envelope, key: targets.kafka.key },
+          },
+          tx,
+        );
+      }
+      return envelope;
+    }
+
     if (targets.domain !== false && this.domainBus) {
       await this.domainBus.emit(this.eventName, envelope);
     }

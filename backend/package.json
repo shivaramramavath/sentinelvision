@@ -16,6 +16,7 @@
     "start:worker:dev": "nest start worker --watch",
     "start:prod": "node dist/apps/api/apps/api/src/main.js",
     "lint": "eslint \"apps/**/*.ts\" \"libs/**/*.ts\" \"modules/**/*.ts\" \"test/**/*.ts\"",
+    "infra:pinecone": "tsc -p tsconfig.scripts.json && node dist/scripts/scripts/pinecone-setup.js",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",

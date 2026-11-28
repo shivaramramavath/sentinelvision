@@ -21,6 +21,7 @@
     "infra:down": "docker compose -f infra/docker-compose.yml down",
     "infra:topics": "node scripts/infra-topics.mjs",
     "infra:reset": "node scripts/infra-reset.mjs",
+    "infra:pinecone": "pnpm --filter backend infra:pinecone",
     "prepare": "husky"
   },
   "lint-staged": {

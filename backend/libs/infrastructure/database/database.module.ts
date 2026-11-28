@@ -1,10 +1,13 @@
-import { Logger, Module, type OnModuleDestroy } from '@nestjs/common';
+import { Global, Logger, Module, type OnModuleDestroy } from '@nestjs/common';
 import { InjectConnection, MongooseModule } from '@nestjs/mongoose';
 import type { Connection } from 'mongoose';
 import { APP_CONFIG } from '../../configuration/configuration.module.js';
 import { createDatabaseConfig } from '../../configuration/database.config.js';
 import type { AppConfig } from '../../configuration/env.schema.js';
+import { MongoUnitOfWork } from './transactions/mongo.unit-of-work.js';
+import { UNIT_OF_WORK } from './transactions/unit-of-work.interface.js';
 
+@Global()
 @Module({
   imports: [
     MongooseModule.forRootAsync({
@@ -29,7 +32,14 @@ import type { AppConfig } from '../../configuration/env.schema.js';
       },
     }),
   ],
-  exports: [MongooseModule],
+  providers: [
+    MongoUnitOfWork,
+    {
+      provide: UNIT_OF_WORK,
+      useExisting: MongoUnitOfWork,
+    },
+  ],
+  exports: [MongooseModule, MongoUnitOfWork, UNIT_OF_WORK],
 })
 export class DatabaseModule implements OnModuleDestroy {
   private readonly logger = new Logger(DatabaseModule.name);

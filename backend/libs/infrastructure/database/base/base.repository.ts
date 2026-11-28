@@ -1,10 +1,11 @@
-import type { Model } from 'mongoose';
+import type { ClientSession, Model } from 'mongoose';
 import type { BaseMapper } from '../../../core/application/contracts/base.mapper.js';
 import type { BaseEntity } from '../../../core/domain/entities/base.entity.js';
 import type {
   FilterQuery,
   FindOptions,
   IRepository,
+  TxSessionContext,
 } from '../../../core/domain/interfaces/repository.interface.js';
 
 export interface BaseDocument {
@@ -27,30 +28,46 @@ export abstract class BaseRepository<
     return { deletedAt: null };
   }
 
-  async create(
-    data: Omit<T, 'id' | 'createdAt' | 'updatedAt' | 'deletedAt' | 'isDeleted'>,
-  ): Promise<T> {
-    const doc = await this.model.create({
-      ...this.mapper.toPersistence(data as T),
-      deletedAt: null,
-    });
-    return this.mapper.toDomain(doc.toObject() as TDoc);
+  protected getSession(ctx?: TxSessionContext): ClientSession | undefined {
+    return ctx?.session as ClientSession | undefined;
   }
 
-  async findById(id: string): Promise<T | null> {
+  async create(
+    data: Omit<T, 'id' | 'createdAt' | 'updatedAt' | 'deletedAt' | 'isDeleted'>,
+    ctx?: TxSessionContext,
+  ): Promise<T> {
+    const session = this.getSession(ctx);
+    const docs = await this.model.create(
+      [
+        {
+          ...this.mapper.toPersistence(data as T),
+          deletedAt: null,
+        },
+      ],
+      session ? { session } : undefined,
+    );
+    return this.mapper.toDomain(docs[0].toObject() as TDoc);
+  }
+
+  async findById(id: string, ctx?: TxSessionContext): Promise<T | null> {
     const doc = await this.model
       .findOne({ _id: id, ...this.defaultFilter() } as Record<string, unknown>)
+      .session(this.getSession(ctx) ?? null)
       .lean<TDoc>()
       .exec();
     return doc ? this.mapper.toDomain(doc) : null;
   }
 
-  async findOne(filter: FilterQuery<T>): Promise<T | null> {
+  async findOne(
+    filter: FilterQuery<T>,
+    ctx?: TxSessionContext,
+  ): Promise<T | null> {
     const doc = await this.model
       .findOne({ ...filter, ...this.defaultFilter() } as Record<
         string,
         unknown
       >)
+      .session(this.getSession(ctx) ?? null)
       .lean<TDoc>()
       .exec();
     return doc ? this.mapper.toDomain(doc) : null;
@@ -59,9 +76,11 @@ export abstract class BaseRepository<
   async find(
     filter: FilterQuery<T> = {},
     options: FindOptions = {},
+    ctx?: TxSessionContext,
   ): Promise<T[]> {
     const query = this.model
       .find({ ...filter, ...this.defaultFilter() } as Record<string, unknown>)
+      .session(this.getSession(ctx) ?? null)
       .lean<TDoc[]>();
 
     if (options.sort) query.sort(options.sort);
@@ -72,23 +91,28 @@ export abstract class BaseRepository<
     return docs.map((doc) => this.mapper.toDomain(doc));
   }
 
-  async update(id: string, patch: Partial<T>): Promise<T | null> {
+  async update(
+    id: string,
+    patch: Partial<T>,
+    ctx?: TxSessionContext,
+  ): Promise<T | null> {
     const doc = await this.model
       .findOneAndUpdate(
         { _id: id, ...this.defaultFilter() } as Record<string, unknown>,
         { $set: patch as Record<string, unknown> },
-        { returnDocument: 'after' },
+        { returnDocument: 'after', session: this.getSession(ctx) },
       )
       .lean<TDoc>()
       .exec();
     return doc ? this.mapper.toDomain(doc) : null;
   }
 
-  async softDelete(id: string): Promise<boolean> {
+  async softDelete(id: string, ctx?: TxSessionContext): Promise<boolean> {
     const res = await this.model
       .updateOne(
         { _id: id, ...this.defaultFilter() } as Record<string, unknown>,
         { $set: { deletedAt: new Date() } },
+        { session: this.getSession(ctx) },
       )
       .exec();
     return res.modifiedCount > 0;

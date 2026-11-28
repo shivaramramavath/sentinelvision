@@ -38,7 +38,7 @@ describe('Prefix, URI versioning, Helmet, and CORS (e2e)', () => {
       .set('Origin', 'http://localhost:3000')
       .expect(200);
 
-    expect(res.body.status).toBe('ok');
+    expect(res.body.data.status).toBe('ok');
     expect(res.headers['x-content-type-options']).toBe('nosniff');
     expect(res.headers['access-control-allow-origin']).toBe(
       'http://localhost:3000',

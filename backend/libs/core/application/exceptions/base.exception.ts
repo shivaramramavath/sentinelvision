@@ -10,6 +10,17 @@ export class BaseException extends Error {
   }
 }
 
+export class AppException extends BaseException {
+  constructor(
+    code: string,
+    message: string,
+    status = 400,
+    details?: Record<string, unknown>,
+  ) {
+    super(code, message, status, details);
+  }
+}
+
 export class InfraError extends BaseException {
   constructor(
     code: string,

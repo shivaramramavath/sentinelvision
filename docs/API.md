@@ -77,8 +77,10 @@ Status: planned. Base path `/api/v1`. Roles: super_admin, investigator, reviewer
 - `GET /api/v1/users`, `GET /api/v1/users/:id`, `PATCH /api/v1/users/:id/role`, `PATCH /api/v1/users/:id/status`, `DELETE /api/v1/users/:id` (soft delete): `super_admin` + `users:manage` only; self-demotion/self-disable and last-`super_admin` removal blocked.
 - CLI: `pnpm --filter backend create-admin`.
 
-### Phase 16: OAuth sign-in (Google and GitHub)
-- API: `GET /auth/google`, `/auth/google/callback`, `/auth/github`, `/auth/github/callback`, `POST /auth/oauth/exchange`.
+### Phase 16: OAuth sign-in (Google and GitHub) (built)
+- `GET /api/v1/auth/google`, `GET /api/v1/auth/google/callback`: Google OAuth 2.0 (`openid email profile` scopes) with 5-minute Redis `oauthstate:{state}` validation.
+- `GET /api/v1/auth/github`, `GET /api/v1/auth/github/callback`: GitHub OAuth (`read:user user:email` scopes) requiring a primary verified email.
+- `POST /api/v1/auth/oauth/exchange`: swaps single-use 60-second `oauthcode:{code}` for `{ accessToken, expiresIn, user }` (no tokens ever appear in URLs).
 
 ### Phase 17: Frontend auth and protected routes
 - Web: `/login`, `/register`, `/verify-email`, `/forgot-password`, `/reset-password`, `/oauth/callback`, `/403`.

@@ -26,7 +26,7 @@ Tick a phase only when code, tests, docs and commits are done. Add the final com
 - [x] Phase 13: Login, access token and refresh token (JWT + Redis session store + rotation + throttle + global `JwtAuthGuard` E2E verified)
 - [x] Phase 14: Session management and reuse detection (device labels, revoke one/all, per-role limits, `rt_prev:` reuse detection, event listeners E2E verified)
 - [x] Phase 15: Roles, permissions and four-eyes guard (5-role matrix E2E, `FourEyesGuard` unit, `create-admin` CLI, deny-by-default verified)
-- [ ] Phase 16: OAuth sign-in (Google and GitHub)
+- [x] Phase 16: OAuth sign-in (Google and GitHub) (`BaseOAuthProvider`, `GoogleProvider`, `GithubProvider`, `OAuthStateService`, `OAuthService`, `OAuthController` E2E verified; live Google/GitHub browser sign-in BLOCKED without OAuth client credentials)
 - [ ] Phase 17: Frontend auth and protected routes
 - [ ] Phase 18: Step-up authentication and profile
 - [ ] Phase 19: Audit ledger (hash chain)

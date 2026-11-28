@@ -4,6 +4,10 @@ One entry per phase, newest first. Format: Added, Changed, Removed, Docs updated
 
 ## Unreleased
 
+### Phase 16: OAuth sign-in (Google and GitHub) (2026-11-28)
+- Added: `IOAuthProvider` / `BaseOAuthProvider` / `GoogleProvider` / `GithubProvider` / `OAuthProviderRegistry`, `OAuthStateService` (`oauthstate:{state}` 5m, `oauthcode:{code}` 60s single-use), `OAuthService` (verified-email safe linking, never auto-elevating roles, disabled-user blocking, `LoginSucceeded` with `provider`), `OAuthController` (`GET /auth/google*`, `GET /auth/github*`, `POST /auth/oauth/exchange`), regenerated OpenAPI/client, and `auth-oauth.e2e-spec.ts`.
+- Docs updated: `API.md`, `FEATURES.md`, `ENVIRONMENT.md`, `TESTING.md`, `PROGRESS.md`, `CHANGELOG.md`.
+
 ### Phase 15: Roles, permissions and four-eyes guard (2026-11-28)
 - Added: `modules/rbac` (`Role` 5 roles, `Permission` 23 permissions including `cases:close`, `sightings:read`, `verification:manage`, `learning:manage`, `ROLE_PERMISSIONS`, `StaticRolePermissionsResolver`, `@Roles`, `@Permissions`, `@RequireSecondApprover`, `DenyByDefaultGuard`, `RolesGuard`, `PermissionsGuard`, `FourEyesGuard`, `GET /api/v1/auth/permissions`), `UsersAdminController` (`/api/v1/users*` with self/last-admin guards), `backend/scripts/create-admin.ts` (`create-admin` CLI), regenerated OpenAPI/client, and unit/E2E matrix tests.
 - Docs updated: `API.md`, `FEATURES.md`, `RUNBOOK.md`, `TESTING.md`, `PROGRESS.md`, `CHANGELOG.md`.

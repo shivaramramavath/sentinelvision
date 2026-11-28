@@ -53,6 +53,7 @@ export class LoginSucceeded {
     public readonly userId: string,
     public readonly sid: string,
     public readonly ip: string,
+    public readonly provider: 'password' | 'google' | 'github' = 'password',
   ) {
     this.occurredAt = new Date();
     Object.freeze(this);

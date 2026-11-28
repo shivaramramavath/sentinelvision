@@ -25,6 +25,7 @@ Default local ports & infrastructure endpoints:
 - `MLFLOW_TRACKING_URI`: Internal MLflow tracking URI (`http://mlflow:5000` on `sentinel-net` or `sqlite:///...` locally; never exposed publicly).
 - `BREVO_API_KEY` / `MAIL_FROM` / `WEB_URL`: Transactional email delivery via Brevo (`WEB_URL` defaults to `http://localhost:3000`; `BREVO_API_KEY` required only for live email delivery).
 - `JWT_ACCESS_SECRET` / `JWT_ACCESS_TTL_SEC` / `JWT_ISSUER` / `REFRESH_TTL_SEC` / `COOKIE_DOMAIN`: Access JWT signing (default 900s = 15m) and Redis refresh session TTL (default 604800s = 7d).
+- `OAUTH_REDIRECT_BASE` / `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` / `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET`: Google & GitHub OAuth credentials (`OAUTH_REDIRECT_BASE` defaults to `http://localhost:4000/api/v1/auth`).
 
 ## backend (api and worker)
 NODE_ENV, PORT, CORS_ORIGINS, SITE_TIMEZONE (IANA, display only), MONGODB_URI, REDIS_URL, KAFKA_BROKERS, JWT_ACCESS_SECRET, JWT_ACCESS_TTL, REFRESH_TTL, COOKIE_DOMAIN, SECRET_BOX_KEY, PINECONE_API_KEY, PINECONE_INDEX_FACE, PINECONE_INDEX_REID, ACTIVE_VECTOR_INDEX, EMBEDDING_DIM, CLOUDINARY_*, BREVO_API_KEY, MAIL_FROM, GOOGLE_*, GITHUB_*, OAUTH_REDIRECT_BASE, WEB_URL, ML_BASE_URL, ML_SERVICE_TOKEN, MEDIAMTX_API_URL, SIGNED_URL_TTL_SEC (300), TURN_URL, TURN_SECRET, OUTBOX_BATCH_SIZE, OUTBOX_MAX_ATTEMPTS, WORKER_CONCURRENCY.

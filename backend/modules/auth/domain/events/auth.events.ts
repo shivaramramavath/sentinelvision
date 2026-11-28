@@ -5,6 +5,9 @@ export const AUTH_EVENTS = {
   LoginSucceeded: 'auth.login.succeeded',
   LoginFailed: 'auth.login.failed',
   LoggedOut: 'auth.logged_out',
+  SessionEvicted: 'auth.session.evicted',
+  RefreshReuseDetected: 'auth.refresh.reuse_detected',
+  UserDisabled: 'users.user.disabled',
 } as const;
 
 export class UserRegistered {
@@ -77,6 +80,41 @@ export class LoggedOut {
     public readonly userId: string,
     public readonly sid: string,
   ) {
+    this.occurredAt = new Date();
+    Object.freeze(this);
+  }
+}
+
+export class SessionEvicted {
+  readonly occurredAt: Date;
+
+  constructor(
+    public readonly userId: string,
+    public readonly sid: string,
+    public readonly role: string,
+  ) {
+    this.occurredAt = new Date();
+    Object.freeze(this);
+  }
+}
+
+export class RefreshReuseDetected {
+  readonly occurredAt: Date;
+
+  constructor(
+    public readonly userId: string,
+    public readonly sid: string,
+    public readonly family: string,
+  ) {
+    this.occurredAt = new Date();
+    Object.freeze(this);
+  }
+}
+
+export class UserDisabled {
+  readonly occurredAt: Date;
+
+  constructor(public readonly userId: string) {
     this.occurredAt = new Date();
     Object.freeze(this);
   }

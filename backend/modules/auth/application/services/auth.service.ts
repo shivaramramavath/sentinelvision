@@ -12,6 +12,7 @@ import { UserStatus } from '../../../users/domain/enums/user.enums.js';
 import {
   LOGIN_THROTTLE,
   PASSWORD_HASHER,
+  SESSION_LIMIT_STRATEGY,
   SESSION_STORE,
   TOKEN_SERVICE,
 } from '../../auth.tokens.js';
@@ -20,18 +21,21 @@ import {
   LoggedOut,
   LoginFailed,
   LoginSucceeded,
+  RefreshReuseDetected,
+  SessionEvicted,
 } from '../../domain/events/auth.events.js';
 import type { IPasswordHasher } from '../../domain/interfaces/password-hasher.interface.js';
 import type { ISessionStore } from '../../domain/interfaces/session-store.interface.js';
 import type { ITokenService } from '../../domain/interfaces/token-service.interface.js';
+import { parseDeviceLabel } from '../../infrastructure/security/device-label.js';
 import type { ILoginThrottle } from '../../infrastructure/security/login-throttle.js';
 import {
   generateRandomToken,
   sha256Hex,
 } from '../../infrastructure/security/token.js';
 import type { LoginDto } from '../dto/auth.dto.js';
+import type { ISessionLimitStrategy } from './session-limit.strategy.js';
 
-// Precomputed argon2id dummy hash for constant-time missing-user verification
 const DUMMY_ARGON2_HASH =
   '$argon2id$v=19$m=19456,t=2,p=1$AAAAAAAAAAAAAAAAAAAAAA$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA';
 
@@ -40,6 +44,15 @@ export interface AuthSessionTokens {
   expiresIn: number;
   refreshToken: string;
   user: UserDto;
+}
+
+export interface SessionDto {
+  sid: string;
+  deviceLabel: string;
+  ip: string;
+  createdAt: string;
+  lastUsedAt: string;
+  current: boolean;
 }
 
 @Injectable()
@@ -53,6 +66,8 @@ export class AuthService extends BaseService {
     @Inject(TOKEN_SERVICE) private readonly tokenService: ITokenService,
     @Inject(SESSION_STORE) private readonly sessionStore: ISessionStore,
     @Inject(LOGIN_THROTTLE) private readonly throttle: ILoginThrottle,
+    @Inject(SESSION_LIMIT_STRATEGY)
+    private readonly sessionLimitStrategy: ISessionLimitStrategy,
     @Inject(APP_CONFIG) private readonly config: AppConfig,
     private readonly eventEmitter: EventEmitter2,
   ) {
@@ -112,6 +127,23 @@ export class AuthService extends BaseService {
 
     await this.throttle.reset(email, meta.ip);
 
+    // Enforce per-role session limit by evicting oldest session(s)
+    const limit = this.sessionLimitStrategy.limitFor(user.role);
+    const existingSessions = await this.sessionStore.listByUser(user.id);
+    if (existingSessions.length >= limit) {
+      const sorted = [...existingSessions].sort(
+        (a, b) => a.createdAt - b.createdAt,
+      );
+      const toEvict = sorted.slice(0, existingSessions.length - limit + 1);
+      for (const oldSession of toEvict) {
+        await this.sessionStore.delete(user.id, oldSession.sid);
+        this.eventEmitter.emit(
+          AUTH_EVENTS.SessionEvicted,
+          new SessionEvicted(user.id, oldSession.sid, user.role),
+        );
+      }
+    }
+
     const sid = crypto.randomUUID();
     const family = crypto.randomUUID();
     const refreshToken = generateRandomToken(48);
@@ -122,6 +154,7 @@ export class AuthService extends BaseService {
       sid,
       family,
       refreshHash: sha256Hex(refreshToken),
+      deviceLabel: parseDeviceLabel(meta.userAgent),
       ip: meta.ip,
       userAgent: meta.userAgent,
       createdAt: now,
@@ -159,8 +192,8 @@ export class AuthService extends BaseService {
     }
 
     const currentHash = sha256Hex(rawRefreshToken);
-    const session = await this.sessionStore.findByRefreshHash(currentHash);
-    if (!session) {
+    const lookup = await this.sessionStore.findByRefreshHashOrPrev(currentHash);
+    if (!lookup) {
       throw new AppException(
         'AUTH_INVALID_REFRESH',
         'Refresh token is invalid or expired',
@@ -168,6 +201,24 @@ export class AuthService extends BaseService {
       );
     }
 
+    if (lookup.isReuse) {
+      await this.sessionStore.revokeAll(lookup.session.userId);
+      this.eventEmitter.emit(
+        AUTH_EVENTS.RefreshReuseDetected,
+        new RefreshReuseDetected(
+          lookup.session.userId,
+          lookup.session.sid,
+          lookup.session.family,
+        ),
+      );
+      throw new AppException(
+        'AUTH_REFRESH_REUSE',
+        'Refresh token reuse detected; all sessions revoked',
+        401,
+      );
+    }
+
+    const { session } = lookup;
     const user = await this.usersService.findById(session.userId);
     if (!user || user.status !== UserStatus.Active) {
       await this.sessionStore.delete(session.userId, session.sid);
@@ -211,5 +262,42 @@ export class AuthService extends BaseService {
       throw new AppException('USER_NOT_FOUND', 'User not found', 404);
     }
     return this.userMapper.toDto(user);
+  }
+
+  async listSessions(
+    userId: string,
+    currentSid: string,
+  ): Promise<SessionDto[]> {
+    const records = await this.sessionStore.listByUser(userId);
+    return records
+      .sort((a, b) => b.lastUsedAt - a.lastUsedAt)
+      .map((r) => ({
+        sid: r.sid,
+        deviceLabel: r.deviceLabel,
+        ip: r.ip,
+        createdAt: new Date(r.createdAt).toISOString(),
+        lastUsedAt: new Date(r.lastUsedAt).toISOString(),
+        current: r.sid === currentSid,
+      }));
+  }
+
+  async revokeSession(userId: string, targetSid: string): Promise<void> {
+    const existing = await this.sessionStore.get(userId, targetSid);
+    if (!existing) {
+      throw new AppException('SESSION_NOT_FOUND', 'Session not found', 404);
+    }
+    await this.sessionStore.delete(userId, targetSid);
+  }
+
+  async revokeAllSessions(
+    userId: string,
+    currentSid: string,
+    includeCurrent: boolean,
+  ): Promise<{ revokedCount: number }> {
+    const revokedCount = await this.sessionStore.revokeAll(
+      userId,
+      includeCurrent ? undefined : currentSid,
+    );
+    return { revokedCount };
   }
 }

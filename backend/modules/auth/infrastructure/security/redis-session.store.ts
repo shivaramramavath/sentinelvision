@@ -5,6 +5,7 @@ import type { AppConfig } from '../../../../libs/configuration/env.schema.js';
 import { REDIS_CLIENT } from '../../../../libs/infrastructure/redis/redis.constants.js';
 import type {
   ISessionStore,
+  RefreshLookupResult,
   SessionRecord,
 } from '../../domain/interfaces/session-store.interface.js';
 
@@ -25,6 +26,10 @@ export class RedisSessionStore implements ISessionStore {
 
   private refreshIndexKey(refreshHash: string): string {
     return `rt:${refreshHash}`;
+  }
+
+  private prevRefreshIndexKey(refreshHash: string): string {
+    return `rt_prev:${refreshHash}`;
   }
 
   async create(record: SessionRecord): Promise<void> {
@@ -62,6 +67,25 @@ export class RedisSessionStore implements ISessionStore {
     return this.get(userId, sid);
   }
 
+  async findByRefreshHashOrPrev(
+    refreshHash: string,
+  ): Promise<RefreshLookupResult | null> {
+    const current = await this.findByRefreshHash(refreshHash);
+    if (current) {
+      return { session: current, isReuse: false };
+    }
+
+    const prevRaw = await this.redis.get(this.prevRefreshIndexKey(refreshHash));
+    if (!prevRaw) return null;
+    const { userId, sid } = JSON.parse(prevRaw) as {
+      userId: string;
+      sid: string;
+    };
+    const session = await this.get(userId, sid);
+    if (!session) return null;
+    return { session, isReuse: true };
+  }
+
   async rotate(
     userId: string,
     sid: string,
@@ -87,11 +111,20 @@ export class RedisSessionStore implements ISessionStore {
     );
     pipeline.del(this.refreshIndexKey(existing.refreshHash));
     pipeline.set(
+      this.prevRefreshIndexKey(existing.refreshHash),
+      JSON.stringify({ userId, sid }),
+      'EX',
+      ttl,
+    );
+    pipeline.set(
       this.refreshIndexKey(newHash),
       JSON.stringify({ userId, sid }),
       'EX',
       ttl,
     );
+    if (existing.prevRefreshHash) {
+      pipeline.del(this.prevRefreshIndexKey(existing.prevRefreshHash));
+    }
     await pipeline.exec();
 
     return updated;
@@ -105,10 +138,23 @@ export class RedisSessionStore implements ISessionStore {
     if (existing) {
       pipeline.del(this.refreshIndexKey(existing.refreshHash));
       if (existing.prevRefreshHash) {
-        pipeline.del(this.refreshIndexKey(existing.prevRefreshHash));
+        pipeline.del(this.prevRefreshIndexKey(existing.prevRefreshHash));
       }
     }
     await pipeline.exec();
+  }
+
+  async revokeAll(userId: string, exceptSid?: string): Promise<number> {
+    const sessions = await this.listByUser(userId);
+    let revoked = 0;
+    for (const s of sessions) {
+      if (exceptSid && s.sid === exceptSid) {
+        continue;
+      }
+      await this.delete(userId, s.sid);
+      revoked++;
+    }
+    return revoked;
   }
 
   async listByUser(userId: string): Promise<SessionRecord[]> {

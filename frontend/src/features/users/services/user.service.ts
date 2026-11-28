@@ -1,10 +1,12 @@
 import type { AxiosInstance } from 'axios';
-import type { UserDto } from '@/features/auth/types/auth.types';
+import type { AuthActionMessage, UserDto } from '@/features/auth/types/auth.types';
 import { BaseApiService } from '@/infrastructure/api/base/base-api.service';
 import type {
+  ChangePasswordRequest,
   IUserService,
   ListUsersQuery,
   PaginatedUsers,
+  UpdateProfileRequest,
   UpdateUserRoleRequest,
   UpdateUserStatusRequest,
 } from '../types/user.types';
@@ -53,6 +55,24 @@ export class UserService extends BaseApiService implements IUserService {
   async remove(id: string): Promise<void> {
     try {
       await this.client.delete(`/users/${id}`);
+    } catch (error) {
+      throw this.mapError(error);
+    }
+  }
+
+  async updateProfile(input: UpdateProfileRequest): Promise<UserDto> {
+    try {
+      const res = await this.client.patch<UserDto>('/users/me', input);
+      return res.data;
+    } catch (error) {
+      throw this.mapError(error);
+    }
+  }
+
+  async changePassword(input: ChangePasswordRequest): Promise<AuthActionMessage> {
+    try {
+      const res = await this.client.post<AuthActionMessage>('/users/me/password', input);
+      return res.data;
     } catch (error) {
       throw this.mapError(error);
     }

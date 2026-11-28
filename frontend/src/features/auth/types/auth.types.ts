@@ -75,6 +75,26 @@ export interface AuthActions {
   can(permission: Permission): boolean;
 }
 
+export interface SessionItem {
+  sid: string;
+  deviceLabel: string;
+  ip: string;
+  userAgent: string;
+  createdAt: string;
+  lastUsedAt: string;
+  current: boolean;
+}
+
+export interface StepUpRequest {
+  password?: string;
+  otp?: string;
+}
+
+export interface StepUpResponse {
+  verified: boolean;
+  expiresIn: number;
+}
+
 export interface IAuthService {
   login(input: LoginRequest): Promise<AuthSessionResult>;
   register(input: RegisterRequest): Promise<AuthActionMessage>;
@@ -87,4 +107,9 @@ export interface IAuthService {
   me(): Promise<UserDto>;
   getPermissions(): Promise<PermissionsResponse>;
   exchangeOAuthCode(input: OAuthExchangeRequest): Promise<AuthSessionResult>;
+  stepUp(input: StepUpRequest): Promise<StepUpResponse>;
+  sendStepUpOtp(): Promise<AuthActionMessage>;
+  listSessions(): Promise<SessionItem[]>;
+  revokeSession(sid: string): Promise<AuthActionMessage>;
+  revokeOtherSessions(): Promise<{ revokedCount: number }>;
 }

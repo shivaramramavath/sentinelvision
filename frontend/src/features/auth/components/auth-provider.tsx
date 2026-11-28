@@ -3,6 +3,7 @@
 import { useEffect, type ReactNode } from 'react';
 import { authService } from '@/features/auth/api/auth.api';
 import { setAuthAccessToken, useClearAuth, useSetAuthSession } from '../stores/auth.store';
+import { StepUpDialog } from './step-up-dialog';
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const setSession = useSetAuthSession();
@@ -36,5 +37,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
   }, [clear, setSession]);
 
-  return <>{children}</>;
+  return (
+    <>
+      {children}
+      <StepUpDialog />
+    </>
+  );
 }

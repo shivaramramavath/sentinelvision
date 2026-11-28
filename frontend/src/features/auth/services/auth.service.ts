@@ -11,6 +11,9 @@ import type {
   RegisterRequest,
   ResendVerificationRequest,
   ResetPasswordRequest,
+  SessionItem,
+  StepUpRequest,
+  StepUpResponse,
   UserDto,
   VerifyEmailRequest,
 } from '../types/auth.types';
@@ -113,6 +116,51 @@ export class AuthService extends BaseApiService implements IAuthService {
   async exchangeOAuthCode(input: OAuthExchangeRequest): Promise<AuthSessionResult> {
     try {
       const res = await this.client.post<AuthSessionResult>('/auth/oauth/exchange', input);
+      return res.data;
+    } catch (error) {
+      throw this.mapError(error);
+    }
+  }
+
+  async stepUp(input: StepUpRequest): Promise<StepUpResponse> {
+    try {
+      const res = await this.client.post<StepUpResponse>('/auth/step-up', input);
+      return res.data;
+    } catch (error) {
+      throw this.mapError(error);
+    }
+  }
+
+  async sendStepUpOtp(): Promise<AuthActionMessage> {
+    try {
+      const res = await this.client.post<AuthActionMessage>('/auth/step-up/otp');
+      return res.data;
+    } catch (error) {
+      throw this.mapError(error);
+    }
+  }
+
+  async listSessions(): Promise<SessionItem[]> {
+    try {
+      const res = await this.client.get<SessionItem[]>('/auth/sessions');
+      return res.data;
+    } catch (error) {
+      throw this.mapError(error);
+    }
+  }
+
+  async revokeSession(sid: string): Promise<AuthActionMessage> {
+    try {
+      const res = await this.client.delete<AuthActionMessage>(`/auth/sessions/${sid}`);
+      return res.data;
+    } catch (error) {
+      throw this.mapError(error);
+    }
+  }
+
+  async revokeOtherSessions(): Promise<{ revokedCount: number }> {
+    try {
+      const res = await this.client.delete<{ revokedCount: number }>('/auth/sessions');
       return res.data;
     } catch (error) {
       throw this.mapError(error);

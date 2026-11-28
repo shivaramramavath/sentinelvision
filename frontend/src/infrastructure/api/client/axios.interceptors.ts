@@ -4,6 +4,7 @@ import {
   clearAuthSession,
   getAccessToken,
 } from '@/features/auth/stores/auth.store';
+import { requestStepUp } from '@/features/auth/stores/step-up.store';
 import type { AuthSessionResult } from '@/features/auth/types/auth.types';
 import { ApiError } from '../errors/api-error';
 
@@ -38,6 +39,7 @@ interface EnvelopeBody<T = unknown> {
 
 interface RetryableRequestConfig extends InternalAxiosRequestConfig {
   _retry?: boolean;
+  _stepUpRetry?: boolean;
 }
 
 const AUTH_SKIP_REFRESH_PATHS = ['/auth/login', '/auth/refresh', '/auth/register'];
@@ -129,6 +131,19 @@ export function attachEnvelopeInterceptors(instance: AxiosInstance): void {
         const nextToken = await runSingleFlightRefresh(instance);
         if (nextToken) {
           original.headers.set('Authorization', `Bearer ${nextToken}`);
+          return instance.request(original);
+        }
+      }
+
+      if (
+        status === 403 &&
+        error.response?.data?.error?.code === 'AUTH_STEP_UP_REQUIRED' &&
+        original &&
+        !original._stepUpRetry
+      ) {
+        original._stepUpRetry = true;
+        const verified = await requestStepUp();
+        if (verified) {
           return instance.request(original);
         }
       }

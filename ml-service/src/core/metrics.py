@@ -24,6 +24,19 @@ FRAMES_TOTAL = Counter(
     ["camera", "outcome"],
 )
 
+FRAMES_DROPPED_TOTAL = Counter(
+    "frames_dropped_total",
+    "Total frames dropped due to backpressure",
+    ["camera"],
+)
+
+REDIS_LATENCY = Histogram(
+    "redis_latency_seconds",
+    "Redis operation latency in seconds",
+    ["operation"],
+    buckets=(0.001, 0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1.0),
+)
+
 
 def render_metrics() -> tuple[bytes, str]:
     return generate_latest(), CONTENT_TYPE_LATEST

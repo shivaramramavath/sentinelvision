@@ -32,4 +32,7 @@ export enum AuditEventType {
   EvidenceAccessed = 'evidence.accessed',
   TopologyEdgeUpserted = 'topology.edge.upserted',
   TopologyEdgeDeleted = 'topology.edge.deleted',
+  ReferenceUploaded = 'reference.uploaded',
+  ReferenceDeleted = 'reference.deleted',
+  ReferencesRead = 'reference.read',
 }

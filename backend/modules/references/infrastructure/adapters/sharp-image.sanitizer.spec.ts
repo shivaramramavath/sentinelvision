@@ -18,7 +18,7 @@ describe('SharpImageSanitizer', () => {
       .withMetadata({
         exif: {
           IFD0: { Make: 'TestCam' },
-          GPS: { GPSLatitudeRef: 'N' },
+          IFD3: { GPSLatitudeRef: 'N' },
         },
       })
       .jpeg()

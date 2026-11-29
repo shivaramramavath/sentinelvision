@@ -32,6 +32,12 @@ import {
   type CaseUpdated,
 } from '../../../../cases/domain/events/case.events.js';
 import {
+  REFERENCE_EVENTS,
+  type ReferenceDeleted,
+  type ReferencesRead,
+  type ReferenceUploaded,
+} from '../../../../references/domain/events/reference.events.js';
+import {
   TOPOLOGY_EVENTS,
   type TopologyEdgeDeleted,
   type TopologyEdgeUpserted,
@@ -340,6 +346,42 @@ export class AuditListener {
       subjectType: 'case',
       subjectId: event.caseId,
       payload: {},
+      ts: event.occurredAt,
+    });
+  }
+
+  @OnEvent(REFERENCE_EVENTS.Uploaded)
+  async onReferenceUploaded(event: ReferenceUploaded): Promise<void> {
+    await this.auditWriter.record({
+      type: AuditEventType.ReferenceUploaded,
+      actorId: event.actorId,
+      subjectType: 'reference_image',
+      subjectId: event.referenceId,
+      payload: { caseId: event.caseId, sha256: event.sha256 },
+      ts: event.occurredAt,
+    });
+  }
+
+  @OnEvent(REFERENCE_EVENTS.Deleted)
+  async onReferenceDeleted(event: ReferenceDeleted): Promise<void> {
+    await this.auditWriter.record({
+      type: AuditEventType.ReferenceDeleted,
+      actorId: event.actorId,
+      subjectType: 'reference_image',
+      subjectId: event.referenceId,
+      payload: { caseId: event.caseId },
+      ts: event.occurredAt,
+    });
+  }
+
+  @OnEvent(REFERENCE_EVENTS.Read)
+  async onReferencesRead(event: ReferencesRead): Promise<void> {
+    await this.auditWriter.record({
+      type: AuditEventType.ReferencesRead,
+      actorId: event.actorId,
+      subjectType: 'case',
+      subjectId: event.caseId,
+      payload: { count: event.count },
       ts: event.occurredAt,
     });
   }

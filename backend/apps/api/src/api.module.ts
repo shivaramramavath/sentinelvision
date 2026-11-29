@@ -18,6 +18,7 @@ import { PermissionsGuard } from '../../../modules/rbac/presentation/guards/perm
 import { RolesGuard } from '../../../modules/rbac/presentation/guards/roles.guard.js';
 import { RbacModule } from '../../../modules/rbac/rbac.module.js';
 import { RealtimeModule } from '../../../modules/realtime/realtime.module.js';
+import { ReferencesModule } from '../../../modules/references/references.module.js';
 import { StreamModule } from '../../../modules/stream/stream.module.js';
 import { TimeModule } from '../../../modules/time/time.module.js';
 import { TopologyModule } from '../../../modules/topology/topology.module.js';
@@ -56,6 +57,7 @@ import { LoggingModule } from '../../../libs/observability/logging/logging.modul
     CasesModule,
     DevicesModule,
     RealtimeModule,
+    ReferencesModule,
     StreamModule,
     TimeModule,
     TopologyModule,

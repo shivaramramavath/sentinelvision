@@ -29,6 +29,14 @@ class Settings(BaseSettings):
     arcface_model_version: str = "arcface-w600k-r50@1"
     osnet_model_version: str = "osnet-x1-0@1"
     allowed_image_hosts: str = "res.cloudinary.com"
+    mediamtx_rtsp_url: str = "rtsp://localhost:8554"
+    sampler_max_cameras: int = 32
+    sampler_kafka_queue_max: int = 500
+    sampler_frame_ttl_seconds: int = 600
+    sampler_motion_threshold: float = 12.0
+    sampler_keepalive_seconds: float = 5.0
+    sampler_metrics_interval_seconds: float = 30.0
+    sampler_redis_latency_budget_ms: float = 150.0
 
 
 @lru_cache

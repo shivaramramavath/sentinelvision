@@ -79,6 +79,7 @@ export abstract class BaseRepository<
       .session(this.getSession(ctx) ?? null)
       .lean<TDoc[]>();
 
+    if (options.projection) query.select(options.projection);
     if (options.sort) query.sort(options.sort);
     if (options.skip !== undefined) query.skip(options.skip);
     if (options.limit !== undefined) query.limit(options.limit);

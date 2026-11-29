@@ -7,6 +7,7 @@ export interface FindOptions {
   limit?: number;
   skip?: number;
   sort?: Record<string, 1 | -1>;
+  projection?: Record<string, 0 | 1>;
 }
 
 export interface TxSessionContext {

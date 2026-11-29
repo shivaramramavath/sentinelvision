@@ -15,6 +15,7 @@ import { createVerificationSettingsMigration } from './20261129-0600-create-veri
 import { createNotificationsIndexesMigration } from './20261129-0700-create-notifications-indexes.js';
 import { createReviewsAndLabelsMigration } from './20261129-0800-create-reviews-and-labels.js';
 import { createJourneysIndexesMigration } from './20261129-0900-create-journeys-indexes.js';
+import { createPerfIndexesMigration } from './20261129-1000-perf-indexes.js';
 
 export const migrations: Migration[] = [
   baselineMigration,
@@ -33,4 +34,5 @@ export const migrations: Migration[] = [
   createNotificationsIndexesMigration,
   createReviewsAndLabelsMigration,
   createJourneysIndexesMigration,
+  createPerfIndexesMigration,
 ];

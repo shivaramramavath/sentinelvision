@@ -195,8 +195,8 @@ All vectors of a case are deleted when the case closes.
 ### Phase 44: Watchlist search
 - None persisted (audit entries only).
 
-### Phase 45: Review and feedback loop
-- Mongo `reviews`, `calibration_labels`, new `reference_images` (promoted). Redis `reviewclaim:{id}`. Pinecone `hardneg`.
+### Phase 45: Review and feedback loop (built)
+- Mongo `reviews`, `calibration_labels`, `reference_images` (promoted). Redis `reviewclaim:{id}` (120 s). Pinecone `hardneg`.
 
 ### Phase 46: Journey reconstruction
 - Mongo `journeys`. Redis `cache:journeys:*`, delayed job `journey:{caseId}`.

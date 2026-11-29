@@ -1,5 +1,10 @@
-import { EmptyState } from '@/shared/components/feedback/empty-state';
+import { ReviewWorkspace } from '@/features/reviews/components/review-workspace';
 
-export default function CandidateReviewStubPage() {
-  return <EmptyState title="Candidate Review" description="Available after phase 45" />;
+export default async function ReviewDetailPage({
+  params,
+}: {
+  params: Promise<{ candidateId: string }>;
+}) {
+  const { candidateId } = await params;
+  return <ReviewWorkspace initialId={candidateId} />;
 }

@@ -4,6 +4,10 @@ One entry per phase, newest first. Format: Added, Changed, Removed, Docs updated
 
 ## Unreleased
 
+### Phase 45: Review and feedback loop (2026-11-29)
+- Added: 4-layer `ReviewsModule` (`ReviewSchema`, `20261129-0800-create-reviews-and-labels` migration, `BaseReviewCommand`, `Confirm/Reject/Approve` commands for candidates & sightings, `FourEyesGuard`, `ReviewClaimService`, `ReviewsController`), 4-layer `FeedbackModule` & `FeedbackQueueModule` (`CalibrationLabelSchema`, `ProcessHardNegativeUseCase`, `ProcessPromotionUseCase`, `FeedbackProcessor`), frontend `/review` split workspace + `@modal` intercepting quick-view + `ComparePanel`, and `backend/test/unit/reviews-feedback.spec.ts`.
+- Docs updated: `API.md`, `DATA_MODEL.md`, `FEATURES.md`, `PROGRESS.md`, `TESTING.md`, `CHANGELOG.md`.
+
 ### Phase 44: Watchlist search (2026-11-29)
 - Added: ML `MatchService` (`ml-service/src/prediction/services/match_service.py`) + `POST /match` (`ml-service/src/api/routes/match.py`), NestJS `SearchModule` (`ByImageSearchMode`, `MultiAngleSearchMode`, `ByCaseSearchMode`, `SearchService`, `SearchController` `POST /search/by-image`, `/search/multi-angle`, `/search/by-case`), frontend `/search` (`SearchTabs`, `ImageDropzone`, `SearchResults`, `ResultCard`), and privacy tests (`test_match_privacy.py`, `search-privacy.spec.ts`).
 - Docs updated: `API.md`, `FEATURES.md`, `PROGRESS.md`, `TESTING.md`, `CHANGELOG.md`.

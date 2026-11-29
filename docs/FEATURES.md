@@ -57,7 +57,7 @@ Status: `planned`, `in progress`, `done`, `BLOCKED` (missing data, licensed data
 | 42c | Verification policy, readiness gate and re-evaluation | Auto-verification on by default per case, reason codes, pause banner, re-evaluation, spot-check queue, escalation. | done |
 | 43 | Alerts and notifications | In-app and email alerts with throttling, unread counts, live bell. | done |
 | 44 | Watchlist search | Search by photo, multiple photos and similar cases. | done |
-| 45 | Review and feedback loop | Confirm, reject, second approval, hard negatives, promotion, calibration labels, queue with claims. | planned |
+| 45 | Review and feedback loop | Confirm, reject, second approval, hard negatives, promotion, calibration labels, queue with claims. | done |
 | 46 | Journey reconstruction | Best path and alternatives per case, tracking page with playback. | planned |
 | 47 | Command Center and target lock | Overview counts, priority cases, action queue, map layers, target-lock modal. | planned |
 | 48 | API performance | Faster list endpoints and documented measurements. | planned |

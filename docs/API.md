@@ -199,8 +199,8 @@ Status: planned. Base path `/api/v1`. Roles: super_admin, investigator, reviewer
 ### Phase 44: Watchlist search (built)
 - API: `POST /search/by-image`, `POST /search/multi-angle`, `POST /search/by-case` (`search:run`, audited without image). ML: `POST /match` (in-memory only, up to 5 images). Web: `/search`.
 
-### Phase 45: Review and feedback loop
-- API: `POST /candidates/:id/{confirm,reject,approve,claim}`. Queue: `feedback`. Socket: `candidate.updated`, `review.completed`. Web: `/review`, `/review/[candidateId]` (and quick-view modal).
+### Phase 45: Review and feedback loop (built)
+- API: `POST /candidates/:id/{confirm,reject,approve,claim}`, `POST /sightings/:id/{confirm,reject,approve}`, `GET /sightings/needs-human`, `POST /compare`. Queue: `feedback`. Socket: `candidate.updated`, `review.completed`. Web: `/review`, `/review/[candidateId]` (with `@modal` intercepting quick view).
 
 - API: `POST /sightings/:id/{confirm,reject,approve}`, `GET /sightings/needs-human`, `GET /sightings/spot-checks`, `POST /compare` (proxy to ML). Candidate decision routes remain for candidates that are not yet merged.
 

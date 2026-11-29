@@ -14,6 +14,7 @@ from src.api.routes.embed import router as embed_router
 from src.api.routes.enroll import router as enroll_router
 from src.api.routes.fuse import router as fuse_router
 from src.api.routes.health import router as health_router
+from src.api.routes.match import router as match_router
 from src.api.routes.metrics import router as metrics_router
 from src.api.routes.models import router as models_router
 from src.api.routes.quality import router as quality_router
@@ -102,6 +103,7 @@ def create_app() -> FastAPI:
     app.include_router(quality_router)
     app.include_router(trail_router)
     app.include_router(compare_router)
+    app.include_router(match_router)
     init_otel(app)
     return app
 

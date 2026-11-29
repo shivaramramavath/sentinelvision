@@ -1,6 +1,7 @@
-import { Home } from 'lucide-react';
-import { EmptyState } from '@/shared/components/feedback/empty-state';
-
-export default function DashboardHomePage() {
-  return <EmptyState icon={Home} title="SentinelVision" description="Available after phase 47" />;
+export default function CommandCenterPage() {
+  return (
+    <div className="sr-only">
+      <h1>Command Center</h1>
+    </div>
+  );
 }

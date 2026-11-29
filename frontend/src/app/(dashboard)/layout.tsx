@@ -5,7 +5,17 @@ import { CommandPalette } from '@/shared/components/layout/command-palette';
 import { Sidebar } from '@/shared/components/layout/sidebar';
 import { Topbar } from '@/shared/components/layout/topbar';
 
-export default function DashboardLayout({ children }: { children: ReactNode }) {
+export default function DashboardLayout({
+  children,
+  map,
+  stats,
+  actions,
+}: {
+  children: ReactNode;
+  map?: ReactNode;
+  stats?: ReactNode;
+  actions?: ReactNode;
+}) {
   return (
     <div className="flex min-h-screen bg-background text-foreground">
       <a
@@ -18,7 +28,14 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
       <div className="flex min-w-0 flex-1 flex-col">
         <Topbar />
         <main id="main-content" className="mx-auto w-full max-w-[1280px] flex-1 p-6 pb-20 md:pb-6">
-          <RoleGuard>{children}</RoleGuard>
+          <RoleGuard>
+            <div className="space-y-6">
+              {map}
+              {stats}
+              {actions}
+            </div>
+            {children}
+          </RoleGuard>
         </main>
       </div>
       <CommandPalette />

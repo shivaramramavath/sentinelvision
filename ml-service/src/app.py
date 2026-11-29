@@ -16,6 +16,7 @@ from src.api.routes.health import router as health_router
 from src.api.routes.metrics import router as metrics_router
 from src.api.routes.models import router as models_router
 from src.api.routes.quality import router as quality_router
+from src.api.routes.trail import router as trail_router
 from src.config.settings import get_settings
 from src.core.exceptions.errors import register_exception_handlers
 from src.core.tracing import init_otel
@@ -98,6 +99,7 @@ def create_app() -> FastAPI:
     app.include_router(detect_router)
     app.include_router(embed_router)
     app.include_router(quality_router)
+    app.include_router(trail_router)
     init_otel(app)
     return app
 

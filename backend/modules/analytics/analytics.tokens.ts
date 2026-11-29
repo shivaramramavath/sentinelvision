@@ -1,0 +1,1 @@
+export const OVERVIEW_PROVIDER = Symbol('OVERVIEW_PROVIDER');

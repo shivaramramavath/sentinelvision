@@ -1,10 +1,6 @@
-import { EmptyState } from '@/shared/components/feedback/empty-state';
+import { ReferencesTabWorkspace } from '@/features/references/components/references-tab-workspace';
 
-export default function CaseReferencesStubPage() {
-  return (
-    <EmptyState
-      title="Reference photos"
-      description="Reference photo upload and enrollment arrive in Phase 31."
-    />
-  );
+export default async function CaseReferencesPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  return <ReferencesTabWorkspace caseId={id} />;
 }

@@ -2,6 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
+import { ReferencesTabWorkspace } from '@/features/references/components/references-tab-workspace';
 import { Button } from '@/shared/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/components/ui/card';
 import { useCaseMutations } from '../hooks/use-cases';
@@ -51,16 +52,13 @@ export function NewCaseWizard() {
             <CardTitle className="text-base">Reference photos — {draftCase.caseNumber}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
-            <p className="text-sm text-muted-foreground">
-              Reference photo upload and instant quality/face checks arrive in Phase 31. Your case
-              has been saved as a <strong>Draft</strong>.
-            </p>
-            <div className="flex gap-2">
+            <ReferencesTabWorkspace caseId={draftCase.id} />
+            <div className="flex gap-2 border-t border-border pt-4">
               <Button variant="outline" onClick={() => setStep(3)}>
                 Continue to Step 3
               </Button>
               <Button onClick={() => router.push(`/cases/${draftCase.id}/overview`)}>
-                Open case overview
+                Go to case overview
               </Button>
             </div>
           </CardContent>
@@ -73,17 +71,7 @@ export function NewCaseWizard() {
             <CardTitle className="text-base">Open case — {draftCase.caseNumber}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
-            <p className="text-sm text-muted-foreground">
-              A case remains a draft until at least one reference photo is accepted and enrolled.
-            </p>
-            <div className="flex flex-wrap items-center gap-3">
-              <Button disabled title="Requires at least one accepted reference photo">
-                Activate case
-              </Button>
-              <span className="text-xs text-muted-foreground">
-                Disabled: at least one accepted reference photo is required before activation.
-              </span>
-            </div>
+            <ReferencesTabWorkspace caseId={draftCase.id} />
             <div>
               <Button
                 variant="outline"

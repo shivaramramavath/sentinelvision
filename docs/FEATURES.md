@@ -53,7 +53,7 @@ Status: `planned`, `in progress`, `done`, `BLOCKED` (missing data, licensed data
 | 40b | ML verification evidence and trail vectors | Similarity to the previous sighting (face always, body inside the clothing window), runner-up margin, conflict flags, compare endpoint. | done |
 | 41 | ML performance and capacity | Capacity report, parity-checked exports, memory limits. | planned |
 | 42 | Candidates and evidence | Idempotent candidate ingestion, evidence storage with hashes and ledger entries, prediction history. | done |
-| 42b | Sightings, dwell merging and stored images | Sightings per case with images for comparison, grouped by local date. | planned |
+| 42b | Sightings, dwell merging and stored images | Sightings per case with images for comparison, grouped by local date. | done |
 | 42c | Verification policy, readiness gate and re-evaluation | Auto-verification on by default per case, reason codes, pause banner, re-evaluation, spot-check queue, escalation. | planned |
 | 43 | Alerts and notifications | In-app and email alerts with throttling, unread counts, live bell. | planned |
 | 44 | Watchlist search | Search by photo, multiple photos and similar cases. | planned |

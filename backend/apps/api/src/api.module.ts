@@ -24,6 +24,7 @@ import { RolesGuard } from '../../../modules/rbac/presentation/guards/roles.guar
 import { RbacModule } from '../../../modules/rbac/rbac.module.js';
 import { RealtimeModule } from '../../../modules/realtime/realtime.module.js';
 import { ReferencesModule } from '../../../modules/references/references.module.js';
+import { SightingsModule } from '../../../modules/sightings/sightings.module.js';
 import { StreamModule } from '../../../modules/stream/stream.module.js';
 import { ThresholdsModule } from '../../../modules/thresholds/thresholds.module.js';
 import { TimeModule } from '../../../modules/time/time.module.js';
@@ -72,6 +73,7 @@ import { LoggingModule } from '../../../libs/observability/logging/logging.modul
     ModelsModule,
     RealtimeModule,
     ReferencesModule,
+    SightingsModule,
     StreamModule,
     ThresholdsModule,
     TimeModule,

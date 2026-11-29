@@ -37,6 +37,7 @@ export interface DeviceUpdatedPayload {
 export interface RealtimeEventMap {
   'candidate.created': Record<string, unknown>;
   'candidate.updated': Record<string, unknown>;
+  'sighting.changed': Record<string, unknown>;
   'camera.status': Record<string, unknown>;
   'camera.sighting': Record<string, unknown>;
   'journey.updated': Record<string, unknown>;

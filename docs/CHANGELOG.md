@@ -4,6 +4,10 @@ One entry per phase, newest first. Format: Added, Changed, Removed, Docs updated
 
 ## Unreleased
 
+### Phase 42b: Sightings, dwell merging and stored images (2026-11-29)
+- Added: 4-layer `SightingsModule` & `SightingsQueueModule` (`SightingSchema`, `SightingImageSchema`, `20261129-0500-create-sightings-and-images` migration, `FiveMinuteDwellMergePolicy`, `DwellMergeService`, `SightingService` location snapshot, `SightingImageService` 160px thumbnails + SHA-256 + ledger, `MergeIntoSightingUseCase`, `ListSightingsUseCase`, `GetSightingUseCase`, `GetSightingImageUrlUseCase`, `SightingsController`, `TrailSyncProcessor` on `trail-sync`, `SightingTrailListener`, `IMlClient.trailUpsert`/`trailDelete`), frontend `SightingsList` / `SightingCard` / `SightingStatusBadge` / `ImageStrip`, and `backend/test/unit/sightings.spec.ts`.
+- Docs updated: `DATA_MODEL.md`, `API.md`, `FEATURES.md`, `PROGRESS.md`, `TESTING.md`, `CHANGELOG.md`.
+
 ### Phase 42: Candidates and evidence (2026-11-29)
 - Added: 4-layer `CandidatesModule` & `CandidatesQueueModule` (`CandidateEventHandler`, `CandidateKafkaConsumer`, `CandidateSchema`, `20261129-0400-create-candidates-and-evidence` migration, `IngestCandidateUseCase`, `ListCandidatesUseCase`, `GetCandidateUseCase`, `CandidatesController` `GET /candidates` & `GET /candidates/:id`), 4-layer `EvidenceModule` & `EvidenceQueueModule` (`EvidenceSchema`, `StoreEvidenceUseCase`, `GetEvidenceUrlUseCase`, `EvidenceProcessor` on `evidence-store`, `EvidenceController` `GET /evidence/:id/signed-url`), frontend `SightingsTab` & `features/candidates/*`, and `backend/test/unit/candidates-evidence.spec.ts`.
 - Docs updated: `API.md`, `DATA_MODEL.md`, `EVENTS.md`, `DATA_FLOW.md`, `SECURITY.md`, `CODEMAP.md`, `FEATURES.md`, `PROGRESS.md`, `CHANGELOG.md`, `TESTING.md`.

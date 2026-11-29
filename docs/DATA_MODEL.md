@@ -183,8 +183,8 @@ All vectors of a case are deleted when the case closes.
 ### Phase 42: Candidates and evidence (built)
 - Mongo `candidates` (`eventId` unique, `location` snapshot, `tsUtc`, `evidenceStatus`, `verification`), `evidence` (`candidateId`, `caseId`, `kind`, `publicId`, `sha256`, `ledgerSeq`). Redis `evt:{eventId}`, `lastsighting:{caseId}`, `cache:candidates:*`. Cloudinary authenticated evidence assets.
 
-### Phase 42b: Sightings, dwell merging and stored images
-- Mongo `sightings`, `sighting_images`. Cloudinary sighting assets. Pinecone `trail`. Redis `camloc:{cameraId}`, `cache:sightings:*`.
+### Phase 42b: Sightings, dwell merging and stored images (built)
+- Mongo `sightings` (`firstSeenUtc`, `lastSeenUtc`, `location` snapshot, `frameCount`, `candidateCount`, `status`), `sighting_images` (`sightingId`, `kind` `face|body|context|thumb`, `publicId`, `sha256`, `ledgerSeq`). Cloudinary sighting assets (160 px thumbnails). Pinecone `trail`. Redis `camloc:{cameraId}`, `cache:sightings:*`.
 
 ### Phase 42c: Verification policy, readiness gate and re-evaluation
 - Mongo `verification_settings`; `cases.autoVerify`, `cameras.autoVerifyEnabled`, decision record in `sightings.decision`. Redis `verif:paused`, `verif:overrides`.

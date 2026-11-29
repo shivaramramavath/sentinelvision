@@ -29,6 +29,7 @@ import { TimeService } from '../../../libs/common/time/time.service.js';
 import { ConfigurationModule } from '../../../libs/configuration/configuration.module.js';
 import { DatabaseModule } from '../../../libs/infrastructure/database/database.module.js';
 import { CacheModule } from '../../../libs/infrastructure/cache/cache.module.js';
+import { MlClientModule } from '../../../libs/infrastructure/ml/ml.module.js';
 import { RedisModule } from '../../../libs/infrastructure/redis/redis.module.js';
 import { WebsocketModule } from '../../../libs/infrastructure/websocket/websocket.module.js';
 import { VectorModule } from '../../../libs/infrastructure/external/vector/vector.module.js';
@@ -46,6 +47,7 @@ import { LoggingModule } from '../../../libs/observability/logging/logging.modul
     RedisModule,
     WebsocketModule,
     CacheModule,
+    MlClientModule,
     VectorModule,
     StorageModule,
     ObservabilityHealthModule,

@@ -3,10 +3,12 @@ import { MongooseModule } from '@nestjs/mongoose';
 import { StorageModule } from '../../libs/infrastructure/storage/storage.module.js';
 import { CasesModule } from '../cases/cases.module.js';
 import { ReferencesCacheListener } from './application/listeners/references-cache.listener.js';
+import { ReferenceEnrollmentListener } from './application/listeners/reference-enrollment.listener.js';
 import { ReferenceImageMapper } from './application/mappers/reference-image.mapper.js';
 import { CheckReferencePhotoUseCase } from './application/use-cases/check-reference-photo.use-case.js';
 import { DeleteReferenceUseCase } from './application/use-cases/delete-reference.use-case.js';
 import { ListReferencesUseCase } from './application/use-cases/list-references.use-case.js';
+import { RetryReferenceEnrollmentUseCase } from './application/use-cases/retry-reference-enrollment.use-case.js';
 import { UploadReferenceUseCase } from './application/use-cases/upload-reference.use-case.js';
 import { CountValidator } from './application/validators/count.validator.js';
 import { DimensionValidator } from './application/validators/dimension.validator.js';
@@ -71,11 +73,18 @@ import {
     },
     { provide: ML_ENROLL_CHECK_CLIENT, useClass: HttpMlEnrollCheckClient },
     ReferencesCacheListener,
+    ReferenceEnrollmentListener,
     CheckReferencePhotoUseCase,
     UploadReferenceUseCase,
     ListReferencesUseCase,
     DeleteReferenceUseCase,
+    RetryReferenceEnrollmentUseCase,
   ],
-  exports: [REFERENCE_IMAGE_REPOSITORY, ReferenceImageMapper],
+  exports: [
+    REFERENCE_IMAGE_REPOSITORY,
+    ReferenceImageMapper,
+    ReferencesObjectCacheService,
+    ReferencesListCacheService,
+  ],
 })
 export class ReferencesModule {}

@@ -4,6 +4,7 @@ import { ConfigurationModule } from '../../../libs/configuration/configuration.m
 import { CacheModule } from '../../../libs/infrastructure/cache/cache.module.js';
 import { DatabaseModule } from '../../../libs/infrastructure/database/database.module.js';
 import { MessagingModule } from '../../../libs/infrastructure/messaging/messaging.module.js';
+import { MlClientModule } from '../../../libs/infrastructure/ml/ml.module.js';
 import { OutboxRelayModule } from '../../../libs/infrastructure/messaging/outbox/outbox-relay.module.js';
 import { RedisModule } from '../../../libs/infrastructure/redis/redis.module.js';
 import { WebsocketModule } from '../../../libs/infrastructure/websocket/websocket.module.js';
@@ -13,6 +14,7 @@ import { CamerasQueueModule } from '../../../modules/cameras/cameras-queue.modul
 import { ConsentQueueModule } from '../../../modules/consent/consent-queue.module.js';
 import { EmailProcessor } from '../../../modules/mail/infrastructure/messaging/processors/email.processor.js';
 import { MailModule } from '../../../modules/mail/mail.module.js';
+import { ReferencesQueueModule } from '../../../modules/references/references-queue.module.js';
 import { StreamQueueModule } from '../../../modules/stream/infrastructure/messaging/stream-queue.module.js';
 
 @Module({
@@ -25,12 +27,14 @@ import { StreamQueueModule } from '../../../modules/stream/infrastructure/messag
     WebsocketModule,
     CacheModule,
     MessagingModule,
+    MlClientModule,
     OutboxRelayModule,
     MailModule,
     AuditQueueModule,
     StreamQueueModule,
     CamerasQueueModule,
     ConsentQueueModule,
+    ReferencesQueueModule,
   ],
   providers: [EmailProcessor],
 })

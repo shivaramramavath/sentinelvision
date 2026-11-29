@@ -1,0 +1,72 @@
+import { Inject, Injectable } from '@nestjs/common';
+import { APP_CONFIG } from '../../configuration/configuration.module.js';
+import type { AppConfig } from '../../configuration/env.schema.js';
+import { BaseMLClient } from './base-ml.client.js';
+import type {
+  EnrollRequest,
+  EnrollResponse,
+  IMlClient,
+  MatchResult,
+} from './ml-client.interface.js';
+
+@Injectable()
+export class FastApiClient extends BaseMLClient implements IMlClient {
+  constructor(@Inject(APP_CONFIG) config: AppConfig) {
+    super(config.ML_SERVICE_URL, config.ML_SERVICE_TOKEN);
+  }
+
+  async enroll(req: EnrollRequest): Promise<EnrollResponse> {
+    return this.requestJson<EnrollResponse>(
+      '/enroll',
+      {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(req),
+      },
+      { timeoutMs: 10_000, retries: 2 },
+    );
+  }
+
+  async embedReid(image: Buffer): Promise<number[]> {
+    const form = new FormData();
+    form.append(
+      'file',
+      new Blob([new Uint8Array(image)], { type: 'image/jpeg' }),
+      'crop.jpg',
+    );
+    const res = await this.requestJson<{ vector: number[] }>(
+      '/embed/reid',
+      { method: 'POST', body: form },
+      { timeoutMs: 5000, retries: 1 },
+    );
+    return res.vector;
+  }
+
+  async match(_images: Buffer[]): Promise<MatchResult[]> {
+    return [];
+  }
+
+  async deleteByCase(caseId: string): Promise<void> {
+    await this.requestJson<{ ok: boolean }>(
+      '/vectors/delete-by-case',
+      {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ caseId }),
+      },
+      { timeoutMs: 5000, retries: 2 },
+    );
+  }
+
+  async deleteByReference(referenceId: string): Promise<void> {
+    await this.requestJson<{ ok: boolean }>(
+      '/vectors/delete-by-reference',
+      {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ referenceId }),
+      },
+      { timeoutMs: 5000, retries: 2 },
+    );
+  }
+}

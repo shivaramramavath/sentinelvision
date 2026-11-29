@@ -37,6 +37,7 @@ import {
 import { CheckReferencePhotoUseCase } from '../../application/use-cases/check-reference-photo.use-case.js';
 import { DeleteReferenceUseCase } from '../../application/use-cases/delete-reference.use-case.js';
 import { ListReferencesUseCase } from '../../application/use-cases/list-references.use-case.js';
+import { RetryReferenceEnrollmentUseCase } from '../../application/use-cases/retry-reference-enrollment.use-case.js';
 import { UploadReferenceUseCase } from '../../application/use-cases/upload-reference.use-case.js';
 
 const CHECK_RATE_LIMIT_MAX = 10;
@@ -56,6 +57,7 @@ export class ReferencesController {
     private readonly uploadReferences: UploadReferenceUseCase,
     private readonly listReferences: ListReferencesUseCase,
     private readonly deleteReference: DeleteReferenceUseCase,
+    private readonly retryEnrollment: RetryReferenceEnrollmentUseCase,
     @Inject(REDIS_CLIENT) private readonly redis: Redis,
   ) {}
 
@@ -147,5 +149,17 @@ export class ReferencesController {
     @CurrentUser() user: AccessClaims,
   ): Promise<void> {
     await this.deleteReference.execute({ caseId, refId, actorId: user.sub });
+  }
+
+  @Post(':refId/retry')
+  @Roles(Role.SuperAdmin, Role.Investigator)
+  @Permissions(Permission.ReferencesWrite)
+  @HttpCode(HttpStatus.ACCEPTED)
+  async retry(
+    @Param('id') caseId: string,
+    @Param('refId') refId: string,
+    @CurrentUser() user: AccessClaims,
+  ): Promise<{ queued: boolean }> {
+    return this.retryEnrollment.execute({ caseId, refId, actorId: user.sub });
   }
 }

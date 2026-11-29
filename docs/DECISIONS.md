@@ -93,3 +93,8 @@
 - Context: Public Re-ID benchmarks (Market-1501, MSMT17) suffer domain shift on local campus cameras.
 - Decision: Standardise training behind `BaseModelTrainer`, `BaseEvaluator`, `BasePreprocessor`, and `BasePipeline`, train on public sets with ID+label-smoothing and batch-hard triplet loss, measure the domain gap on the frozen own-split validation set, optionally fine-tune at `lr=1e-5`, and select/export checkpoints strictly on validation metrics with SHA-256 manifests marked `pending`.
 - Consequences: Failed validation gates raise `ModelEvaluationFailed` and export nothing; test splits remain untouched until Phase 58/59.
+
+## Phase 39: Fusion calibration & strict no-artifact refusal
+- Context: Raw logistic/GBT scores are not calibrated probabilities and cannot support precision-constrained auto-verification thresholds without calibration.
+- Decision: Train on the train split only, calibrate on a strictly identity-disjoint calibration split (Isotonic for `N > 1000`, Platt otherwise), select `autoThreshold` and `faceOnlyStrict` using a 95% Clopper-Pearson lower bound, and refuse candidate emission (`FUSION_NOT_READY` 503 on `/fuse`) when no active calibrated artifact is loaded.
+- Consequences: Guessed default weights are never used in production; unmet precision targets set `targetMet: false` and keep the readiness gate closed.

@@ -4,6 +4,10 @@ One entry per phase, newest first. Format: Added, Changed, Removed, Docs updated
 
 ## Unreleased
 
+### Phase 39: Fusion training and calibration (2026-11-29)
+- Added: `FusionFeatures` / `FusionDatasetBuilder` (`ml-service/src/models/classical/fusion/features.py`), `FusionModel` / `LogisticFusion` / `GbtFusion` (`fusion_model.py`, `logistic.py`, `gbt.py`), `FusionTrainer` / `FusionEvaluator` (`fusion_trainer.py`), `Calibrator` / `IsotonicCalibrator` / `PlattCalibrator` + 15-bin ECE/Brier + Clopper-Pearson threshold selector (`calibrator.py`, `isotonic.py`, `platt.py`), `FusionArtifactLoader` / `save_fusion_artifact` (`artifact_loader.py`), `POST /fuse` (`FUSION_NOT_READY` 503 refusal without active artifact) & `GET /models` fusion status (`ml-service/src/api/routes/{fuse,models}.py`), backend `ModelsModule` (`model_versions` schema + `GET /api/v1/models`), `scripts/train_fusion.py`, and tests (`test_fusion_features.py`, `test_fusion_trainer.py`, `test_fusion_calibration.py`, `test_fuse.py`).
+- Docs updated: `DECISIONS.md`, `DATA_MODEL.md`, `ARCHITECTURE.md`, `FEATURES.md`, `TESTING.md`, `PROGRESS.md`, `CHANGELOG.md`.
+
 ### Phase 38b: Re-ID training pipeline (2026-11-29)
 - Added: `BaseModelTrainer`, `BaseEvaluator`, `BasePreprocessor`, `BasePipeline` (`ml-service/src/core/base_*.py`), `Market1501Dataset`/`Msmt17Dataset`/`CampusDataset`, `PKSampler`, `ReidAugmenter` (`ml-service/src/training/reid/{datasets,samplers,augment}.py`), `OsnetReidModel` (`ml-service/src/models/deep_learning/reid.py`), `ReidTrainer` (`trainer.py`), `ReidEvaluator` (`evaluator.py`), `TrainingPipeline` + `ModelEvaluationFailed` (`training_pipeline.py`), `configs/reid_osnet.yaml`, `export_reid_artifact` (`export.py`), CLI `python -m src.training.reid.train`, and 6 unit test suites.
 - Docs updated: `ARCHITECTURE.md`, `DECISIONS.md`, `ENVIRONMENT.md`, `TESTING.md`, `FEATURES.md`, `PROGRESS.md`, `CHANGELOG.md`.

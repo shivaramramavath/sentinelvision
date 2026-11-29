@@ -1,7 +1,6 @@
-import { EmptyState } from '@/shared/components/feedback/empty-state';
+import { SightingsTab } from '@/features/cases/components/sightings-tab';
 
-export default function CaseSightingsStubPage() {
-  return (
-    <EmptyState title="Sightings" description="Verified sightings timeline arrives in Phase 36." />
-  );
+export default async function CaseSightingsPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  return <SightingsTab caseId={id} />;
 }

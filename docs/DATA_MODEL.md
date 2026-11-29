@@ -180,8 +180,8 @@ All vectors of a case are deleted when the case closes.
 ### Phase 41: ML performance and capacity
 - Files: exported models and benchmark CSVs.
 
-### Phase 42: Candidates and evidence
-- Mongo `candidates`, `evidence`. Redis `lastsighting:{caseId}`, `cache:candidates:*`. Cloudinary evidence assets.
+### Phase 42: Candidates and evidence (built)
+- Mongo `candidates` (`eventId` unique, `location` snapshot, `tsUtc`, `evidenceStatus`, `verification`), `evidence` (`candidateId`, `caseId`, `kind`, `publicId`, `sha256`, `ledgerSeq`). Redis `evt:{eventId}`, `lastsighting:{caseId}`, `cache:candidates:*`. Cloudinary authenticated evidence assets.
 
 ### Phase 42b: Sightings, dwell merging and stored images
 - Mongo `sightings`, `sighting_images`. Cloudinary sighting assets. Pinecone `trail`. Redis `camloc:{cameraId}`, `cache:sightings:*`.

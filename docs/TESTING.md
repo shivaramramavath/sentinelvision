@@ -88,3 +88,4 @@ Every integration test run uses `withTestNamespace()` (`backend/test/support/nam
 | [TBD] | | | | | |
 | 40b | Unit + API (`test_verification_evidence.py`, `test_trail_and_compare.py`, `test_event_contracts.py`) | Passed locally with fake vector store and stubbed models; real multi-day annotated clip metrics `BLOCKED` (no live Pinecone or real multi-camera clips configured). |
 | 41 | Unit (`test_perf_and_capacity.py`) | Passed locally (5/5); real 10-min GPU replay, 1h GPU leak check, and 1000-real-crop ONNX/TRT parity `BLOCKED` (no GPU/trained weights). |
+| 42 | Unit (`candidates-evidence.spec.ts`) | Passed locally (3/3: Redis `SET NX` dedup + 3-retry DLQ, candidate ingest + `lastsighting`, expired Redis failure + SHA-256 verification + 300s signed URL audit); live Kafka/Mongo/Cloudinary load `BLOCKED` (p95 `< 300 ms` unmeasured in prod env). |

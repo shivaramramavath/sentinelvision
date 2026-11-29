@@ -184,8 +184,8 @@ Status: planned. Base path `/api/v1`. Roles: super_admin, investigator, reviewer
 ### Phase 41: ML performance and capacity
 - None.
 
-### Phase 42: Candidates and evidence
-- API: `GET /candidates`, `GET /candidates/:id`, `GET /evidence/:id/signed-url`. Kafka: consumes `matches.candidate`, produces `candidates.emitted`. Queue: `evidence-store`.
+### Phase 42: Candidates and evidence (built)
+- API: `GET /candidates` (filters `caseId`, `band`, `status`, `cursor`, `limit`), `GET /candidates/:id`, `GET /evidence/:id/signed-url` (300 s TTL, audited). Kafka: consumes `matches.candidate`, produces `candidates.emitted`. Queue: `evidence-store`.
 
 ### Phase 42b: Sightings, dwell merging and stored images
 - API: `GET /cases/:id/sightings`, `GET /sightings/:id`, `GET /sightings/:id/images/:imageId/signed-url`. Queue: `trail-sync`.

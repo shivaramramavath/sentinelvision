@@ -63,7 +63,7 @@ Tick a phase only when code, tests, docs and commits are done. Add the final com
 - [x] Phase 41: ML performance and capacity
 
 ## Part 7: Review and results
-- [ ] Phase 42: Candidates and evidence
+- [x] Phase 42: Candidates and evidence
 - [ ] Phase 42b: Sightings, dwell merging and stored images
 - [ ] Phase 42c: Verification policy, readiness gate and re-evaluation
 - [ ] Phase 43: Alerts and notifications

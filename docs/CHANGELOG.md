@@ -4,6 +4,10 @@ One entry per phase, newest first. Format: Added, Changed, Removed, Docs updated
 
 ## Unreleased
 
+### Phase 42: Candidates and evidence (2026-11-29)
+- Added: 4-layer `CandidatesModule` & `CandidatesQueueModule` (`CandidateEventHandler`, `CandidateKafkaConsumer`, `CandidateSchema`, `20261129-0400-create-candidates-and-evidence` migration, `IngestCandidateUseCase`, `ListCandidatesUseCase`, `GetCandidateUseCase`, `CandidatesController` `GET /candidates` & `GET /candidates/:id`), 4-layer `EvidenceModule` & `EvidenceQueueModule` (`EvidenceSchema`, `StoreEvidenceUseCase`, `GetEvidenceUrlUseCase`, `EvidenceProcessor` on `evidence-store`, `EvidenceController` `GET /evidence/:id/signed-url`), frontend `SightingsTab` & `features/candidates/*`, and `backend/test/unit/candidates-evidence.spec.ts`.
+- Docs updated: `API.md`, `DATA_MODEL.md`, `EVENTS.md`, `DATA_FLOW.md`, `SECURITY.md`, `CODEMAP.md`, `FEATURES.md`, `PROGRESS.md`, `CHANGELOG.md`, `TESTING.md`.
+
 ### Phase 41: ML performance and capacity (2026-11-29)
 - Added: `StageProfiler` & `StageBudget` (`ml-service/src/inference/perf/profiler.py`) wired into `PipelineRunner` (`PIPELINE_STAGE_DURATION`), `DynamicBatcher` (`batcher.py`), `IInferenceBackend` / `BaseBackendPredictor` with `TorchBackend`, `OnnxBackend`, `TensorRtBackend` (`backends/`), `export_to_onnx` (`onnx_export.py`), `check_embedding_parity` (`parity_check.py`), `MemoryLeakChecker` & `configure_gpu_memory_fraction` (`memory.py`) + `TrackStateStore` `max_tracks` cap, `StreamLoadTester` & `write_benchmark_csv` (`loadtest.py`), `EMBEDDER_BACKEND` setting (`settings.py`), and `test_perf_and_capacity.py`.
 - Docs updated: `PERFORMANCE.md`, `TESTING.md`, `RUNBOOK.md`, `ARCHITECTURE.md`, `DECISIONS.md`, `PROGRESS.md`, `CHANGELOG.md`.

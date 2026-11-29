@@ -26,7 +26,7 @@ Client subscriptions: `subscribe.case` (`{ caseId }`), `subscribe.camera` (`{ ca
 | detections.person | 6 | cameraId | ML | ML | 7 d (604800000 ms) |
 | tracks.updated | 6 | cameraId | ML (Phase 36 built) | ML | 7 d (604800000 ms) |
 | matches.candidate (with optional evidence & verification blocks, version 1) | 3 | caseId | ML (Phase 40/40b built) | worker | 7 d (604800000 ms) |
-| candidates.emitted | 3 | caseId | worker | worker | 7 d (604800000 ms) |
+| candidates.emitted | 3 | caseId | worker (Phase 42 built) | worker | 7 d (604800000 ms) |
 | camera.events | 3 | cameraId | worker | sampler | 7 d (604800000 ms) |
 | audit.events | 1 | none | all | worker | 7 d (604800000 ms) |
 | frames.raw.dlq, tracks.updated.dlq, matches.candidate.dlq | 1 each | - | consumers | operations | 30 d (2592000000 ms) |

@@ -5,7 +5,9 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { useState } from 'react';
 import { Can } from '@/features/auth/components/can';
+import { useReferences } from '@/features/references/hooks/use-references';
 import { ApiError } from '@/infrastructure/api/errors/api-error';
+import { Badge } from '@/shared/components/ui/badge';
 import { Button } from '@/shared/components/ui/button';
 import {
   Dialog,
@@ -32,7 +34,9 @@ import { StatusBadge } from './status-badge';
 
 export function CaseHeader({ caseId }: { caseId: string }) {
   const { data: c, isLoading, error } = useCase(caseId);
+  const { data: references = [] } = useReferences(caseId);
   const { activateCase, changeStatus, closeCase, reopenCase } = useCaseMutations();
+  const enrolledCount = references.filter((r) => r.enrollmentStatus === 'enrolled').length;
 
   const [statusDialogOpen, setStatusDialogOpen] = useState(false);
   const [targetStatus, setTargetStatus] = useState<CaseStatus>('found');
@@ -119,9 +123,14 @@ export function CaseHeader({ caseId }: { caseId: string }) {
             <h1 className="text-2xl font-semibold tracking-tight">{c.personName}</h1>
             <span className="font-mono text-sm text-muted-foreground">{c.caseNumber}</span>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <StatusBadge status={c.status} />
             <PriorityBadge priority={c.priority} />
+            <Badge variant={enrolledCount > 0 ? 'secondary' : 'outline'}>
+              {enrolledCount > 0
+                ? `Watchlist: ${enrolledCount} ${enrolledCount === 1 ? 'photo' : 'photos'} active`
+                : 'Not searchable yet'}
+            </Badge>
           </div>
         </div>
 

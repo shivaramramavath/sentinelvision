@@ -71,6 +71,17 @@ export class ReferencesService extends BaseApiService {
       throw this.mapError(error);
     }
   }
+
+  async retryEnrollment(caseId: string, refId: string): Promise<{ queued: boolean }> {
+    try {
+      const { data } = await this.client.post<{ queued: boolean }>(
+        `/cases/${encodeURIComponent(caseId)}/references/${encodeURIComponent(refId)}/retry`,
+      );
+      return data;
+    } catch (error) {
+      throw this.mapError(error);
+    }
+  }
 }
 
 export const referencesService = new ReferencesService();

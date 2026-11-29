@@ -5,7 +5,7 @@ import { Can } from '@/features/auth/components/can';
 import { useCase, useCaseMutations } from '@/features/cases/hooks/use-cases';
 import { Button } from '@/shared/components/ui/button';
 import { Skeleton } from '@/shared/components/ui/skeleton';
-import { useDeleteReference, useReferences } from '../hooks/use-references';
+import { useDeleteReference, useReferences, useRetryReference } from '../hooks/use-references';
 import type { ReferenceDto } from '../types/reference.types';
 import { ReferenceGrid } from './reference-grid';
 import { ReferenceUploader } from './reference-uploader';
@@ -14,6 +14,7 @@ export function ReferencesTabWorkspace({ caseId }: { caseId: string }) {
   const { data: caseData } = useCase(caseId);
   const { data: references = [], isLoading } = useReferences(caseId);
   const deleteMutation = useDeleteReference(caseId);
+  const retryMutation = useRetryReference(caseId);
   const { activateCase } = useCaseMutations();
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
@@ -26,6 +27,15 @@ export function ReferencesTabWorkspace({ caseId }: { caseId: string }) {
       await deleteMutation.mutateAsync(ref.id);
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : 'Failed to delete reference');
+    }
+  };
+
+  const handleRetry = async (ref: ReferenceDto) => {
+    setErrorMsg(null);
+    try {
+      await retryMutation.mutateAsync(ref.id);
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : 'Failed to retry enrollment');
     }
   };
 
@@ -57,7 +67,9 @@ export function ReferencesTabWorkspace({ caseId }: { caseId: string }) {
         <ReferenceGrid
           references={references}
           onDelete={handleDelete}
+          onRetry={handleRetry}
           isDeleting={deleteMutation.isPending}
+          isRetrying={retryMutation.isPending}
         />
       )}
 

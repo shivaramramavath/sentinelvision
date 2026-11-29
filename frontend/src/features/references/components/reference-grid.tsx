@@ -8,10 +8,18 @@ import { ReferenceViewer } from './reference-viewer';
 interface ReferenceGridProps {
   references: ReferenceDto[];
   onDelete: (ref: ReferenceDto) => void;
+  onRetry?: (ref: ReferenceDto) => void;
   isDeleting?: boolean;
+  isRetrying?: boolean;
 }
 
-export function ReferenceGrid({ references, onDelete, isDeleting = false }: ReferenceGridProps) {
+export function ReferenceGrid({
+  references,
+  onDelete,
+  onRetry,
+  isDeleting = false,
+  isRetrying = false,
+}: ReferenceGridProps) {
   const [selected, setSelected] = useState<ReferenceDto | null>(null);
 
   if (references.length === 0) {
@@ -31,7 +39,9 @@ export function ReferenceGrid({ references, onDelete, isDeleting = false }: Refe
             reference={ref}
             onView={setSelected}
             onDelete={onDelete}
+            onRetry={onRetry}
             isDeleting={isDeleting}
+            isRetrying={isRetrying}
           />
         ))}
       </div>

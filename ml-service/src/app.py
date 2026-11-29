@@ -6,10 +6,12 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from src.api.middleware.request_id import RequestIdMiddleware
+from src.api.routes.detect import router as detect_router
 from src.api.routes.enroll import router as enroll_router
 from src.api.routes.health import router as health_router
 from src.api.routes.metrics import router as metrics_router
 from src.api.routes.models import router as models_router
+from src.api.routes.quality import router as quality_router
 from src.config.settings import get_settings
 from src.core.exceptions.errors import register_exception_handlers
 from src.core.tracing import init_otel
@@ -17,11 +19,13 @@ from src.infrastructure.logging.logger import configure_logging
 from src.infrastructure.pinecone.client import create_pinecone_client
 from src.infrastructure.redis.client import create_redis_client
 from src.models.registry.model_registry import ModelRegistry
+from src.models.registry.setup import register_default_models
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     settings = get_settings()
+    register_default_models(app.state.model_registry, settings)
     app.state.redis = create_redis_client(settings)
     app.state.pinecone = create_pinecone_client(settings)
     try:
@@ -40,6 +44,8 @@ def create_app() -> FastAPI:
     app.include_router(metrics_router)
     app.include_router(models_router)
     app.include_router(enroll_router)
+    app.include_router(detect_router)
+    app.include_router(quality_router)
     init_otel(app)
     return app
 

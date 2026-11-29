@@ -1,5 +1,7 @@
 """FastAPI application factory with lifespan client management."""
 
+import asyncio
+import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
@@ -24,12 +26,22 @@ from src.infrastructure.redis.client import create_redis_client
 from src.models.classical.fusion.artifact_loader import FusionArtifactLoader
 from src.models.registry.model_registry import ModelRegistry
 from src.models.registry.setup import register_default_models
+from src.models.registry.startup import load_and_verify_active_artifacts
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     settings = get_settings()
     register_default_models(app.state.model_registry, settings)
+    reg_state = load_and_verify_active_artifacts(
+        settings.model_dir,
+        expected_embedding_dim=settings.embedding_dim,
+    )
+    app.state.artifact_registry = reg_state.artifact_registry
+    app.state.active_versions = reg_state.active_versions
+    app.state.registry_errors = reg_state.integrity_errors
+    app.state.fusion_bundle = reg_state.fusion_bundle
+
     app.state.redis = create_redis_client(settings)
     app.state.pinecone = create_pinecone_client(settings)
     app.state.vector_store = PineconeStore(
@@ -37,9 +49,35 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         face_index_name=settings.pinecone_index_face,
         reid_index_name=settings.pinecone_index_reid,
     )
+
+    async def _watch_models_changed() -> None:
+        logger = logging.getLogger(__name__)
+        try:
+            pubsub = app.state.redis.pubsub()
+            await pubsub.subscribe("models:changed")
+            async for msg in pubsub.listen():
+                if msg.get("type") != "message":
+                    continue
+                new_state = load_and_verify_active_artifacts(
+                    settings.model_dir,
+                    expected_embedding_dim=settings.embedding_dim,
+                )
+                app.state.artifact_registry = new_state.artifact_registry
+                app.state.active_versions = new_state.active_versions
+                app.state.registry_errors = new_state.integrity_errors
+                app.state.fusion_bundle = new_state.fusion_bundle
+                logger.info("Reloaded active models on models:changed")
+        except asyncio.CancelledError:
+            raise
+        except Exception:
+            logger.debug("models:changed listener stopped")
+
+    watcher_task = asyncio.create_task(_watch_models_changed(), name="models-changed-watcher")
     try:
         yield
     finally:
+        watcher_task.cancel()
+        await asyncio.gather(watcher_task, return_exceptions=True)
         await app.state.redis.aclose()
 
 

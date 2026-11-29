@@ -73,6 +73,9 @@ async def get_ready(
         "kafka": kafka_res,
         "pinecone": pinecone_res,
     }
+    registry_errors: dict[str, str] = getattr(request.app.state, "registry_errors", {})
+    if registry_errors:
+        checks["models"] = {"ok": False, "errors": registry_errors}
     all_ok = all(item["ok"] for item in checks.values())
     if not all_ok:
         raise MLServiceError(

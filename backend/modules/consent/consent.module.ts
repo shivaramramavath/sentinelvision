@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { CamerasModule } from '../cameras/cameras.module.js';
 import { ConsentCacheListener } from './application/listeners/consent-cache.listener.js';
+import { ConsentEnforcementListener } from './application/listeners/consent-enforcement.listener.js';
 import { ConsentRecordMapper } from './application/mappers/consent-record.mapper.js';
 import { ConsentService } from './application/services/consent.service.js';
 import { CreateConsentUseCase } from './application/use-cases/create-consent.use-case.js';
@@ -37,6 +38,7 @@ import { InternalCamerasController } from './presentation/controllers/internal-c
     { provide: CONSENT_RECORD_REPOSITORY, useClass: ConsentRecordRepository },
     ConsentService,
     ConsentCacheListener,
+    ConsentEnforcementListener,
     CreateConsentUseCase,
     RenewConsentUseCase,
     RevokeConsentUseCase,

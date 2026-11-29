@@ -11,6 +11,7 @@ export interface EnsureCameraPathsInput {
   type: CameraType;
   encryptedSourceUrl?: string;
   record: boolean;
+  aiEnabled?: boolean;
 }
 
 export interface PathStatus {
@@ -22,6 +23,7 @@ export interface PathStatus {
 export interface IStreamServer {
   ensureCameraPaths(input: EnsureCameraPathsInput): Promise<StreamPaths>;
   removeCameraPaths(id: string): Promise<void>;
+  disableAiPath(id: string): Promise<void>;
   kickPublisher(path: string): Promise<void>;
   getPathStatus(path: string): Promise<PathStatus>;
 }

@@ -10,6 +10,7 @@ import { WebsocketModule } from '../../../libs/infrastructure/websocket/websocke
 import { LoggingModule } from '../../../libs/observability/logging/logging.module.js';
 import { AuditQueueModule } from '../../../modules/audit/infrastructure/messaging/audit-queue.module.js';
 import { CamerasQueueModule } from '../../../modules/cameras/cameras-queue.module.js';
+import { ConsentQueueModule } from '../../../modules/consent/consent-queue.module.js';
 import { EmailProcessor } from '../../../modules/mail/infrastructure/messaging/processors/email.processor.js';
 import { MailModule } from '../../../modules/mail/mail.module.js';
 import { StreamQueueModule } from '../../../modules/stream/infrastructure/messaging/stream-queue.module.js';
@@ -29,6 +30,7 @@ import { StreamQueueModule } from '../../../modules/stream/infrastructure/messag
     AuditQueueModule,
     StreamQueueModule,
     CamerasQueueModule,
+    ConsentQueueModule,
   ],
   providers: [EmailProcessor],
 })

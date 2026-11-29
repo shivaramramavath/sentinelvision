@@ -21,6 +21,12 @@ import {
   DEVICE_EVENTS,
   DeviceRevoked,
 } from '../../../devices/domain/events/device.events.js';
+import {
+  CONSENT_EVENTS,
+  type ConsentCreated,
+  type ConsentRenewed,
+  type ConsentRevoked,
+} from '../../../consent/domain/events/consent.events.js';
 import type { IDeviceRepository } from '../../../devices/domain/interfaces/camera-device-repository.interface.js';
 import type { IStreamServer } from '../../domain/interfaces/stream-server.interface.js';
 import type { StreamProvisionJob } from '../../infrastructure/messaging/contracts/stream-provision.job.js';
@@ -127,6 +133,45 @@ export class StreamProvisioningListener extends BaseEventHandler {
 
       await this.streamServer.kickPublisher(`cam_${cameraId}`);
       await this.removePaths.execute({ cameraId });
+    });
+  }
+
+  @OnEvent(CONSENT_EVENTS.Created)
+  async onConsentCreated(event: ConsentCreated): Promise<void> {
+    await this.runSafely(
+      CONSENT_EVENTS.Created,
+      async () => {
+        await this.provisionPaths.execute({ cameraId: event.cameraId });
+      },
+      async () => {
+        await this.enqueueRetry({
+          action: 'provision',
+          cameraId: event.cameraId,
+        });
+      },
+    );
+  }
+
+  @OnEvent(CONSENT_EVENTS.Renewed)
+  async onConsentRenewed(event: ConsentRenewed): Promise<void> {
+    await this.runSafely(
+      CONSENT_EVENTS.Renewed,
+      async () => {
+        await this.provisionPaths.execute({ cameraId: event.cameraId });
+      },
+      async () => {
+        await this.enqueueRetry({
+          action: 'provision',
+          cameraId: event.cameraId,
+        });
+      },
+    );
+  }
+
+  @OnEvent(CONSENT_EVENTS.Revoked)
+  async onConsentRevoked(event: ConsentRevoked): Promise<void> {
+    await this.runSafely(CONSENT_EVENTS.Revoked, async () => {
+      await this.streamServer.disableAiPath(event.cameraId);
     });
   }
 

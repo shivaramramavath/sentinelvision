@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 import { CamerasModule } from '../cameras/cameras.module.js';
+import { ConsentModule } from '../consent/consent.module.js';
 import { DevicesModule } from '../devices/devices.module.js';
 import { StreamProvisioningListener } from './application/listeners/stream-provisioning.listener.js';
 import { PublishTokenService } from './application/services/publish-token.service.js';
@@ -21,7 +22,7 @@ import {
 } from './stream.tokens.js';
 
 @Module({
-  imports: [CamerasModule, DevicesModule],
+  imports: [CamerasModule, ConsentModule, DevicesModule],
   controllers: [MediaMtxAuthController, StreamController],
   providers: [
     {

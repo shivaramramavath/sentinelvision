@@ -75,20 +75,27 @@ export class MediaMtxAdapter implements IStreamServer {
       record: false,
     };
 
-    // Derived AI substream: transcodes ingest to 960x540 @ 5fps when ingest becomes ready.
-    const aiConfig: MediaMtxPathConfig = {
-      source: 'publisher',
-      record: false,
-    };
-    ingestConfig.runOnReady =
-      `ffmpeg -hide_banner -loglevel error -rtsp_transport tcp -i "${ingestRtspUrl}" ` +
-      `-vf scale=960:540 -r 5 -an -c:v libx264 -preset ultrafast -tune zerolatency ` +
-      `-f rtsp -rtsp_transport tcp "${aiRtspUrl}"`;
-    ingestConfig.runOnReadyRestart = true;
+    // Derived AI substream: transcodes ingest to 960x540 @ 5fps when ingest becomes ready (only if AI-eligible).
+    const aiEnabled = input.aiEnabled ?? true;
+    if (aiEnabled) {
+      const aiConfig: MediaMtxPathConfig = {
+        source: 'publisher',
+        record: false,
+      };
+      ingestConfig.runOnReady =
+        `ffmpeg -hide_banner -loglevel error -rtsp_transport tcp -i "${ingestRtspUrl}" ` +
+        `-vf scale=960:540 -r 5 -an -c:v libx264 -preset ultrafast -tune zerolatency ` +
+        `-f rtsp -rtsp_transport tcp "${aiRtspUrl}"`;
+      ingestConfig.runOnReadyRestart = true;
 
-    await this.upsertPath(paths.ingest, ingestConfig);
-    await this.upsertPath(paths.preview, previewConfig);
-    await this.upsertPath(paths.ai, aiConfig);
+      await this.upsertPath(paths.ingest, ingestConfig);
+      await this.upsertPath(paths.preview, previewConfig);
+      await this.upsertPath(paths.ai, aiConfig);
+    } else {
+      await this.upsertPath(paths.ingest, ingestConfig);
+      await this.upsertPath(paths.preview, previewConfig);
+      await this.deletePath(paths.ai);
+    }
 
     this.logger.log(
       `Provisioned MediaMTX paths for camera ${input.id}: ${paths.ingest}, ${paths.preview}, ${paths.ai}`,
@@ -105,6 +112,12 @@ export class MediaMtxAdapter implements IStreamServer {
       this.deletePath(paths.ingest),
     ]);
     this.logger.log(`Removed MediaMTX paths for camera ${id}`);
+  }
+
+  async disableAiPath(id: string): Promise<void> {
+    const paths = buildCameraStreamPaths(id);
+    await this.deletePath(paths.ai);
+    this.logger.log(`Disabled MediaMTX AI path for camera ${id}`);
   }
 
   async kickPublisher(path: string): Promise<void> {

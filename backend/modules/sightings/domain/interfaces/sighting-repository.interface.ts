@@ -2,7 +2,10 @@ import type {
   IRepository,
   TxSessionContext,
 } from '../../../../libs/core/domain/interfaces/repository.interface.js';
-import type { SightingEntity } from '../entities/sighting.entity.js';
+import type {
+  SightingDecision,
+  SightingEntity,
+} from '../entities/sighting.entity.js';
 import type { SightingStatus } from '../enums/sighting.enums.js';
 
 export interface ISightingRepository extends IRepository<SightingEntity> {
@@ -29,6 +32,13 @@ export interface ISightingRepository extends IRepository<SightingEntity> {
   updateStatus(
     sightingId: string,
     status: SightingStatus,
+    ctx?: TxSessionContext,
+  ): Promise<void>;
+  recordDecision(
+    sightingId: string,
+    status: SightingStatus,
+    decision: SightingDecision,
+    spotCheck?: boolean,
     ctx?: TxSessionContext,
   ): Promise<void>;
 }

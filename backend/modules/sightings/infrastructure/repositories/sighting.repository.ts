@@ -4,7 +4,10 @@ import type { Model } from 'mongoose';
 import type { TxSessionContext } from '../../../../libs/core/domain/interfaces/repository.interface.js';
 import { BaseRepository } from '../../../../libs/infrastructure/database/base/base.repository.js';
 import { SightingMapper } from '../../application/mappers/sighting.mapper.js';
-import type { SightingEntity } from '../../domain/entities/sighting.entity.js';
+import type {
+  SightingDecision,
+  SightingEntity,
+} from '../../domain/entities/sighting.entity.js';
 import { SightingStatus } from '../../domain/enums/sighting.enums.js';
 import type { ISightingRepository } from '../../domain/interfaces/sighting-repository.interface.js';
 import { Sighting, type SightingDocument } from '../schemas/sighting.schema.js';
@@ -97,6 +100,27 @@ export class SightingRepository
       .updateOne(
         { _id: sightingId },
         { $set: { status } },
+        session ? { session } : undefined,
+      )
+      .exec();
+  }
+
+  async recordDecision(
+    sightingId: string,
+    status: SightingStatus,
+    decision: SightingDecision,
+    spotCheck?: boolean,
+    ctx?: TxSessionContext,
+  ): Promise<void> {
+    const session = this.getSession(ctx);
+    const $set: Record<string, unknown> = { status, decision };
+    if (spotCheck !== undefined) {
+      $set.spotCheck = spotCheck;
+    }
+    await this.model
+      .updateOne(
+        { _id: sightingId },
+        { $set },
         session ? { session } : undefined,
       )
       .exec();

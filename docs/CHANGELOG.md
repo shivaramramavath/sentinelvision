@@ -4,6 +4,10 @@ One entry per phase, newest first. Format: Added, Changed, Removed, Docs updated
 
 ## Unreleased
 
+### Phase 47: Command Center and target lock (2026-11-29)
+- Added: 4-layer `AnalyticsModule` (`OverviewService` with 15s `cache:analytics:overview`, `AnalyticsCacheListener` invalidation on case/sighting/candidate/review/camera/device events, `GetOverviewUseCase`, `GetPriorityCasesUseCase`, `GetActionQueueUseCase`, `AnalyticsController` `GET /analytics/overview`, `GET /cases/priority`, `GET /actions/queue`), frontend Command Center parallel-route dashboard (`/` with `@map`, `@stats`, `@actions` slots, `CommandMap` with 250ms batched socket marker updates & day-filtered route layer, `MapFilters`, `LayerToggles`, `StatsGrid`, `PriorityCases`, `ActionQueue`, `TargetLock`), and `backend/test/unit/analytics.spec.ts`.
+- Docs updated: `API.md`, `FEATURES.md`, `PROGRESS.md`, `TESTING.md`, `CHANGELOG.md`.
+
 ### Phase 46: Journey reconstruction (2026-11-29)
 - Added: 4-layer `JourneysModule` & `JourneysQueueModule` (`JourneySchema`, `20261129-0900-create-journeys-indexes` migration, `ViterbiJourney` k-best + `gapAwarePlausibility` + `segmentJourneySteps`, `ComputeJourneyUseCase` keeping unverified tentative, `GetJourneyUseCase`, `JourneyProcessor`, debounced `JourneyRecomputeListener`, `JourneysController` `GET /cases/:id/journey`), frontend `/tracking/[caseId]` (`TrackingWorkspace`, `JourneyMap`, `JourneyTimeline`, `RouteSwitcher`, `PlaybackControls`), and `backend/test/unit/journeys.spec.ts`.
 - Docs updated: `API.md`, `DATA_MODEL.md`, `FEATURES.md`, `PROGRESS.md`, `TESTING.md`, `CHANGELOG.md`.

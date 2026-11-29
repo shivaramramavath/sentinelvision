@@ -207,7 +207,7 @@ Status: planned. Base path `/api/v1`. Roles: super_admin, investigator, reviewer
 ### Phase 46: Journey reconstruction (built)
 - API: `GET /cases/:id/journey`. Socket: `journey.updated`. Web: `/tracking/[caseId]`.
 
-### Phase 47: Command Center and target lock
+### Phase 47: Command Center and target lock (built)
 - API: `GET /analytics/overview`, `GET /cases/priority`, `GET /actions/queue`. Web: `/` with slots `@map`, `@stats`, `@actions`.
 
 ### Phase 48: API performance

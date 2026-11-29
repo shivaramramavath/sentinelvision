@@ -70,7 +70,7 @@ Tick a phase only when code, tests, docs and commits are done. Add the final com
 - [x] Phase 44: Watchlist search
 - [x] Phase 45: Review and feedback loop
 - [x] Phase 46: Journey reconstruction
-- [ ] Phase 47: Command Center and target lock
+- [x] Phase 47: Command Center and target lock
 
 ## Part 8: Speed, UX, learning
 - [ ] Phase 48: API performance

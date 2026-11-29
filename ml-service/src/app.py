@@ -6,6 +6,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from src.api.middleware.request_id import RequestIdMiddleware
+from src.api.routes.enroll import router as enroll_router
 from src.api.routes.health import router as health_router
 from src.api.routes.metrics import router as metrics_router
 from src.api.routes.models import router as models_router
@@ -38,6 +39,7 @@ def create_app() -> FastAPI:
     app.include_router(health_router)
     app.include_router(metrics_router)
     app.include_router(models_router)
+    app.include_router(enroll_router)
     init_otel(app)
     return app
 

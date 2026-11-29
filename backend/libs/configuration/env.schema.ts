@@ -88,6 +88,12 @@ export const EnvSchema = z.object({
     .string()
     .min(16)
     .default('dev-only-stream-service-token-32c'),
+
+  ML_SERVICE_URL: z.string().url().default('http://127.0.0.1:8000'),
+  ML_SERVICE_TOKEN: z
+    .string()
+    .min(16)
+    .default('dev-only-ml-service-token-32char'),
 });
 
 export type AppConfig = z.infer<typeof EnvSchema>;

@@ -28,8 +28,8 @@ sequenceDiagram
   K->>M: consume (idempotent, built Phase 36)
   M->>M: detect, track, gate, embed (memory only, built Phase 36)
   M->>P: query active namespace (built Phase 37)
-  M->>M: normalise, temporal, plausibility, fuse, calibrate, evidence (temporal & plausibility built Phase 38)
-  M->>K: matches.candidate (with evidence)
+  M->>M: normalise, temporal, plausibility, fuse, calibrate, evidence (temporal & plausibility built Phase 38; hardneg, corroboration & emission built Phase 40)
+  M->>K: matches.candidate (with evidence, built Phase 40)
   K->>W: consume (idempotent)
   W->>A: persist candidate, merge into sighting
   A->>A: decide: auto-accept, needs human, discard

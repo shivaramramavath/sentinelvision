@@ -49,7 +49,7 @@ Status: `planned`, `in progress`, `done`, `BLOCKED` (missing data, licensed data
 | 38b | Re-ID training pipeline | Re-ID training and evaluation with MLflow logging, cross-domain protocol, hashed artifact export. | done |
 | 39 | Fusion training and calibration | Logistic and GBT fusion, isotonic or Platt calibration, ECE reports. | done |
 | 39b | Model registry and artifact integrity | Verified loading, activation and rollback, blue and green index swap. | done |
-| 40 | Hard negatives, corroboration and candidate emission | Band mapping, suppression of look-alikes, 2-frame corroboration, candidate events with crops in Redis. | planned |
+| 40 | Hard negatives, corroboration and candidate emission | Band mapping, suppression of look-alikes, 2-frame corroboration, candidate events with crops in Redis. | done |
 | 40b | ML verification evidence and trail vectors | Similarity to the previous sighting (face always, body inside the clothing window), runner-up margin, conflict flags, compare endpoint. | planned |
 | 41 | ML performance and capacity | Capacity report, parity-checked exports, memory limits. | planned |
 | 42 | Candidates and evidence | Idempotent candidate ingestion, evidence storage with hashes and ledger entries, prediction history. | planned |

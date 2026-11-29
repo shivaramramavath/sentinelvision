@@ -54,3 +54,7 @@ Models load only from hash-verified artifacts; activation is audited; the ML ser
 
 ## Known limits
 Face accuracy varies across groups; thresholds are design-time until calibrated per site; a small test set gives a wide precision interval, so auto-verification may stay paused. The compliance pack is a working template, not legal advice.
+
+## Phase 40 Privacy Verification
+- Non-matching tracks' crops and embeddings remain strictly in `TrackStateStore` process memory and are evicted by the 2-minute (`120,000 ms`) sweeper without touching Pinecone, MongoDB, disk, or logs (verified in `ml-service/tests/integration/test_privacy_cleanup.py`).
+- Emitted candidate crops and 3 context frames are stored in Redis `cand:{eventId}:*` with a 30-minute (`1800 s`) TTL.

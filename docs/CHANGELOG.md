@@ -4,6 +4,10 @@ One entry per phase, newest first. Format: Added, Changed, Removed, Docs updated
 
 ## Unreleased
 
+### Phase 40: Hard negatives, corroboration and candidate emission (2026-11-29)
+- Added: 4-layer `ThresholdsModule` (`ThresholdProfileDocument`, `20261129-0300-create-threshold-profiles` migration, `ThresholdsController` `GET /internal/thresholds`, `backend/test/e2e/thresholds.e2e-spec.ts`), `ProfileThresholdStrategy` (`ml-service/src/inference/matching/thresholds.py`), `HardNegativeFilter` / `PineconeHardNegativeStore` & `HardNegativeStage` (`hard_negatives.py`, `stages/hardneg.py`), `FrameCorroboration` & `CorroborationStage` (`corroboration.py`, `stages/corroborate.py`), `CandidateEmitter` & `EmitStage` (`emitter.py`, `stages/emit.py`, `matches.candidate.v1.json` optional `explanation`/`cropKeys`/`evidence`), and privacy cleanup test (`test_privacy_cleanup.py`).
+- Docs updated: `DATA_FLOW.md`, `EVENTS.md`, `SECURITY.md`, `DATA_MODEL.md`, `FEATURES.md`, `TESTING.md`, `PROGRESS.md`, `CHANGELOG.md`.
+
 ### Phase 39b: Model registry and artifact integrity (2026-11-29)
 - Added: `IModelRegistry` / `MlflowModelRegistry` (`ml-service/src/models/registry/registry.py`, `mlflow_registry.py`), `ArtifactManifest` / `VerifiedArtifactLoader` (`manifest.py`, `loader.py`), `startup.py` startup verification + `POST /internal/models/reload` + `models:changed` Redis pub/sub reload (`app.py`, `models.py`, `health.py`), full 4-layer NestJS `ModelsModule` (`GET /admin/models`, step-up `POST /admin/models/:name/:version/activate` & `/rollback`, `AuditEventType.ModelActivated`/`ModelRolledBack`), `IMlClient.reloadModels()`, `ml-service/scripts/rebuild_vectors.py` (`ResumableVectorRebuilder`, `VectorIndexSwapManager`), `test_registry_and_integrity.py`, and `backend/test/e2e/models.e2e-spec.ts`.
 - Docs updated: `ARCHITECTURE.md`, `DATA_MODEL.md`, `API.md`, `DECISIONS.md`, `FEATURES.md`, `TESTING.md`, `PROGRESS.md`, `CHANGELOG.md`.

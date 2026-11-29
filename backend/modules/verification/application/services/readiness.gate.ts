@@ -59,7 +59,7 @@ export class ReadinessGate implements IReadinessGate {
 
     if (this.modelRepo) {
       const active = await this.modelRepo
-        .findActive('fusion')
+        .findActiveByName('fusion')
         .catch(() => null);
       if (!active) {
         return { ready: false, reason: 'NO_ACTIVE_FUSION_MODEL' };
@@ -80,11 +80,11 @@ export class ReadinessGate implements IReadinessGate {
       return { ready: false, reason: 'NO_ACTIVE_FUSION_MODEL' };
     }
 
-    if (input?.caseId && this.consentRepo) {
+    if (input?.cameraId && this.consentRepo) {
       const consent = await this.consentRepo
-        .findActiveByCaseId(input.caseId)
+        .findLatestByCameraId(input.cameraId)
         .catch(() => null);
-      if (!consent) {
+      if (!consent || consent.revokedAt) {
         return { ready: false, reason: 'CONSENT_INVALID' };
       }
     }

@@ -31,7 +31,7 @@ export class AutoPauseService implements IAutoPauseService {
     }
     try {
       const parsed = JSON.parse(raw) as AutoPauseState;
-      return { paused: true, ...parsed };
+      return { ...parsed, paused: true };
     } catch {
       return { paused: true, reason: raw };
     }

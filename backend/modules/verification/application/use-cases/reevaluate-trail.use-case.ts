@@ -107,7 +107,9 @@ export class ReevaluateTrailUseCase extends BaseUseCase<
             reasons,
             modelVersion: neighbour.decision?.modelVersion ?? 'unknown',
             policyVersion: neighbour.decision?.policyVersion ?? '1.0.0',
-            thresholds: neighbour.decision?.thresholds ?? settings.thresholds,
+            thresholds: neighbour.decision?.thresholds ?? {
+              ...settings.thresholds,
+            },
             scores: neighbour.decision?.scores ?? {},
             decidedAt: new Date().toISOString(),
           },

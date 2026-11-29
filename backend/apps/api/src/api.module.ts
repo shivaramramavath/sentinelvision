@@ -30,6 +30,7 @@ import { ThresholdsModule } from '../../../modules/thresholds/thresholds.module.
 import { TimeModule } from '../../../modules/time/time.module.js';
 import { TopologyModule } from '../../../modules/topology/topology.module.js';
 import { UsersModule } from '../../../modules/users/users.module.js';
+import { VerificationModule } from '../../../modules/verification/verification.module.js';
 import { WatchlistModule } from '../../../modules/watchlist/watchlist.module.js';
 import { RequestIdMiddleware } from '../../../libs/common/middleware/request-id.middleware.js';
 import { TimeService } from '../../../libs/common/time/time.service.js';
@@ -78,6 +79,7 @@ import { LoggingModule } from '../../../libs/observability/logging/logging.modul
     ThresholdsModule,
     TimeModule,
     TopologyModule,
+    VerificationModule,
     WatchlistModule,
   ],
   providers: [

@@ -189,8 +189,8 @@ All vectors of a case are deleted when the case closes.
 ### Phase 42c: Verification policy, readiness gate and re-evaluation (built)
 - Mongo `verification_settings` (singleton); `cases.autoVerify`, `cameras.autoVerifyEnabled`, decision record in `sightings.decision`. Redis `verif:paused`, `verif:overrides`, `verif:trail-debounce:*`.
 
-### Phase 43: Alerts and notifications
-- Mongo `notifications` (TTL). Redis `mailthrottle:{caseId}:{userId}`, `cache:alerts:unread:{userId}`.
+### Phase 43: Alerts and notifications (built)
+- Mongo `notifications` (180d TTL index, `{ userId: 1, readAt: 1, createdAt: -1 }`, `severity`, `actionRequired`, `sightingId`, `reasons`). Redis `mailthrottle:{caseId}:{userId}` (600s), `cache:alerts:unread:{userId}` (30s).
 
 ### Phase 44: Watchlist search
 - None persisted (audit entries only).

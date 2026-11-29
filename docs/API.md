@@ -193,8 +193,8 @@ Status: planned. Base path `/api/v1`. Roles: super_admin, investigator, reviewer
 ### Phase 42c: Verification policy, readiness gate and re-evaluation (built)
 - API: `GET/PATCH /admin/verification/settings`, `GET /verification/status`, `GET /sightings/spot-checks`, `PATCH /cases/:id/auto-verify`, `PATCH /cameras/:id/auto-verify`. Socket: `sighting.trail.changed`.
 
-### Phase 43: Alerts and notifications
-- API: `GET /alerts`, `PATCH /alerts/:id/read`, `PATCH /alerts/read-all`. Queue: `notification-fanout`. Socket: `alert.new`. Web: `/alerts`.
+### Phase 43: Alerts and notifications (built)
+- API: `GET /alerts`, `PATCH /alerts/:id/read`, `PATCH /alerts/read-all`. Queue: `notification-fanout`. Socket: `alert.new`, `candidate.created`, `camera.sighting`. Web: `/alerts`.
 
 ### Phase 44: Watchlist search
 - API: `POST /search/by-image`, `/search/multi-angle`, `/search/by-case`. ML: `POST /match`. Web: `/search`.

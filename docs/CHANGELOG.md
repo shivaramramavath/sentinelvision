@@ -4,6 +4,10 @@ One entry per phase, newest first. Format: Added, Changed, Removed, Docs updated
 
 ## Unreleased
 
+### Phase 43: Alerts and notifications (2026-11-29)
+- Added: 4-layer `AlertsModule` & `AlertsQueueModule` (`NotificationSchema` with 180d TTL & `20261129-0700-create-notifications-indexes` migration, `DefaultRecipientPolicy`, `InAppChannel` emitting `alert.new`/`candidate.created`/`camera.sighting`, `EmailChannel` with 600s `mailthrottle:{caseId}:{userId}` & zero-PII `renderCandidateAlertTemplate`, `FanoutAlertUseCase`, `FanoutProcessor`, `CandidateAlertListener`, `ListAlertsUseCase`, `MarkAlertReadUseCase`, `MarkAllAlertsReadUseCase`, `AlertsController`), frontend `/alerts` page, `AlertList`, `AlertItem`, `NotificationBell`, and `backend/test/unit/alerts-fanout.spec.ts`.
+- Docs updated: `API.md`, `DATA_MODEL.md`, `FEATURES.md`, `PROGRESS.md`, `TESTING.md`, `CHANGELOG.md`.
+
 ### Phase 42c: Verification policy, readiness gate and re-evaluation (2026-11-29)
 - Added: 4-layer `VerificationModule` (`VerificationSettingsSchema`, `20261129-0600-create-verification-settings` migration, `Camera.autoVerifyEnabled`, `DefaultVerificationPolicy` & `ReasonCode`, `ReadinessGate`, `AutoPauseService`, `DecideVerificationUseCase`, `ReevaluateTrailUseCase` with debounced `sighting.trail.changed`, `SpotCheckService` with seeded PRNG & 10m/30m escalation, `SampleSpotChecksUseCase`, `UpdateVerificationSettingsUseCase`, `GetVerificationStatusUseCase`, `VerificationController`), frontend `AutoVerifyToggle` / `PausedBanner` / `ReasonChips`, and `backend/test/unit/verification-policy.spec.ts`.
 - Docs updated: `API.md`, `DATA_MODEL.md`, `FEATURES.md`, `PROGRESS.md`, `TESTING.md`, `CHANGELOG.md`.

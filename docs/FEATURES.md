@@ -55,7 +55,7 @@ Status: `planned`, `in progress`, `done`, `BLOCKED` (missing data, licensed data
 | 42 | Candidates and evidence | Idempotent candidate ingestion, evidence storage with hashes and ledger entries, prediction history. | done |
 | 42b | Sightings, dwell merging and stored images | Sightings per case with images for comparison, grouped by local date. | done |
 | 42c | Verification policy, readiness gate and re-evaluation | Auto-verification on by default per case, reason codes, pause banner, re-evaluation, spot-check queue, escalation. | done |
-| 43 | Alerts and notifications | In-app and email alerts with throttling, unread counts, live bell. | planned |
+| 43 | Alerts and notifications | In-app and email alerts with throttling, unread counts, live bell. | done |
 | 44 | Watchlist search | Search by photo, multiple photos and similar cases. | planned |
 | 45 | Review and feedback loop | Confirm, reject, second approval, hard negatives, promotion, calibration labels, queue with claims. | planned |
 | 46 | Journey reconstruction | Best path and alternatives per case, tracking page with playback. | planned |

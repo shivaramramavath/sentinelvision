@@ -16,6 +16,7 @@ import { EmailProcessor } from '../../../modules/mail/infrastructure/messaging/p
 import { MailModule } from '../../../modules/mail/mail.module.js';
 import { ReferencesQueueModule } from '../../../modules/references/references-queue.module.js';
 import { StreamQueueModule } from '../../../modules/stream/infrastructure/messaging/stream-queue.module.js';
+import { WatchlistQueueModule } from '../../../modules/watchlist/watchlist-queue.module.js';
 
 @Module({
   imports: [
@@ -35,6 +36,7 @@ import { StreamQueueModule } from '../../../modules/stream/infrastructure/messag
     CamerasQueueModule,
     ConsentQueueModule,
     ReferencesQueueModule,
+    WatchlistQueueModule,
   ],
   providers: [EmailProcessor],
 })

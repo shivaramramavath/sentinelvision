@@ -1,0 +1,14 @@
+backbone: osnet_x1_0
+epochs: 60
+lr: 0.00035
+batch_p: 16
+batch_k: 4
+label_smoothing: 0.1
+margin: 0.3
+seed: 42
+finetune_lr: 0.00001
+finetune_epochs: 15
+early_stop_patience: 4
+min_own_map: 0.35
+checkpoint_dir: artifacts/checkpoints/reid
+artifact_dir: artifacts/reid

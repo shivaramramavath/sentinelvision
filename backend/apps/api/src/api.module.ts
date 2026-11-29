@@ -3,8 +3,9 @@ import {
   Module,
   type NestModule,
 } from '@nestjs/common';
-import { APP_GUARD } from '@nestjs/core';
+import { APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
 import { EventEmitterModule } from '@nestjs/event-emitter';
+import { ETagInterceptor } from '../../../libs/common/http/etag.interceptor.js';
 import { AlertsModule } from '../../../modules/alerts/alerts.module.js';
 import { AnalyticsModule } from '../../../modules/analytics/analytics.module.js';
 import { AuditModule } from '../../../modules/audit/audit.module.js';
@@ -102,6 +103,7 @@ import { LoggingModule } from '../../../libs/observability/logging/logging.modul
     { provide: APP_GUARD, useClass: RolesGuard },
     { provide: APP_GUARD, useClass: PermissionsGuard },
     { provide: APP_GUARD, useClass: StepUpGuard },
+    { provide: APP_INTERCEPTOR, useClass: ETagInterceptor },
   ],
   exports: [TimeService, ConnectionsStatusService],
 })

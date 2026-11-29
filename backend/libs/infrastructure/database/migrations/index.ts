@@ -12,6 +12,7 @@ import { createThresholdProfilesMigration } from './20261129-0300-create-thresho
 import { createCandidatesAndEvidenceMigration } from './20261129-0400-create-candidates-and-evidence.js';
 import { createSightingsAndImagesMigration } from './20261129-0500-create-sightings-and-images.js';
 import { createVerificationSettingsMigration } from './20261129-0600-create-verification-settings.js';
+import { createNotificationsIndexesMigration } from './20261129-0700-create-notifications-indexes.js';
 
 export const migrations: Migration[] = [
   baselineMigration,
@@ -27,4 +28,5 @@ export const migrations: Migration[] = [
   createCandidatesAndEvidenceMigration,
   createSightingsAndImagesMigration,
   createVerificationSettingsMigration,
+  createNotificationsIndexesMigration,
 ];

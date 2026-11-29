@@ -22,6 +22,7 @@ All vectors of a case are deleted when the case closes.
 | `cache:analytics:overview` | dashboard counts | 15 s | events |
 | `verif:paused`, `verif:overrides` | auto-verification pause state and override window | none | admin action or recovery rule |
 | `cand:{eventId}:*` | candidate crops waiting for evidence storage | 30 min | expiry |
+| `frame:{cameraId}:{tsMs}` | sampled JPEG frames (quality 85, Phase 35 built) | 600 s | TTL expiry |
 
 ## Per-phase entities
 

@@ -22,7 +22,7 @@ Client subscriptions: `subscribe.case` (`{ caseId }`), `subscribe.camera` (`{ ca
 ## Kafka topics
 | Topic | Partitions | Key | Producer | Consumer | Retention |
 |---|---|---|---|---|---|
-| frames.raw | 6 | cameraId | sampler | ML pipeline | 10 min (600000 ms) |
+| frames.raw | 6 | cameraId | sampler (Phase 35 built) | ML pipeline | 10 min (600000 ms) |
 | detections.person | 6 | cameraId | ML | ML | 7 d (604800000 ms) |
 | tracks.updated | 6 | cameraId | ML | ML | 7 d (604800000 ms) |
 | matches.candidate (with optional evidence block, version 1) | 3 | caseId | ML | worker | 7 d (604800000 ms) |

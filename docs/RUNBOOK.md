@@ -22,6 +22,8 @@ pnpm --filter frontend dev                  # http://localhost:3000
 pnpm --filter backend start:dev             # http://localhost:4000/api/v1/health
 pnpm --filter backend start:worker:dev      # NestJS worker context
 ml-service\.venv\Scripts\python.exe -m uvicorn src.app:app --host 127.0.0.1 --port 8000   # http://127.0.0.1:8000/health
+ml-service\.venv\Scripts\python.exe -m src.workers.sampler                               # Sampler worker (Prometheus :9108)
+docker compose -f infra/docker-compose.yml --profile apps up -d sampler                  # Docker sampler service
 # Or start api + frontend together:
 pnpm dev
 ```

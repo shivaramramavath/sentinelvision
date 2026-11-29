@@ -23,8 +23,8 @@ sequenceDiagram
   participant P as Pinecone
   participant W as Worker
   participant A as Verification
-  S->>R: JPEG (10 min TTL)
-  S->>K: frames.raw pointer
+  S->>R: JPEG (10 min TTL, built Phase 35)
+  S->>K: frames.raw pointer (built Phase 35)
   K->>M: consume (idempotent)
   M->>M: detect, track, gate, embed (memory only)
   M->>P: query active namespace

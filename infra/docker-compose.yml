@@ -168,3 +168,29 @@ services:
       timeout: 3s
       retries: 6
       start_period: 5s
+
+  sampler:
+    build:
+      context: ../ml-service
+      dockerfile: Dockerfile
+    container_name: sentinel-sampler
+    profiles: ['apps']
+    command: ['python', '-m', 'src.workers.sampler']
+    env_file:
+      - ../ml-service/.env
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      KAFKA_BROKERS: kafka:9092
+      MEDIAMTX_RTSP_URL: rtsp://mediamtx:8554
+      API_BASE_URL: http://host.docker.internal:4000
+    ports:
+      - '9108:9108'
+    depends_on:
+      redis:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+      mediamtx:
+        condition: service_healthy
+    networks:
+      - sentinel-net

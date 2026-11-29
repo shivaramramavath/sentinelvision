@@ -30,4 +30,5 @@ export interface IMlClient {
   match(images: Buffer[]): Promise<MatchResult[]>;
   deleteByCase(caseId: string): Promise<void>;
   deleteByReference(referenceId: string): Promise<void>;
+  reloadModels(): Promise<void>;
 }

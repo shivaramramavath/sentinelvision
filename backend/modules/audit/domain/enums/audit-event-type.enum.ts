@@ -41,4 +41,6 @@ export enum AuditEventType {
   ConsentCreated = 'consent.created',
   ConsentRenewed = 'consent.renewed',
   ConsentRevoked = 'consent.revoked',
+  ModelActivated = 'model.activated',
+  ModelRolledBack = 'model.rolled_back',
 }

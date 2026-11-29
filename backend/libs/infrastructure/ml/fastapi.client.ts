@@ -69,4 +69,12 @@ export class FastApiClient extends BaseMLClient implements IMlClient {
       { timeoutMs: 5000, retries: 2 },
     );
   }
+
+  async reloadModels(): Promise<void> {
+    await this.requestJson<{ reloaded: boolean }>(
+      '/internal/models/reload',
+      { method: 'POST' },
+      { timeoutMs: 5000, retries: 1 },
+    );
+  }
 }

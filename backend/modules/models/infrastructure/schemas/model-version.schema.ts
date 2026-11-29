@@ -1,7 +1,6 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { HydratedDocument } from 'mongoose';
-
-export type ModelVersionStatus = 'pending' | 'active' | 'retired';
+import type { ModelVersionStatus } from '../../domain/entities/model-version.entity.js';
 
 @Schema({ collection: 'model_versions', timestamps: true })
 export class ModelVersionDocument {
@@ -19,7 +18,28 @@ export class ModelVersionDocument {
   status!: ModelVersionStatus;
 
   @Prop({ type: Object, default: {} })
-  metrics!: Record<string, unknown>;
+  metrics!: Record<string, number>;
+
+  @Prop({ default: '' })
+  datasetSha256!: string;
+
+  @Prop()
+  embeddingDim?: number;
+
+  @Prop()
+  embeddingVersion?: string;
+
+  @Prop()
+  activatedBy?: string;
+
+  @Prop()
+  activatedAt?: Date;
+
+  @Prop({ type: Date, default: null })
+  deletedAt!: Date | null;
+
+  createdAt!: Date;
+  updatedAt!: Date;
 }
 
 export type ModelVersionHydratedDocument =
@@ -27,3 +47,4 @@ export type ModelVersionHydratedDocument =
 export const ModelVersionSchema =
   SchemaFactory.createForClass(ModelVersionDocument);
 ModelVersionSchema.index({ name: 1, version: 1 }, { unique: true });
+ModelVersionSchema.index({ name: 1, status: 1 });

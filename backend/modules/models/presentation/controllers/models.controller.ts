@@ -1,37 +1,58 @@
-import { Controller, Get } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
+import { Controller, Get, Param, Post } from '@nestjs/common';
 import { ApiOkResponse, ApiTags } from '@nestjs/swagger';
-import type { Model } from 'mongoose';
+import type { AccessClaims } from '../../../auth/domain/interfaces/token-service.interface.js';
+import { CurrentUser } from '../../../auth/presentation/decorators/current-user.decorator.js';
+import { RequireStepUp } from '../../../auth/presentation/decorators/require-step-up.decorator.js';
 import { Permission } from '../../../rbac/domain/enums/permissions.enum.js';
 import { Permissions } from '../../../rbac/presentation/decorators/rbac.decorators.js';
-import {
-  ModelVersionDocument,
-  type ModelVersionHydratedDocument,
-} from '../../infrastructure/schemas/model-version.schema.js';
+import { ModelVersionDto } from '../../application/dto/model-version.dto.js';
+import { ActivateModelUseCase } from '../../application/use-cases/activate-model.use-case.js';
+import { ListModelsUseCase } from '../../application/use-cases/list-models.use-case.js';
+import { RollbackModelUseCase } from '../../application/use-cases/rollback-model.use-case.js';
 
 @ApiTags('Models')
-@Controller('models')
+@Controller()
 export class ModelsController {
   constructor(
-    @InjectModel(ModelVersionDocument.name)
-    private readonly modelVersionModel: Model<ModelVersionHydratedDocument>,
+    private readonly listModels: ListModelsUseCase,
+    private readonly activateModel: ActivateModelUseCase,
+    private readonly rollbackModel: RollbackModelUseCase,
   ) {}
 
-  @Get()
+  @Get('models')
   @Permissions(Permission.ModelsRead)
-  @ApiOkResponse({ description: 'List registered model versions' })
-  async list() {
-    const docs = await this.modelVersionModel
-      .find()
-      .sort({ createdAt: -1 })
-      .lean()
-      .exec();
-    return docs.map((d) => ({
-      id: String(d._id),
-      name: d.name,
-      version: d.version,
-      status: d.status,
-      metrics: d.metrics ?? {},
-    }));
+  @ApiOkResponse({ type: [ModelVersionDto] })
+  async listPublic(): Promise<ModelVersionDto[]> {
+    return this.listModels.execute();
+  }
+
+  @Get('admin/models')
+  @Permissions(Permission.ModelsRead)
+  @ApiOkResponse({ type: [ModelVersionDto] })
+  async listAdmin(): Promise<ModelVersionDto[]> {
+    return this.listModels.execute();
+  }
+
+  @Post('admin/models/:name/:version/activate')
+  @Permissions(Permission.LearningManage)
+  @RequireStepUp()
+  @ApiOkResponse({ description: 'Activate a pending/retired model version' })
+  async activate(
+    @Param('name') name: string,
+    @Param('version') version: string,
+    @CurrentUser() user: AccessClaims,
+  ) {
+    return this.activateModel.execute({ name, version, actorId: user.sub });
+  }
+
+  @Post('admin/models/:name/rollback')
+  @Permissions(Permission.LearningManage)
+  @RequireStepUp()
+  @ApiOkResponse({ type: ModelVersionDto })
+  async rollback(
+    @Param('name') name: string,
+    @CurrentUser() user: AccessClaims,
+  ): Promise<ModelVersionDto> {
+    return this.rollbackModel.execute({ name, actorId: user.sub });
   }
 }

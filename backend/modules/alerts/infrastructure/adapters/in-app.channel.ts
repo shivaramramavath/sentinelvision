@@ -57,9 +57,9 @@ export class InAppChannel implements INotificationChannel {
 
     if (this.realtime) {
       const dto = this.mapper.toDto(saved);
-      await this.realtime.publishToUser(user.id, 'alert.new', dto);
+      await this.realtime.emitToUser(user.id, 'alert.new', { ...dto });
       if (ctx) {
-        await this.realtime.publishToRoom(
+        await this.realtime.emitToRoom(
           `case:${ctx.caseId}`,
           'candidate.created',
           {
@@ -70,7 +70,7 @@ export class InAppChannel implements INotificationChannel {
             ts: ctx.ts,
           },
         );
-        await this.realtime.publishToRoom(
+        await this.realtime.emitToRoom(
           `camera:${ctx.cameraId}`,
           'camera.sighting',
           {

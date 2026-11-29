@@ -5,6 +5,7 @@ import {
 } from '@nestjs/common';
 import { APP_GUARD } from '@nestjs/core';
 import { EventEmitterModule } from '@nestjs/event-emitter';
+import { AlertsModule } from '../../../modules/alerts/alerts.module.js';
 import { AuditModule } from '../../../modules/audit/audit.module.js';
 import { AuthModule } from '../../../modules/auth/auth.module.js';
 import { CamerasModule } from '../../../modules/cameras/cameras.module.js';
@@ -61,6 +62,7 @@ import { LoggingModule } from '../../../libs/observability/logging/logging.modul
     ObservabilityHealthModule,
     UsersModule,
     MailModule,
+    AlertsModule,
     AuthModule,
     RbacModule,
     AuditModule,

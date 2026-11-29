@@ -48,7 +48,7 @@ export class EmailChannel implements INotificationChannel {
       return;
     }
 
-    const webOrigin = (this.config?.WEB_ORIGIN ?? 'http://localhost:3000')
+    const webOrigin = (this.config?.CORS_ORIGINS ?? 'http://localhost:3000')
       .split(',')[0]
       .trim();
     const loginUrl = `${webOrigin.replace(/\/$/, '')}/login`;

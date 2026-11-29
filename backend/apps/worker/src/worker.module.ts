@@ -9,6 +9,7 @@ import { OutboxRelayModule } from '../../../libs/infrastructure/messaging/outbox
 import { RedisModule } from '../../../libs/infrastructure/redis/redis.module.js';
 import { WebsocketModule } from '../../../libs/infrastructure/websocket/websocket.module.js';
 import { LoggingModule } from '../../../libs/observability/logging/logging.module.js';
+import { AlertsQueueModule } from '../../../modules/alerts/alerts-queue.module.js';
 import { AuditQueueModule } from '../../../modules/audit/infrastructure/messaging/audit-queue.module.js';
 import { CamerasQueueModule } from '../../../modules/cameras/cameras-queue.module.js';
 import { CandidatesQueueModule } from '../../../modules/candidates/candidates-queue.module.js';
@@ -34,6 +35,7 @@ import { WatchlistQueueModule } from '../../../modules/watchlist/watchlist-queue
     MlClientModule,
     OutboxRelayModule,
     MailModule,
+    AlertsQueueModule,
     AuditQueueModule,
     StreamQueueModule,
     CamerasQueueModule,

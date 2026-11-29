@@ -41,6 +41,12 @@
       "minItems": 1,
       "items": { "enum": ["face", "reid"] }
     },
-    "modelVersion": { "type": "string", "minLength": 1 }
+    "modelVersion": { "type": "string", "minLength": 1 },
+    "explanation": { "type": "object" },
+    "cropKeys": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "evidence": { "type": "object" }
   }
 }

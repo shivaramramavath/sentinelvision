@@ -58,6 +58,9 @@ class MatchesCandidateV1(EventEnvelope):
     band: Literal["low", "medium", "high"]
     modalities: list[Literal["face", "reid"]] = Field(min_length=1)
     modelVersion: str = Field(min_length=1)
+    explanation: dict[str, Any] | None = None
+    cropKeys: list[str] | None = None
+    evidence: dict[str, Any] | None = None
 
 
 class CandidatesEmittedV1(EventEnvelope):

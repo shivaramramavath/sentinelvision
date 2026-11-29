@@ -5,6 +5,7 @@ import { BaseMapLayer } from './base-map-layer';
 const SOURCE_ID = 'sv-camera-markers';
 const CLUSTER_LAYER_ID = 'sv-camera-clusters';
 const CLUSTER_COUNT_ID = 'sv-camera-cluster-count';
+const CONSENT_RING_ID = 'sv-camera-consent-ring';
 const POINT_CCTV_ID = 'sv-camera-point-cctv';
 const POINT_MOBILE_ID = 'sv-camera-point-mobile';
 
@@ -70,6 +71,25 @@ export class MarkerLayer extends BaseMapLayer {
         },
         paint: {
           'text-color': '#ffffff',
+        },
+      });
+    }
+
+    if (!map.getLayer(CONSENT_RING_ID)) {
+      map.addLayer({
+        id: CONSENT_RING_ID,
+        type: 'circle',
+        source: SOURCE_ID,
+        filter: [
+          'all',
+          ['!', ['has', 'point_count']],
+          ['in', ['get', 'consent'], ['literal', ['missing', 'expired', 'revoked', 'expiring']]],
+        ],
+        paint: {
+          'circle-radius': 11,
+          'circle-color': 'rgba(0,0,0,0)',
+          'circle-stroke-width': 2,
+          'circle-stroke-color': ['match', ['get', 'consent'], 'expiring', '#f59e0b', '#f43f5e'],
         },
       });
     }
@@ -160,7 +180,13 @@ export class MarkerLayer extends BaseMapLayer {
       this.map.off('click', POINT_CCTV_ID, this.boundPointClick);
       this.map.off('click', POINT_MOBILE_ID, this.boundPointClick);
     }
-    for (const id of [POINT_MOBILE_ID, POINT_CCTV_ID, CLUSTER_COUNT_ID, CLUSTER_LAYER_ID]) {
+    for (const id of [
+      POINT_MOBILE_ID,
+      POINT_CCTV_ID,
+      CONSENT_RING_ID,
+      CLUSTER_COUNT_ID,
+      CLUSTER_LAYER_ID,
+    ]) {
       if (this.map.getLayer(id)) this.map.removeLayer(id);
     }
     if (this.map.getSource(SOURCE_ID)) this.map.removeSource(SOURCE_ID);
@@ -181,6 +207,7 @@ export class MarkerLayer extends BaseMapLayer {
           type: cam.type,
           status: cam.status,
           heading: cam.heading,
+          consent: cam.consent ?? 'missing',
         },
         geometry: {
           type: 'Point',

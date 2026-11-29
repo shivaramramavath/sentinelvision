@@ -13,7 +13,7 @@ export interface MapCamera {
   status: CameraStatus;
   lastHeartbeatAt?: string;
   clockOffsetMs?: number;
-  consent?: 'valid' | 'expiring' | 'missing';
+  consent?: 'valid' | 'expiring' | 'expired' | 'revoked' | 'missing';
 }
 
 export interface CreateCameraInput {

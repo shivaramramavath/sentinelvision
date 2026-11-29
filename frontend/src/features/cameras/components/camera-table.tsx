@@ -15,6 +15,7 @@ import {
 } from '@/shared/components/ui/table';
 import { useCameraMutations } from '../hooks/use-cameras';
 import type { MapCamera } from '../types/camera.types';
+import { ConsentBadge } from './consent-badge';
 import { StatusDot } from './status-dot';
 
 interface CameraTableProps {
@@ -40,6 +41,7 @@ export function CameraTable({ cameras }: CameraTableProps) {
             <TableHead>Name</TableHead>
             <TableHead>Type</TableHead>
             <TableHead>Status</TableHead>
+            <TableHead>Consent</TableHead>
             <TableHead>Last seen</TableHead>
             <TableHead>Offset</TableHead>
             <Can permission="cameras:manage">
@@ -66,6 +68,9 @@ export function CameraTable({ cameras }: CameraTableProps) {
                   initialStatus={cam.status}
                   lastHeartbeatAt={cam.lastHeartbeatAt}
                 />
+              </TableCell>
+              <TableCell>
+                <ConsentBadge state={cam.consent ?? 'missing'} />
               </TableCell>
               <TableCell className="text-xs text-muted-foreground tabular-nums">
                 {cam.lastHeartbeatAt ? new Date(cam.lastHeartbeatAt).toLocaleString() : 'Never'}

@@ -95,6 +95,11 @@ export class CameraMapItemDto {
 
   @ApiProperty({ enum: CameraStatus })
   status!: CameraStatus;
+
+  @ApiPropertyOptional({
+    enum: ['valid', 'expiring', 'expired', 'revoked', 'missing'],
+  })
+  consent?: 'valid' | 'expiring' | 'expired' | 'revoked' | 'missing';
 }
 
 export class PaginatedCamerasDto {

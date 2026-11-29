@@ -8,7 +8,11 @@ from typing import Any, Literal
 import cv2
 import numpy as np
 
-from src.core.types.events import MatchesCandidateV1, MatchScores
+from src.core.types.events import (
+    MatchesCandidateV1,
+    MatchScores,
+    VerificationEvidence,
+)
 from src.infrastructure.kafka_producer import IEventPublisher
 from src.workers.pipeline.track_state import TrackState
 
@@ -52,6 +56,7 @@ class CandidateEmitter:
         track_state: TrackState | None,
         context_frames: list[np.ndarray] | None = None,
         evidence: dict[str, Any] | None = None,
+        verification: VerificationEvidence | None = None,
     ) -> MatchesCandidateV1:
         event_id = uuid.uuid4()
         crop_keys: list[str] = []
@@ -95,6 +100,7 @@ class CandidateEmitter:
             explanation=explanation,
             cropKeys=crop_keys,
             evidence=evidence,
+            verification=verification,
         )
         self._publisher.publish(self._topic, case_id, evt)
         return evt

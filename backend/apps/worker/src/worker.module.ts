@@ -16,6 +16,7 @@ import { CandidatesQueueModule } from '../../../modules/candidates/candidates-qu
 import { ConsentQueueModule } from '../../../modules/consent/consent-queue.module.js';
 import { EmailProcessor } from '../../../modules/mail/infrastructure/messaging/processors/email.processor.js';
 import { EvidenceQueueModule } from '../../../modules/evidence/evidence-queue.module.js';
+import { FeedbackQueueModule } from '../../../modules/feedback/feedback-queue.module.js';
 import { MailModule } from '../../../modules/mail/mail.module.js';
 import { ReferencesQueueModule } from '../../../modules/references/references-queue.module.js';
 import { SightingsQueueModule } from '../../../modules/sightings/sightings-queue.module.js';
@@ -42,6 +43,7 @@ import { WatchlistQueueModule } from '../../../modules/watchlist/watchlist-queue
     CandidatesQueueModule,
     ConsentQueueModule,
     EvidenceQueueModule,
+    FeedbackQueueModule,
     ReferencesQueueModule,
     SightingsQueueModule,
     WatchlistQueueModule,

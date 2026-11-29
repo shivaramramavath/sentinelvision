@@ -15,6 +15,7 @@ import { ConsentModule } from '../../../modules/consent/consent.module.js';
 import { ContextModule } from '../../../modules/context/context.module.js';
 import { DevicesModule } from '../../../modules/devices/devices.module.js';
 import { EvidenceModule } from '../../../modules/evidence/evidence.module.js';
+import { FeedbackModule } from '../../../modules/feedback/feedback.module.js';
 import { JwtAuthGuard } from '../../../modules/auth/presentation/guards/jwt-auth.guard.js';
 import { StepUpGuard } from '../../../modules/auth/presentation/guards/step-up.guard.js';
 import { MailModule } from '../../../modules/mail/mail.module.js';
@@ -25,6 +26,7 @@ import { RolesGuard } from '../../../modules/rbac/presentation/guards/roles.guar
 import { RbacModule } from '../../../modules/rbac/rbac.module.js';
 import { RealtimeModule } from '../../../modules/realtime/realtime.module.js';
 import { ReferencesModule } from '../../../modules/references/references.module.js';
+import { ReviewsModule } from '../../../modules/reviews/reviews.module.js';
 import { SearchModule } from '../../../modules/search/search.module.js';
 import { SightingsModule } from '../../../modules/sightings/sightings.module.js';
 import { StreamModule } from '../../../modules/stream/stream.module.js';
@@ -74,9 +76,11 @@ import { LoggingModule } from '../../../libs/observability/logging/logging.modul
     ContextModule,
     DevicesModule,
     EvidenceModule,
+    FeedbackModule,
     ModelsModule,
     RealtimeModule,
     ReferencesModule,
+    ReviewsModule,
     SearchModule,
     SightingsModule,
     StreamModule,

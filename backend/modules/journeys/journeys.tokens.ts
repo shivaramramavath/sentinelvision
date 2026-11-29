@@ -1,0 +1,2 @@
+export const JOURNEY_REPOSITORY = Symbol('JOURNEY_REPOSITORY');
+export const JOURNEY_STRATEGY = Symbol('JOURNEY_STRATEGY');

@@ -83,7 +83,9 @@ export class ViterbiJourney implements IJourneyStrategy {
         }
       }
 
-      beam[i].sort((a, b) => b.score - a.score);
+      beam[i].sort(
+        (a, b) => b.indices.length - a.indices.length || b.score - a.score,
+      );
       const seen = new Set<string>();
       const unique: Array<{ score: number; indices: number[] }> = [];
       for (const p of beam[i]) {
@@ -109,7 +111,9 @@ export class ViterbiJourney implements IJourneyStrategy {
       }
     }
 
-    allPaths.sort((a, b) => b.score - a.score);
+    allPaths.sort(
+      (a, b) => b.indices.length - a.indices.length || b.score - a.score,
+    );
     const topK = allPaths.slice(0, k);
     const gapHours = opts?.segmentGapHours ?? 6;
     const tz = opts?.timeZone ?? 'UTC';

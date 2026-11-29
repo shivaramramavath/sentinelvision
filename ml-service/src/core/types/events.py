@@ -36,6 +36,8 @@ class TracksUpdatedV1(EventEnvelope):
     frameSeq: StrictInt = Field(ge=0)
     bbox: BBox
     confidence: float = Field(ge=0, le=1)
+    hasFace: bool | None = None
+    quality: float | None = Field(default=None, ge=0, le=1)
 
 
 class MatchScores(BaseModel):
@@ -98,6 +100,10 @@ EVENT_MODELS: dict[str, type[EventEnvelope]] = {
 
 def validate_event(topic: str, payload: dict[str, Any]) -> EventEnvelope:
     model = EVENT_MODELS.get(topic)
+    if model is None and topic.startswith("test."):
+        parts = topic.split(".", 2)
+        if len(parts) == 3:
+            model = EVENT_MODELS.get(parts[2])
     if model is None:
         raise ValueError(f"Unknown event topic: {topic}")
     return model.model_validate(payload)

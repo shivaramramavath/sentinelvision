@@ -9,7 +9,7 @@ Status: target design. Mark each component `built` when its phase is verified. L
 | API app (NestJS, `backend/apps/api`) | HTTP, auth, RBAC, use cases, sockets | 03-57 |
 | Worker app (NestJS, `backend/apps/worker`) | BullMQ processors, cron jobs, Kafka consumers, outbox relay | 05b (built) |
 | ML service (FastAPI, `ml-service/`) | Detect, track, gate, embed, match, fuse, calibrate, evidence, training, registry, shadow, monitoring | 06 (skeleton built), 33-41, 38b, 39b, 40b, 51b-e |
-| Sampler and pipeline workers | Stream reading, frames to Redis, Kafka pointers, idempotent consumer | 35 (sampler built), 36 |
+| Sampler and pipeline workers | Stream reading, frames to Redis, Kafka pointers, idempotent consumer | 35 (sampler built), 36 (pipeline consumer built) |
 | MediaMTX | RTSP pull, WebRTC WHIP/WHEP ingest, 3 paths per camera | 23-25 |
 | Kafka | Frame pointers, tracks, candidates, camera events, audit events | 02 (built) |
 | Redis | Cache, sessions, locks, queues, frames (TTL), stats, context, pub/sub | 02 infra (built), 05 app (built) |

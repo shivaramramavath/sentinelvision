@@ -43,7 +43,7 @@ Status: `planned`, `in progress`, `done`, `BLOCKED` (missing data, licensed data
 | 33 | ML detection and quality gate service | Person and face detection, pose, gate predicates, quality score, gate report. | planned |
 | 34 | Embeddings and enrollment | Face and body vectors in Pinecone with `embeddingVersion`; automatic enrollment; cleanup when a case is no longer active. | planned |
 | 35 | Frame sampler and Kafka | RTSP stream reading, adaptive fps, motion gate, drop policy, metrics. | done |
-| 36 | Detection, tracking and the consumer | Per-camera tracks, gated crops, scheduled batched embeddings, DLQ. | planned |
+| 36 | Detection, tracking and the consumer | Per-camera tracks, gated crops, scheduled batched embeddings, DLQ. | done |
 | 37 | Matcher, pose weighting and per-camera normalisation | Pinecone matching, pose weights, case scores, per-camera statistics, score explanation. | planned |
 | 38 | Temporal consistency and camera plausibility | Temporal consistency, camera plausibility with clock offsets and topology. | planned |
 | 38b | Re-ID training pipeline | Re-ID training and evaluation with MLflow logging, cross-domain protocol, hashed artifact export. | planned |

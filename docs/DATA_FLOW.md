@@ -25,8 +25,8 @@ sequenceDiagram
   participant A as Verification
   S->>R: JPEG (10 min TTL, built Phase 35)
   S->>K: frames.raw pointer (built Phase 35)
-  K->>M: consume (idempotent)
-  M->>M: detect, track, gate, embed (memory only)
+  K->>M: consume (idempotent, built Phase 36)
+  M->>M: detect, track, gate, embed (memory only, built Phase 36)
   M->>P: query active namespace
   M->>M: normalise, temporal, plausibility, fuse, calibrate, evidence
   M->>K: matches.candidate (with evidence)

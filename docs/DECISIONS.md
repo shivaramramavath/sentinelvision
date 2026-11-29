@@ -78,3 +78,8 @@
 - Context: Training and evaluation runs must be reproducible with exact parameters, metrics, artifacts, git SHA, seed, hardware, and dataset manifest SHA-256, without violating the single application database rule or exposing experiment UIs publicly.
 - Decision: Run MLflow (`mlflow` compose profile, SQLite store + artifact volume, `expose: ['5000']` only — no public port) as an internal ML tooling store accessed via `IExperimentTracker` / `MlflowTracker`, enforcing `task/model/dataset/YYYYMMDD-n` naming and `DatasetManifest.load()` SHA-256 verification.
 - Consequences: Experiment metadata is isolated from MongoDB application data; tampered dataset files fail manifest loading before any run starts; `mlflow_data` is backed up alongside infrastructure volumes.
+
+## Phase 36: Per-camera ordering via Kafka partitioning (`cameraId`)
+- Context: ByteTrack requires sequential frame order per camera (`TrackState` and `TrackerRegistry` are process-local).
+- Decision: `frames.raw` and `tracks.updated` are keyed by `cameraId` so Kafka assigns each camera's partition to a single `ml-pipeline` consumer at a time, preserving per-camera ordering without cross-worker distributed locks.
+- Consequences: `KafkaConsumerAdapter` commits offsets manually only after full pipeline execution (or DLQ routing after 3 retries), and `TrackerRegistry` resets tracks on rebalance/long gaps.

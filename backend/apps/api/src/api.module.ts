@@ -15,6 +15,7 @@ import { DevicesModule } from '../../../modules/devices/devices.module.js';
 import { JwtAuthGuard } from '../../../modules/auth/presentation/guards/jwt-auth.guard.js';
 import { StepUpGuard } from '../../../modules/auth/presentation/guards/step-up.guard.js';
 import { MailModule } from '../../../modules/mail/mail.module.js';
+import { ModelsModule } from '../../../modules/models/models.module.js';
 import { DenyByDefaultGuard } from '../../../modules/rbac/presentation/guards/deny-by-default.guard.js';
 import { PermissionsGuard } from '../../../modules/rbac/presentation/guards/permissions.guard.js';
 import { RolesGuard } from '../../../modules/rbac/presentation/guards/roles.guard.js';
@@ -63,6 +64,7 @@ import { LoggingModule } from '../../../libs/observability/logging/logging.modul
     ConsentModule,
     ContextModule,
     DevicesModule,
+    ModelsModule,
     RealtimeModule,
     ReferencesModule,
     StreamModule,

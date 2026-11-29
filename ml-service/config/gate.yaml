@@ -1,0 +1,17 @@
+face:
+  min_side_px: 40
+  preferred_side_px: 80
+  max_abs_yaw_deg: 45.0
+  min_laplacian_var: 60.0
+  min_det_score: 0.6
+  min_occlusion_score: 0.35
+
+body:
+  min_height_px: 96
+  min_person_score: 0.40
+  require_keypoints:
+    - head
+    - torso
+    - legs
+  min_laplacian_var: 40.0
+  min_occlusion_score: 0.30

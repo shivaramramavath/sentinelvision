@@ -25,6 +25,10 @@ class Settings(BaseSettings):
     fp16: bool = False
     batch_size: int = 16
     batch_max_wait_ms: int = 20
+    embedding_dim: int = 512
+    arcface_model_version: str = "arcface-w600k-r50@1"
+    osnet_model_version: str = "osnet-x1-0@1"
+    allowed_image_hosts: str = "res.cloudinary.com"
 
 
 @lru_cache

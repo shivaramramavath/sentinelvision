@@ -41,3 +41,19 @@ class IFaceDetector(Protocol):
 
 class IPoseEstimator(Protocol):
     def estimate(self, crop: np.ndarray) -> PoseResult: ...
+
+
+class IFaceEmbedder(Protocol):
+    embedding_dim: int
+    model_version: str
+    embedding_version: str
+
+    def embed(self, aligned_faces: np.ndarray) -> np.ndarray: ...
+
+
+class IBodyEmbedder(Protocol):
+    embedding_dim: int
+    model_version: str
+    embedding_version: str
+
+    def embed(self, body_crops: np.ndarray) -> np.ndarray: ...

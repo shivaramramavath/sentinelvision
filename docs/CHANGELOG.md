@@ -4,6 +4,10 @@ One entry per phase, newest first. Format: Added, Changed, Removed, Docs updated
 
 ## Unreleased
 
+### Phase 38b: Re-ID training pipeline (2026-11-29)
+- Added: `BaseModelTrainer`, `BaseEvaluator`, `BasePreprocessor`, `BasePipeline` (`ml-service/src/core/base_*.py`), `Market1501Dataset`/`Msmt17Dataset`/`CampusDataset`, `PKSampler`, `ReidAugmenter` (`ml-service/src/training/reid/{datasets,samplers,augment}.py`), `OsnetReidModel` (`ml-service/src/models/deep_learning/reid.py`), `ReidTrainer` (`trainer.py`), `ReidEvaluator` (`evaluator.py`), `TrainingPipeline` + `ModelEvaluationFailed` (`training_pipeline.py`), `configs/reid_osnet.yaml`, `export_reid_artifact` (`export.py`), CLI `python -m src.training.reid.train`, and 6 unit test suites.
+- Docs updated: `ARCHITECTURE.md`, `DECISIONS.md`, `ENVIRONMENT.md`, `TESTING.md`, `FEATURES.md`, `PROGRESS.md`, `CHANGELOG.md`.
+
 ### Phase 38: Temporal consistency and camera plausibility (2026-11-29)
 - Added: `TemporalScorer` / `temporal_score` (`ml-service/src/inference/matching/temporal.py`), `ContextModule` (`ContextService`, `BuildContextUseCase`, `GetContextUseCase`, `ContextRebuildListener`, `ContextController` `GET /internal/context` with `x-service-token`, `backend/test/e2e/context.e2e-spec.ts`), ML `ContextCache` (`ml-service/src/inference/matching/context_cache.py`), `HardLogNormalPlausibility` / `PlausibilityScorer` (`plausibility.py`) with clock-offset correction, hard `d/3.0` speed bound, log-normal walking score, reporter prior, and long-gap neutral prior, plus unit/walk tests (`test_temporal.py`, `test_plausibility.py`).
 - Docs updated: `DATA_FLOW.md`, `DATA_MODEL.md`, `API.md`, `TESTING.md`, `FEATURES.md`, `PROGRESS.md`, `CHANGELOG.md`.

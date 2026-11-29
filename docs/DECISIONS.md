@@ -88,3 +88,8 @@
 - Context: Raw cosine similarities vary across cameras due to lighting, compression, and angle.
 - Decision: Maintain per-camera, per-modality Welford `{n, mean, m2}` scalars in Redis `stats:{cameraId}:{modality}` using only non-match samples (`top1 < non_match_ceiling` live, or `case_id not in present_case_ids` in offline evaluation), and skip z-score normalisation (`warming_up=True`) until `n >= 200`.
 - Consequences: Cross-camera score distributions align once warmed up without storing any images or vectors in Redis.
+
+## Phase 38b: Re-ID cross-domain training & validation-only selection
+- Context: Public Re-ID benchmarks (Market-1501, MSMT17) suffer domain shift on local campus cameras.
+- Decision: Standardise training behind `BaseModelTrainer`, `BaseEvaluator`, `BasePreprocessor`, and `BasePipeline`, train on public sets with ID+label-smoothing and batch-hard triplet loss, measure the domain gap on the frozen own-split validation set, optionally fine-tune at `lr=1e-5`, and select/export checkpoints strictly on validation metrics with SHA-256 manifests marked `pending`.
+- Consequences: Failed validation gates raise `ModelEvaluationFailed` and export nothing; test splits remain untouched until Phase 58/59.

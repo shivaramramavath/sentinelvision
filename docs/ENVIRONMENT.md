@@ -42,3 +42,4 @@ NEXT_PUBLIC_API_URL, NEXT_PUBLIC_SOCKET_URL, NEXT_PUBLIC_MAP_STYLE_URL, API_ORIG
 2. `pnpm infra:up`, `pnpm infra:topics`.
 3. `pnpm --filter backend migrate:up`, then the Pinecone index script; `create-admin` CLI.
 4. Start api, worker, ml, sampler, frontend.
+5. Re-ID training (`python -m src.training.reid.train --config configs/reid_osnet.yaml`): requires CUDA GPU (`DEVICE=cuda`), Market-1501, MSMT17, and frozen Phase 10 campus manifest.

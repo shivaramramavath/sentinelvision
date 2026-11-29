@@ -23,6 +23,7 @@ class Settings(BaseSettings):
     model_version: str = "0.1.0"
     device: Literal["cpu", "cuda"] = "cpu"
     fp16: bool = False
+    embedder_backend: Literal["torch", "onnx", "trt"] = "torch"
     batch_size: int = 16
     batch_max_wait_ms: int = 20
     embedding_dim: int = 512

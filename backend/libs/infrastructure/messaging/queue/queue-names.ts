@@ -10,6 +10,7 @@ export const QUEUE_NAMES = {
   flush: 'db-flush',
   cleanup: 'cleanup',
   streamProvision: 'stream-provision',
+  trailSync: 'trail-sync',
 } as const;
 
 export type QueueName = (typeof QUEUE_NAMES)[keyof typeof QUEUE_NAMES];

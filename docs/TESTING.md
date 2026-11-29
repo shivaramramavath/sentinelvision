@@ -87,3 +87,4 @@ Every integration test run uses `withTestNamespace()` (`backend/test/support/nam
 |---|---|---|---|---|---|
 | [TBD] | | | | | |
 | 40b | Unit + API (`test_verification_evidence.py`, `test_trail_and_compare.py`, `test_event_contracts.py`) | Passed locally with fake vector store and stubbed models; real multi-day annotated clip metrics `BLOCKED` (no live Pinecone or real multi-camera clips configured). |
+| 41 | Unit (`test_perf_and_capacity.py`) | Passed locally (5/5); real 10-min GPU replay, 1h GPU leak check, and 1000-real-crop ONNX/TRT parity `BLOCKED` (no GPU/trained weights). |

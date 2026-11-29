@@ -31,3 +31,34 @@ Never attach `userId`, `caseId`, or unbounded IDs as Prometheus labels.
 |---|---|---|---|---|---|
 | 04 | 2026-11-28 | API `/api/v1/health` p95 | `< 50 ms` | `vitest --config vitest.config.e2e.ts` | Measured in `health-readiness.e2e-spec.ts` |
 | 07b | 2026-11-28 | Web `/admin/system` CLS | `< 0.1` | `playwright test` (`rendering.spec.ts`) | Desktop 1280px & mobile 390px |
+
+## 4. ML Stage Budgets (Phase 41)
+Target capture-to-alert p95 is `<= 5000 ms`. Per-stage budgets exported via `pipeline_stage_duration_seconds{stage}` (`ml-service/src/inference/perf/profiler.py`):
+
+| Stage | p50 Budget (ms) | p95 Budget (ms) |
+|---|---|---|
+| `frame_load` | 15 | 40 |
+| `person_detect` | 35 | 90 |
+| `track` | 5 | 15 |
+| `gate` | 10 | 30 |
+| `embed` | 25 | 80 |
+| `match` | 40 | 120 |
+| `fuse` | 5 | 15 |
+| `emit` | 15 | 50 |
+| **Total ML pipeline** | **150** | **440** |
+
+## 5. Capacity Guide & Degrade Rules (Phase 41)
+- **Batching & Backends**: `DynamicBatcher` (`max_batch_size=16`, `max_wait_ms=20`, optional `FP16`). Backend selected via `EMBEDDER_BACKEND=torch|onnx|trt` (`torch` is the default and rollback path). ONNX/TensorRT export is gated by `check_embedding_parity` requiring mean cosine `>= 0.999` across 1000 crops.
+- **Memory Limits**: `TrackStateStore` caps active tracks (`max_tracks=1000`, `max_unseen_ms=120000`) and per-track crops (`max_crops=3`); `configure_gpu_memory_fraction` caps per-worker CUDA allocation.
+- **Recommended Sampling Rates**: `1–2 fps` idle (motion-gated), `4–5 fps` active motion; cap `SAMPLER_MAX_CAMERAS` per GPU worker based on measured `StreamLoadTester` sweep (`BLOCKED` on target GPU machine).
+- **Degrade-Gracefully Rules**:
+  1. If `kafka_consumer_lag > 500` or `p95 > 4000 ms`, sampler reduces active fps from `5 fps` to `2 fps` and drops stale `frames.raw` beyond TTL.
+  2. If `TrackStateStore` reaches `max_tracks`, evict oldest unseen track first; never persist non-matching crops.
+  3. If ONNX/TRT parity fails (`mean_cosine < 0.999`) or runtime errors occur, set `EMBEDDER_BACKEND=torch` (`FP16=true` on CUDA) and restart worker.
+
+## 6. Phase 41 Measurements
+| Metric | Measured Value | Status | Notes |
+|---|---|---|---|
+| Stage budget sum (`DEFAULT_STAGE_BUDGETS`) | `440 ms` p95 (`< 5000 ms`) | Verified | `test_stage_profiler_and_budget_sum` |
+| `DynamicBatcher` + 1000-crop parity (`TorchBackend` FP32 vs FP16 stub) | `mean_cosine >= 0.999` | Verified (stub) | Real model weights on GPU `BLOCKED` |
+| 10-min GPU replay / N=1,2,4,8 real streams / 1h GPU leak check | `BLOCKED` | `BLOCKED` | Requires target GPU machine + trained models |

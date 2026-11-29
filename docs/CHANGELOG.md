@@ -4,6 +4,10 @@ One entry per phase, newest first. Format: Added, Changed, Removed, Docs updated
 
 ## Unreleased
 
+### Phase 41: ML performance and capacity (2026-11-29)
+- Added: `StageProfiler` & `StageBudget` (`ml-service/src/inference/perf/profiler.py`) wired into `PipelineRunner` (`PIPELINE_STAGE_DURATION`), `DynamicBatcher` (`batcher.py`), `IInferenceBackend` / `BaseBackendPredictor` with `TorchBackend`, `OnnxBackend`, `TensorRtBackend` (`backends/`), `export_to_onnx` (`onnx_export.py`), `check_embedding_parity` (`parity_check.py`), `MemoryLeakChecker` & `configure_gpu_memory_fraction` (`memory.py`) + `TrackStateStore` `max_tracks` cap, `StreamLoadTester` & `write_benchmark_csv` (`loadtest.py`), `EMBEDDER_BACKEND` setting (`settings.py`), and `test_perf_and_capacity.py`.
+- Docs updated: `PERFORMANCE.md`, `TESTING.md`, `RUNBOOK.md`, `ARCHITECTURE.md`, `DECISIONS.md`, `PROGRESS.md`, `CHANGELOG.md`.
+
 ### Phase 40b: ML verification evidence and trail vectors (2026-11-29)
 - Added: optional `verification` block (`runnerUpMargin`, `framesAboveThreshold`, `conflicts`, `trail`, `quality`) in `matches.candidate.v1.json` and `ml-service/src/core/types/events.py`, `TrailStore` (`ml-service/src/infrastructure/trail_store.py`) + `POST /trail/upsert` & `DELETE /trail` (`ml-service/src/api/routes/trail.py`), `TrailEvidenceScorer` (`trail_evidence.py` with 12h clothing window), `MarginScorer` (`margin.py`), `ConflictDetector` (`conflicts.py`), `POST /compare` (`ml-service/src/api/routes/compare.py`), and `test_verification_evidence.py` + `test_trail_and_compare.py`.
 - Docs updated: `EVENTS.md`, `DATA_MODEL.md`, `API.md`, `FEATURES.md`, `TESTING.md`, `PROGRESS.md`, `CHANGELOG.md`.

@@ -51,7 +51,7 @@ Each module has four layers. Domain (entities, value objects, events, interfaces
 ML supplies **evidence** (scores, runner-up margin, trail similarity, conflicts). The NestJS `verification` module applies the policy (AUTO_ACCEPT, NEEDS_HUMAN, DISCARD) with business state (per-case flag, switches, consent, previous sightings, readiness gate). Humans confirm or reject; confirmed crops may promote references; every decision is audited.
 
 ## 5. ML architecture
-`routes -> services -> pipeline stages -> model adapters (BaseMLModel)`. Training: `TrainingPipeline` with injected data loader, preprocessor, feature engineer, trainer, evaluator, registry and tracker, run as a queued job in a worker. Models load only from the verified registry. New models go through gates, shadow mode and admin approval.
+`routes -> services -> pipeline stages -> model adapters (BaseMLModel)`. Inference backends implement `IInferenceBackend` (`TorchBackend`, `OnnxBackend`, `TensorRtBackend` extending `BaseModelPredictor`) behind `EMBEDDER_BACKEND`, with `DynamicBatcher` (20 ms / 16 items) and `StageProfiler` feeding Prometheus histograms. Training: `TrainingPipeline` with injected data loader, preprocessor, feature engineer, trainer, evaluator, registry and tracker, run as a queued job in a worker. Models load only from the verified registry. New models go through gates, shadow mode and admin approval.
 
 ## 6. Frontend rendering
 Server Components by default for layouts, shells and skeleton files; client islands for forms, filters, maps, sockets and charts. Every major route has `loading`, `error`, `not-found`; every parallel slot has `page`, `loading`, `error`, `default`; intercepting routes for modals. No server-side session or authenticated server fetching (decision A).

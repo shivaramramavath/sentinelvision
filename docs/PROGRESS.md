@@ -60,7 +60,7 @@ Tick a phase only when code, tests, docs and commits are done. Add the final com
 - [x] Phase 39b: Model registry and artifact integrity (`IModelRegistry` / `MlflowModelRegistry`, `ArtifactManifest` / `VerifiedArtifactLoader` SHA-256 + `embedding_dim` + preprocessing checks, startup verification & `models:changed` live reload + `/ready` check + `POST /internal/models/reload`, 4-layer `ModelsModule` (`GET /admin/models`, step-up `POST /admin/models/:name/:version/activate` & `/rollback`, `AuditEventType.ModelActivated`/`ModelRolledBack`), `scripts/rebuild_vectors.py` resumable blue/green `ACTIVE_VECTOR_INDEX` swap; `test_registry_and_integrity.py` 3/3 & `models.e2e-spec.ts` 1/1 passed; live Pinecone index swap BLOCKED)
 - [x] Phase 40: Hard negatives, corroboration and candidate emission (`ThresholdsModule` + `20261129-0300-create-threshold-profiles` migration + `GET /internal/thresholds`, `ProfileThresholdStrategy` with stricter `reidOnlyBands`, `HardNegativeFilter` (`>=0.88` suppress, `[0.65,0.88)` `0.75*(s_neg-0.60)` penalty, `hardneg:invalidate`) & `HardNegativeStage`, `FrameCorroboration` (2 independent frames or 1 high-quality face, band-upgrade dedup) & `CorroborationStage`, `CandidateEmitter` (`cand:{eventId}:face|body|ctx*` 1800s TTL + `matches.candidate` keyed by `caseId`) & `EmitStage`, and privacy cleanup verification (`test_privacy_cleanup.py`); `thresholds.e2e-spec.ts` 1/1 & Phase 40 ML tests 12/12 passed; real look-alike footage BLOCKED)
 - [x] Phase 40b: ML verification evidence and trail vectors
-- [ ] Phase 41: ML performance and capacity
+- [x] Phase 41: ML performance and capacity
 
 ## Part 7: Review and results
 - [ ] Phase 42: Candidates and evidence

@@ -66,3 +66,8 @@ API `GET /api/v1/health` (liveness) and `GET /api/v1/health/ready` (Mongo, Redis
   ```
 - Note: `authMethod: http` delegates every `publish`/`read`/`playback`/`api`/`metrics` request to `POST /api/v1/internal/mediamtx/auth` (deny-by-default `401` in Phase 23; camera/stream auth rules added in Phases 24–25).
 - Mobile operator tips: Install the PWA from `/mobile/stream` for standalone full-screen streaming, keep the screen active while streaming (screen wake lock is requested automatically), and enable **Data saver** in stream settings on weak cellular links.
+
+## ML Performance, Capacity & Backend Rollback (Phase 41)
+- **Stage metrics**: `pipeline_stage_duration_seconds{stage}` is exposed on `/metrics` and recorded by `PipelineRunner`.
+- **Degrade rules**: When consumer lag exceeds `500` or capture-to-alert p95 approaches `5 s`, reduce sampler active fps to `2 fps` and rely on `TrackStateStore` LRU/TTL eviction (`max_tracks=1000`, `max_unseen_ms=120000`).
+- **Backend rollback**: Switch `EMBEDDER_BACKEND=torch` (with `FP16=true` on CUDA or `false` on CPU) and restart `ml-service` to revert from `onnx` or `trt` immediately without changing model weights.

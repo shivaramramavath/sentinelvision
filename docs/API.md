@@ -178,8 +178,8 @@ Status: planned. Base path `/api/v1`. Roles: super_admin, investigator, reviewer
 ### Phase 40: Hard negatives, corroboration and candidate emission
 - API: `GET /internal/thresholds`. Kafka: produces `matches.candidate`.
 
-### Phase 40b: ML verification evidence and trail vectors
-- ML: `POST /trail/upsert`, `DELETE /trail`, `POST /compare`. Kafka: `matches.candidate` gains an optional `verification` block.
+### Phase 40b: ML verification evidence and trail vectors (built)
+- ML: `POST /trail/upsert`, `DELETE /trail`, `POST /compare` (service-token protected). Kafka: `matches.candidate` gains an optional `verification` block (`runnerUpMargin`, `framesAboveThreshold`, `conflicts`, `trail`, `quality`).
 
 ### Phase 41: ML performance and capacity
 - None.

@@ -86,3 +86,4 @@ Every integration test run uses `withTestNamespace()` (`backend/test/support/nam
 | Metric | Value | Dataset | Hardware | Command | Date |
 |---|---|---|---|---|---|
 | [TBD] | | | | | |
+| 40b | Unit + API (`test_verification_evidence.py`, `test_trail_and_compare.py`, `test_event_contracts.py`) | Passed locally with fake vector store and stubbed models; real multi-day annotated clip metrics `BLOCKED` (no live Pinecone or real multi-camera clips configured). |

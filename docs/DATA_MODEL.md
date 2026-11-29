@@ -174,8 +174,8 @@ All vectors of a case are deleted when the case closes.
 ### Phase 40: Hard negatives, corroboration and candidate emission
 - Mongo `threshold_profiles`. Redis `cand:{eventId}:*` (30 min), `hardneg:invalidate`. Pinecone `hardneg` namespace.
 
-### Phase 40b: ML verification evidence and trail vectors
-- Pinecone: namespace `trail`. Redis: recent sightings cache.
+### Phase 40b: ML verification evidence and trail vectors (built)
+- Pinecone: namespace `trail` (`{sightingId}:{modality}` records with `caseId`, `sightingId`, `cameraId`, `ts`, `embeddingVersion`). Redis: recent sightings cache (`lastsighting:{caseId}`).
 
 ### Phase 41: ML performance and capacity
 - Files: exported models and benchmark CSVs.

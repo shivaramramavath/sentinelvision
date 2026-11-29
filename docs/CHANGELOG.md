@@ -4,6 +4,10 @@ One entry per phase, newest first. Format: Added, Changed, Removed, Docs updated
 
 ## Unreleased
 
+### Phase 40b: ML verification evidence and trail vectors (2026-11-29)
+- Added: optional `verification` block (`runnerUpMargin`, `framesAboveThreshold`, `conflicts`, `trail`, `quality`) in `matches.candidate.v1.json` and `ml-service/src/core/types/events.py`, `TrailStore` (`ml-service/src/infrastructure/trail_store.py`) + `POST /trail/upsert` & `DELETE /trail` (`ml-service/src/api/routes/trail.py`), `TrailEvidenceScorer` (`trail_evidence.py` with 12h clothing window), `MarginScorer` (`margin.py`), `ConflictDetector` (`conflicts.py`), `POST /compare` (`ml-service/src/api/routes/compare.py`), and `test_verification_evidence.py` + `test_trail_and_compare.py`.
+- Docs updated: `EVENTS.md`, `DATA_MODEL.md`, `API.md`, `FEATURES.md`, `TESTING.md`, `PROGRESS.md`, `CHANGELOG.md`.
+
 ### Phase 40: Hard negatives, corroboration and candidate emission (2026-11-29)
 - Added: 4-layer `ThresholdsModule` (`ThresholdProfileDocument`, `20261129-0300-create-threshold-profiles` migration, `ThresholdsController` `GET /internal/thresholds`, `backend/test/e2e/thresholds.e2e-spec.ts`), `ProfileThresholdStrategy` (`ml-service/src/inference/matching/thresholds.py`), `HardNegativeFilter` / `PineconeHardNegativeStore` & `HardNegativeStage` (`hard_negatives.py`, `stages/hardneg.py`), `FrameCorroboration` & `CorroborationStage` (`corroboration.py`, `stages/corroborate.py`), `CandidateEmitter` & `EmitStage` (`emitter.py`, `stages/emit.py`, `matches.candidate.v1.json` optional `explanation`/`cropKeys`/`evidence`), and privacy cleanup test (`test_privacy_cleanup.py`).
 - Docs updated: `DATA_FLOW.md`, `EVENTS.md`, `SECURITY.md`, `DATA_MODEL.md`, `FEATURES.md`, `TESTING.md`, `PROGRESS.md`, `CHANGELOG.md`.

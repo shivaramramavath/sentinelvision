@@ -62,3 +62,25 @@ Target capture-to-alert p95 is `<= 5000 ms`. Per-stage budgets exported via `pip
 | Stage budget sum (`DEFAULT_STAGE_BUDGETS`) | `440 ms` p95 (`< 5000 ms`) | Verified | `test_stage_profiler_and_budget_sum` |
 | `DynamicBatcher` + 1000-crop parity (`TorchBackend` FP32 vs FP16 stub) | `mean_cosine >= 0.999` | Verified (stub) | Real model weights on GPU `BLOCKED` |
 | 10-min GPU replay / N=1,2,4,8 real streams / 1h GPU leak check | `BLOCKED` | `BLOCKED` | Requires target GPU machine + trained models |
+
+## 7. Phase 48 Query Audit & API Load Measurements
+
+### MongoDB `explain('executionStats')` Audit (2026-11-29)
+Executed via `mongosh` against local MongoDB (`sentinel_vision_perf_audit`, 5,000 `candidates`, 5,000 `notifications`, 5,000 `audit_ledger`, 2,000 `sightings`, 1,000 `cases`, 500 `cameras`, `limit(20)`):
+
+| Collection Query | Before (`stage`, `totalDocsExamined` / `nReturned`) | After `20261129-1000-perf-indexes` (`stage`, `totalDocsExamined` / `nReturned`) |
+|---|---|---|
+| `candidates` (`status`, `band`, sort `ts: -1, _id: -1`) | `COLLSCAN`, `5000` / `0` | `FETCH` (`IXSCAN`), `0` / `0` |
+| `notifications` (`userId`, sort `createdAt: -1, _id: -1`) | `COLLSCAN`, `5000` / `20` | `FETCH` (`IXSCAN`), `20` / `20` |
+| `audit_ledger` (sort `ts: -1, seq: -1`) | `COLLSCAN`, `5000` / `20` | `FETCH` (`IXSCAN`), `20` / `20` |
+| `sightings` (`status`, `deletedAt`, sort `lastSeenAt: -1, _id: -1`) | `COLLSCAN`, `2000` / `20` | `FETCH` (`IXSCAN`), `20` / `20` |
+| `cases` (`status`, `deletedAt`, `priority`, sort `updatedAt: -1, _id: -1`) | `COLLSCAN`, `1000` / `0` | `FETCH` (`IXSCAN`), `0` / `0` |
+| `cameras` (`deletedAt`, `status`, sort `_id: -1`) | `FETCH`, `22` / `20` | `FETCH` (`IXSCAN`), `20` / `20` |
+
+### k6 Load Tests (`tests/load/*.js`)
+| Script | Target Routes | Budget | Measured (`p50`, `p95`, `p99`, `error rate`) | Status |
+|---|---|---|---|---|
+| `tests/load/login.js` | `POST /auth/login` | `p95 < 300 ms`, `err < 0.1%` | `BLOCKED` | `k6` CLI not installed in environment |
+| `tests/load/list.js` | `GET /cases`, `/candidates`, `/alerts` + `304` ETag | `p95 < 300 ms`, `err < 0.1%` | `BLOCKED` | `k6` CLI not installed in environment |
+| `tests/load/map.js` | `GET /analytics/overview`, `/cases/priority`, `/actions/queue` | `p95 < 300 ms`, `err < 0.1%` | `BLOCKED` | `k6` CLI not installed in environment |
+| `tests/load/candidate-review.js` | `GET /sightings/needs-human`, `POST /sightings/:id/confirm` | `p95 < 300 ms`, `err < 0.1%` | `BLOCKED` | `k6` CLI not installed in environment |

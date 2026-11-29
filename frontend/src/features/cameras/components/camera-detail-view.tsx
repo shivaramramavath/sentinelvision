@@ -12,6 +12,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/shared/components/ui
 import { Skeleton } from '@/shared/components/ui/skeleton';
 import { streamService } from '../services/stream.service';
 import { ClockCard } from './clock-card';
+import { ConsentCard } from './consent-card';
 import { StatusDot } from './status-dot';
 
 const LazyLivePreview = dynamic(() => import('./live-preview').then((m) => m.LivePreview), {
@@ -77,6 +78,8 @@ export function CameraDetailView({ cameraId }: { cameraId: string }) {
           />
         </Badge>
       </div>
+
+      <ConsentCard cameraId={camera.id} />
 
       <LazyLivePreview cameraId={camera.id} cameraName={camera.name} />
 

@@ -35,4 +35,7 @@ export enum AuditEventType {
   ReferenceUploaded = 'reference.uploaded',
   ReferenceDeleted = 'reference.deleted',
   ReferencesRead = 'reference.read',
+  ConsentCreated = 'consent.created',
+  ConsentRenewed = 'consent.renewed',
+  ConsentRevoked = 'consent.revoked',
 }

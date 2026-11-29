@@ -32,6 +32,12 @@ import {
   type CaseUpdated,
 } from '../../../../cases/domain/events/case.events.js';
 import {
+  CONSENT_EVENTS,
+  type ConsentCreated,
+  type ConsentRenewed,
+  type ConsentRevoked,
+} from '../../../../consent/domain/events/consent.events.js';
+import {
   REFERENCE_EVENTS,
   type ReferenceDeleted,
   type ReferencesRead,
@@ -382,6 +388,51 @@ export class AuditListener {
       subjectType: 'case',
       subjectId: event.caseId,
       payload: { count: event.count },
+      ts: event.occurredAt,
+    });
+  }
+
+  @OnEvent(CONSENT_EVENTS.Created)
+  async onConsentCreated(event: ConsentCreated): Promise<void> {
+    await this.auditWriter.record({
+      type: AuditEventType.ConsentCreated,
+      actorId: event.actorId,
+      subjectType: 'camera',
+      subjectId: event.cameraId,
+      payload: {
+        consentId: event.consentId,
+        authorisationRef: event.authorisationRef,
+      },
+      ts: event.occurredAt,
+    });
+  }
+
+  @OnEvent(CONSENT_EVENTS.Renewed)
+  async onConsentRenewed(event: ConsentRenewed): Promise<void> {
+    await this.auditWriter.record({
+      type: AuditEventType.ConsentRenewed,
+      actorId: event.actorId,
+      subjectType: 'camera',
+      subjectId: event.cameraId,
+      payload: {
+        consentId: event.consentId,
+        validTo: event.validTo.toISOString(),
+      },
+      ts: event.occurredAt,
+    });
+  }
+
+  @OnEvent(CONSENT_EVENTS.Revoked)
+  async onConsentRevoked(event: ConsentRevoked): Promise<void> {
+    await this.auditWriter.record({
+      type: AuditEventType.ConsentRevoked,
+      actorId: event.actorId,
+      subjectType: 'camera',
+      subjectId: event.cameraId,
+      payload: {
+        consentId: event.consentId,
+        ...(event.reason ? { reason: event.reason } : {}),
+      },
       ts: event.occurredAt,
     });
   }

@@ -49,6 +49,26 @@ class MatchScores(BaseModel):
     camera: float = Field(ge=0, le=1)
 
 
+class TrailEvidence(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    prevSightingId: str | None = None
+    faceSim: float | None = None
+    reidSim: float | None = None
+    elapsedSec: StrictInt | None = None
+    bodyTrusted: bool = False
+
+
+class VerificationEvidence(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    runnerUpMargin: float = 0.0
+    framesAboveThreshold: StrictInt = Field(default=0, ge=0)
+    conflicts: list[str] = Field(default_factory=list)
+    trail: TrailEvidence | None = None
+    quality: dict[str, float] = Field(default_factory=dict)
+
+
 class MatchesCandidateV1(EventEnvelope):
     caseId: str = Field(min_length=1)
     trackId: str = Field(min_length=1)
@@ -61,6 +81,7 @@ class MatchesCandidateV1(EventEnvelope):
     explanation: dict[str, Any] | None = None
     cropKeys: list[str] | None = None
     evidence: dict[str, Any] | None = None
+    verification: VerificationEvidence | None = None
 
 
 class CandidatesEmittedV1(EventEnvelope):

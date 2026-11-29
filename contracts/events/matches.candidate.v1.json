@@ -47,6 +47,33 @@
       "type": "array",
       "items": { "type": "string", "minLength": 1 }
     },
-    "evidence": { "type": "object" }
+    "evidence": { "type": "object" },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "runnerUpMargin": { "type": "number" },
+        "framesAboveThreshold": { "type": "integer", "minimum": 0 },
+        "conflicts": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "trail": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "properties": {
+            "prevSightingId": { "type": ["string", "null"] },
+            "faceSim": { "type": ["number", "null"] },
+            "reidSim": { "type": ["number", "null"] },
+            "elapsedSec": { "type": ["integer", "null"] },
+            "bodyTrusted": { "type": "boolean" }
+          }
+        },
+        "quality": {
+          "type": "object",
+          "additionalProperties": { "type": "number" }
+        }
+      }
+    }
   }
 }

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "eventId": "00000000-0000-4000-8000-000000000099",
+  "caseId": "case-42",
+  "trackId": "cam03-17",
+  "cameraId": "cam03",
+  "ts": 1731650123456,
+  "scores": { "face": 0.85, "reid": 0.72, "temporal": 0.88, "camera": 0.9 },
+  "probability": 0.89,
+  "band": "high",
+  "modalities": ["face", "reid"],
+  "modelVersion": "fusion@1",
+  "verification": {
+    "runnerUpMargin": 0.21,
+    "framesAboveThreshold": 3,
+    "conflicts": ["other_case_match"],
+    "trail": {
+      "prevSightingId": "sight-1",
+      "faceSim": 0.71,
+      "reidSim": 0.64,
+      "elapsedSec": 1260,
+      "bodyTrusted": true
+    },
+    "quality": { "bestFace": 0.82, "bestBody": 0.74 }
+  }
+}

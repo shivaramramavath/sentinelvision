@@ -204,7 +204,7 @@ Status: planned. Base path `/api/v1`. Roles: super_admin, investigator, reviewer
 
 - API: `POST /sightings/:id/{confirm,reject,approve}`, `GET /sightings/needs-human`, `GET /sightings/spot-checks`, `POST /compare` (proxy to ML). Candidate decision routes remain for candidates that are not yet merged.
 
-### Phase 46: Journey reconstruction
+### Phase 46: Journey reconstruction (built)
 - API: `GET /cases/:id/journey`. Socket: `journey.updated`. Web: `/tracking/[caseId]`.
 
 ### Phase 47: Command Center and target lock

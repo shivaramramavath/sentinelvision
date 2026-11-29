@@ -4,6 +4,10 @@ One entry per phase, newest first. Format: Added, Changed, Removed, Docs updated
 
 ## Unreleased
 
+### Phase 46: Journey reconstruction (2026-11-29)
+- Added: 4-layer `JourneysModule` & `JourneysQueueModule` (`JourneySchema`, `20261129-0900-create-journeys-indexes` migration, `ViterbiJourney` k-best + `gapAwarePlausibility` + `segmentJourneySteps`, `ComputeJourneyUseCase` keeping unverified tentative, `GetJourneyUseCase`, `JourneyProcessor`, debounced `JourneyRecomputeListener`, `JourneysController` `GET /cases/:id/journey`), frontend `/tracking/[caseId]` (`TrackingWorkspace`, `JourneyMap`, `JourneyTimeline`, `RouteSwitcher`, `PlaybackControls`), and `backend/test/unit/journeys.spec.ts`.
+- Docs updated: `API.md`, `DATA_MODEL.md`, `FEATURES.md`, `PROGRESS.md`, `TESTING.md`, `CHANGELOG.md`.
+
 ### Phase 45: Review and feedback loop (2026-11-29)
 - Added: 4-layer `ReviewsModule` (`ReviewSchema`, `20261129-0800-create-reviews-and-labels` migration, `BaseReviewCommand`, `Confirm/Reject/Approve` commands for candidates & sightings, `FourEyesGuard`, `ReviewClaimService`, `ReviewsController`), 4-layer `FeedbackModule` & `FeedbackQueueModule` (`CalibrationLabelSchema`, `ProcessHardNegativeUseCase`, `ProcessPromotionUseCase`, `FeedbackProcessor`), frontend `/review` split workspace + `@modal` intercepting quick-view + `ComparePanel`, and `backend/test/unit/reviews-feedback.spec.ts`.
 - Docs updated: `API.md`, `DATA_MODEL.md`, `FEATURES.md`, `PROGRESS.md`, `TESTING.md`, `CHANGELOG.md`.

@@ -198,8 +198,8 @@ All vectors of a case are deleted when the case closes.
 ### Phase 45: Review and feedback loop (built)
 - Mongo `reviews`, `calibration_labels`, `reference_images` (promoted). Redis `reviewclaim:{id}` (120 s). Pinecone `hardneg`.
 
-### Phase 46: Journey reconstruction
-- Mongo `journeys`. Redis `cache:journeys:*`, delayed job `journey:{caseId}`.
+### Phase 46: Journey reconstruction (built)
+- Mongo `journeys` (`caseId` unique, `best`, `alternatives`, `tentative`, day `segments`). Redis `cache:journeys:*`, delayed job `journey-{caseId}`.
 
 ### Phase 47: Command Center and target lock
 - Redis `cache:analytics:overview` (TTL 15 s).

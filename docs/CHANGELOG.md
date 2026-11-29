@@ -4,6 +4,10 @@ One entry per phase, newest first. Format: Added, Changed, Removed, Docs updated
 
 ## Unreleased
 
+### Phase 38: Temporal consistency and camera plausibility (2026-11-29)
+- Added: `TemporalScorer` / `temporal_score` (`ml-service/src/inference/matching/temporal.py`), `ContextModule` (`ContextService`, `BuildContextUseCase`, `GetContextUseCase`, `ContextRebuildListener`, `ContextController` `GET /internal/context` with `x-service-token`, `backend/test/e2e/context.e2e-spec.ts`), ML `ContextCache` (`ml-service/src/inference/matching/context_cache.py`), `HardLogNormalPlausibility` / `PlausibilityScorer` (`plausibility.py`) with clock-offset correction, hard `d/3.0` speed bound, log-normal walking score, reporter prior, and long-gap neutral prior, plus unit/walk tests (`test_temporal.py`, `test_plausibility.py`).
+- Docs updated: `DATA_FLOW.md`, `DATA_MODEL.md`, `API.md`, `TESTING.md`, `FEATURES.md`, `PROGRESS.md`, `CHANGELOG.md`.
+
 ### Phase 37: Matcher, pose weighting and per-camera normalisation (2026-11-29)
 - Added: `BaseScorer` / `ScoreResult` (`ml-service/src/inference/matching/base_scorer.py`), `IMatcher` / `PineconeMatcher` & `group_top_two_by_case` (`matcher.py`), `PoseWeightTable` (`pose_weights.py`), `CaseScore` / `CaseScorer` (`case_score.py`), `ICameraStats` / `RedisCameraStats` with Welford running mean/std & 200-sample warmup (`camera_stats.py`), `ScoreExplanation` / `ModalityExplanation` (`explain.py`), `MatchStage` (`ml-service/src/inference/pipeline/stages/match.py`), offline harness (`ml-service/scripts/match_harness.py`), and unit tests (`test_matcher.py`, `test_pose_and_case_score.py`, `test_camera_stats.py`, `test_explain_and_match_stage.py`, `test_match_harness.py`).
 - Docs updated: `DATA_FLOW.md`, `DATA_MODEL.md`, `DECISIONS.md`, `TESTING.md`, `FEATURES.md`, `PROGRESS.md`, `CHANGELOG.md`.

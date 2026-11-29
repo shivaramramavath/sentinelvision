@@ -45,7 +45,7 @@ Status: `planned`, `in progress`, `done`, `BLOCKED` (missing data, licensed data
 | 35 | Frame sampler and Kafka | RTSP stream reading, adaptive fps, motion gate, drop policy, metrics. | done |
 | 36 | Detection, tracking and the consumer | Per-camera tracks, gated crops, scheduled batched embeddings, DLQ. | done |
 | 37 | Matcher, pose weighting and per-camera normalisation | Pinecone matching, pose weights, case scores, per-camera statistics, score explanation. | done |
-| 38 | Temporal consistency and camera plausibility | Temporal consistency, camera plausibility with clock offsets and topology. | planned |
+| 38 | Temporal consistency and camera plausibility | Temporal consistency, camera plausibility with clock offsets and topology. | done |
 | 38b | Re-ID training pipeline | Re-ID training and evaluation with MLflow logging, cross-domain protocol, hashed artifact export. | planned |
 | 39 | Fusion training and calibration | Logistic and GBT fusion, isotonic or Platt calibration, ECE reports. | planned |
 | 39b | Model registry and artifact integrity | Verified loading, activation and rollback, blue and green index swap. | planned |

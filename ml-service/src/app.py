@@ -8,6 +8,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from src.api.middleware.request_id import RequestIdMiddleware
+from src.api.routes.compare import router as compare_router
 from src.api.routes.detect import router as detect_router
 from src.api.routes.embed import router as embed_router
 from src.api.routes.enroll import router as enroll_router
@@ -100,6 +101,7 @@ def create_app() -> FastAPI:
     app.include_router(embed_router)
     app.include_router(quality_router)
     app.include_router(trail_router)
+    app.include_router(compare_router)
     init_otel(app)
     return app
 

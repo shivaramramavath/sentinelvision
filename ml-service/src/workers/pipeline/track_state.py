@@ -50,12 +50,16 @@ class TrackState:
 class TrackStateStore:
     """Process-local in-memory store for active tracks; crops never leave memory here."""
 
-    def __init__(self, *, max_unseen_ms: int = 120_000) -> None:
+    def __init__(self, *, max_unseen_ms: int = 120_000, max_tracks: int = 1000) -> None:
         self._max_unseen_ms = max_unseen_ms
+        self._max_tracks = max(1, max_tracks)
         self._states: dict[str, TrackState] = {}
 
     def __len__(self) -> int:
         return len(self._states)
+
+    def total_crops(self) -> int:
+        return sum(len(s.best_faces) + len(s.best_bodies) for s in self._states.values())
 
     def get(self, track_id: str) -> TrackState | None:
         return self._states.get(track_id)
@@ -63,6 +67,9 @@ class TrackStateStore:
     def get_or_create(self, camera_id: str, track_id: str, ts_ms: int) -> TrackState:
         state = self._states.get(track_id)
         if state is None:
+            if len(self._states) >= self._max_tracks:
+                oldest_id = min(self._states, key=lambda tid: self._states[tid].last_ts)
+                del self._states[oldest_id]
             state = TrackState(
                 track_id=track_id,
                 camera_id=camera_id,

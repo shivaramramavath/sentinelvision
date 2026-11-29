@@ -67,7 +67,7 @@ Tick a phase only when code, tests, docs and commits are done. Add the final com
 - [x] Phase 42b: Sightings, dwell merging and stored images
 - [x] Phase 42c: Verification policy, readiness gate and re-evaluation
 - [x] Phase 43: Alerts and notifications
-- [ ] Phase 44: Watchlist search
+- [x] Phase 44: Watchlist search
 - [ ] Phase 45: Review and feedback loop
 - [ ] Phase 46: Journey reconstruction
 - [ ] Phase 47: Command Center and target lock

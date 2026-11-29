@@ -196,8 +196,8 @@ Status: planned. Base path `/api/v1`. Roles: super_admin, investigator, reviewer
 ### Phase 43: Alerts and notifications (built)
 - API: `GET /alerts`, `PATCH /alerts/:id/read`, `PATCH /alerts/read-all`. Queue: `notification-fanout`. Socket: `alert.new`, `candidate.created`, `camera.sighting`. Web: `/alerts`.
 
-### Phase 44: Watchlist search
-- API: `POST /search/by-image`, `/search/multi-angle`, `/search/by-case`. ML: `POST /match`. Web: `/search`.
+### Phase 44: Watchlist search (built)
+- API: `POST /search/by-image`, `POST /search/multi-angle`, `POST /search/by-case` (`search:run`, audited without image). ML: `POST /match` (in-memory only, up to 5 images). Web: `/search`.
 
 ### Phase 45: Review and feedback loop
 - API: `POST /candidates/:id/{confirm,reject,approve,claim}`. Queue: `feedback`. Socket: `candidate.updated`, `review.completed`. Web: `/review`, `/review/[candidateId]` (and quick-view modal).

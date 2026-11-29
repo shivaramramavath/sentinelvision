@@ -4,6 +4,10 @@ One entry per phase, newest first. Format: Added, Changed, Removed, Docs updated
 
 ## Unreleased
 
+### Phase 44: Watchlist search (2026-11-29)
+- Added: ML `MatchService` (`ml-service/src/prediction/services/match_service.py`) + `POST /match` (`ml-service/src/api/routes/match.py`), NestJS `SearchModule` (`ByImageSearchMode`, `MultiAngleSearchMode`, `ByCaseSearchMode`, `SearchService`, `SearchController` `POST /search/by-image`, `/search/multi-angle`, `/search/by-case`), frontend `/search` (`SearchTabs`, `ImageDropzone`, `SearchResults`, `ResultCard`), and privacy tests (`test_match_privacy.py`, `search-privacy.spec.ts`).
+- Docs updated: `API.md`, `FEATURES.md`, `PROGRESS.md`, `TESTING.md`, `CHANGELOG.md`.
+
 ### Phase 43: Alerts and notifications (2026-11-29)
 - Added: 4-layer `AlertsModule` & `AlertsQueueModule` (`NotificationSchema` with 180d TTL & `20261129-0700-create-notifications-indexes` migration, `DefaultRecipientPolicy`, `InAppChannel` emitting `alert.new`/`candidate.created`/`camera.sighting`, `EmailChannel` with 600s `mailthrottle:{caseId}:{userId}` & zero-PII `renderCandidateAlertTemplate`, `FanoutAlertUseCase`, `FanoutProcessor`, `CandidateAlertListener`, `ListAlertsUseCase`, `MarkAlertReadUseCase`, `MarkAllAlertsReadUseCase`, `AlertsController`), frontend `/alerts` page, `AlertList`, `AlertItem`, `NotificationBell`, and `backend/test/unit/alerts-fanout.spec.ts`.
 - Docs updated: `API.md`, `DATA_MODEL.md`, `FEATURES.md`, `PROGRESS.md`, `TESTING.md`, `CHANGELOG.md`.

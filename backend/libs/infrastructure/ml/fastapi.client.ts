@@ -44,8 +44,36 @@ export class FastApiClient extends BaseMLClient implements IMlClient {
     return res.vector;
   }
 
-  async match(_images: Buffer[]): Promise<MatchResult[]> {
-    return [];
+  async match(images: Buffer[]): Promise<MatchResult[]> {
+    const form = new FormData();
+    images.forEach((buf, idx) => {
+      form.append(
+        'files',
+        new Blob([new Uint8Array(buf)], { type: 'image/jpeg' }),
+        `query-${idx}.jpg`,
+      );
+    });
+    const res = await this.requestJson<{
+      results: Array<{
+        caseId: string;
+        band: 'low' | 'medium' | 'high';
+        modalities: Array<'face' | 'reid'>;
+        probability: number;
+        matchedReferenceIds?: string[];
+      }>;
+    }>(
+      '/match',
+      { method: 'POST', body: form },
+      { timeoutMs: 10_000, retries: 1 },
+    );
+    return (res.results ?? []).map((r) => ({
+      caseId: r.caseId,
+      band: r.band,
+      modalities: r.modalities,
+      probability: r.probability,
+      matchedReferenceIds: r.matchedReferenceIds ?? [],
+      score: r.probability,
+    }));
   }
 
   async deleteByCase(caseId: string): Promise<void> {

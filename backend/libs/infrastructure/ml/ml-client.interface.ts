@@ -19,8 +19,12 @@ export interface EnrollResponse {
 
 export interface MatchResult {
   caseId: string;
-  referenceId: string;
-  modality: 'face' | 'reid';
+  referenceId?: string;
+  modality?: 'face' | 'reid';
+  band: 'low' | 'medium' | 'high';
+  modalities: Array<'face' | 'reid'>;
+  probability: number;
+  matchedReferenceIds: string[];
   score: number;
 }
 

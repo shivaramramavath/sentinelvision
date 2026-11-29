@@ -83,3 +83,8 @@
 - Context: ByteTrack requires sequential frame order per camera (`TrackState` and `TrackerRegistry` are process-local).
 - Decision: `frames.raw` and `tracks.updated` are keyed by `cameraId` so Kafka assigns each camera's partition to a single `ml-pipeline` consumer at a time, preserving per-camera ordering without cross-worker distributed locks.
 - Consequences: `KafkaConsumerAdapter` commits offsets manually only after full pipeline execution (or DLQ routing after 3 retries), and `TrackerRegistry` resets tracks on rebalance/long gaps.
+
+## Phase 37: Per-camera Welford normalisation & non-match definition
+- Context: Raw cosine similarities vary across cameras due to lighting, compression, and angle.
+- Decision: Maintain per-camera, per-modality Welford `{n, mean, m2}` scalars in Redis `stats:{cameraId}:{modality}` using only non-match samples (`top1 < non_match_ceiling` live, or `case_id not in present_case_ids` in offline evaluation), and skip z-score normalisation (`warming_up=True`) until `n >= 200`.
+- Consequences: Cross-camera score distributions align once warmed up without storing any images or vectors in Redis.

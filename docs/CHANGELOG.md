@@ -4,6 +4,10 @@ One entry per phase, newest first. Format: Added, Changed, Removed, Docs updated
 
 ## Unreleased
 
+### Phase 37: Matcher, pose weighting and per-camera normalisation (2026-11-29)
+- Added: `BaseScorer` / `ScoreResult` (`ml-service/src/inference/matching/base_scorer.py`), `IMatcher` / `PineconeMatcher` & `group_top_two_by_case` (`matcher.py`), `PoseWeightTable` (`pose_weights.py`), `CaseScore` / `CaseScorer` (`case_score.py`), `ICameraStats` / `RedisCameraStats` with Welford running mean/std & 200-sample warmup (`camera_stats.py`), `ScoreExplanation` / `ModalityExplanation` (`explain.py`), `MatchStage` (`ml-service/src/inference/pipeline/stages/match.py`), offline harness (`ml-service/scripts/match_harness.py`), and unit tests (`test_matcher.py`, `test_pose_and_case_score.py`, `test_camera_stats.py`, `test_explain_and_match_stage.py`, `test_match_harness.py`).
+- Docs updated: `DATA_FLOW.md`, `DATA_MODEL.md`, `DECISIONS.md`, `TESTING.md`, `FEATURES.md`, `PROGRESS.md`, `CHANGELOG.md`.
+
 ### Phase 36: Detection, tracking and the consumer (2026-11-29)
 - Added: `IdempotencyService` (`SET evt:{eventId} 1 NX EX 86400`), `RetryDlqHandler` (3 retries + `.dlq` routing), `BaseEventHandler` / `FrameEventHandler`, `KafkaConsumerAdapter` (manual commit, `ml-pipeline` group, rebalance hooks), `ByteTrackTracker` + `TrackerRegistry` (LRU eviction, gap reset), in-memory `TrackState` / `TrackStateStore` (top 3 crops per modality, 2-min unseen sweeper), `TimedEmbedSchedule` + `DynamicBatcher` (16 crops / 20 ms), `PipelineFactory` + 6 stages (`FrameLoadStage`, `PersonDetectStage`, `TrackStage`, `GateStage` setting `mf`, `EmbedStage`, `PublishStage` emitting `tracks.updated` with optional `hasFace` & `quality`), `python -m src.workers.pipeline` entrypoint, unit tests, and live Redis/Kafka integration test (`test_pipeline_consumer.py`).
 - Docs updated: `EVENTS.md`, `DATA_FLOW.md`, `ARCHITECTURE.md`, `DECISIONS.md`, `CODEMAP.md`, `FEATURES.md`, `TESTING.md`, `PROGRESS.md`, `CHANGELOG.md`.

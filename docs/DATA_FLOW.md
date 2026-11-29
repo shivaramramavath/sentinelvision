@@ -27,7 +27,7 @@ sequenceDiagram
   S->>K: frames.raw pointer (built Phase 35)
   K->>M: consume (idempotent, built Phase 36)
   M->>M: detect, track, gate, embed (memory only, built Phase 36)
-  M->>P: query active namespace
+  M->>P: query active namespace (built Phase 37)
   M->>M: normalise, temporal, plausibility, fuse, calibrate, evidence
   M->>K: matches.candidate (with evidence)
   K->>W: consume (idempotent)

@@ -3,6 +3,7 @@
 import time
 
 from src.core.exceptions.errors import MLServiceError
+from src.core.metrics import PIPELINE_STAGE_DURATION
 from src.inference.pipeline.base_pipeline import BasePipeline
 from src.inference.pipeline.context import PipelineContext
 from src.inference.pipeline.stage import Stage
@@ -30,5 +31,7 @@ class PipelineRunner(BasePipeline):
                     details={"stage": stage.name},
                 ) from exc
             finally:
-                current.timings_ms[stage.name] = round((time.perf_counter() - start) * 1000, 3)
+                elapsed_s = time.perf_counter() - start
+                current.timings_ms[stage.name] = round(elapsed_s * 1000, 3)
+                PIPELINE_STAGE_DURATION.labels(stage=stage.name).observe(elapsed_s)
         return current

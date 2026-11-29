@@ -11,6 +11,7 @@ import { createConsentRecordsIndexesMigration } from './20261129-0200-create-con
 import { createThresholdProfilesMigration } from './20261129-0300-create-threshold-profiles.js';
 import { createCandidatesAndEvidenceMigration } from './20261129-0400-create-candidates-and-evidence.js';
 import { createSightingsAndImagesMigration } from './20261129-0500-create-sightings-and-images.js';
+import { createVerificationSettingsMigration } from './20261129-0600-create-verification-settings.js';
 
 export const migrations: Migration[] = [
   baselineMigration,
@@ -25,4 +26,5 @@ export const migrations: Migration[] = [
   createThresholdProfilesMigration,
   createCandidatesAndEvidenceMigration,
   createSightingsAndImagesMigration,
+  createVerificationSettingsMigration,
 ];

@@ -85,6 +85,9 @@ export class Camera {
   @Prop({ type: String, enum: CameraStatus, default: CameraStatus.Registered })
   status!: CameraStatus;
 
+  @Prop({ type: Boolean, default: true })
+  autoVerifyEnabled!: boolean;
+
   @Prop({ type: Date })
   lastHeartbeatAt?: Date;
 

@@ -33,6 +33,7 @@ export interface CameraProps {
   clockSyncedAt?: Date;
   clockOffsetSource?: ClockOffsetSource;
   status: CameraStatus;
+  autoVerifyEnabled?: boolean;
   lastHeartbeatAt?: Date;
   createdBy: string;
   deletedAt: Date | null;
@@ -57,6 +58,7 @@ export class CameraEntity extends BaseEntity {
   clockSyncedAt?: Date;
   clockOffsetSource?: ClockOffsetSource;
   status: CameraStatus;
+  autoVerifyEnabled?: boolean;
   lastHeartbeatAt?: Date;
   createdBy: string;
   deletedAt: Date | null;
@@ -84,6 +86,7 @@ export class CameraEntity extends BaseEntity {
     this.clockSyncedAt = props.clockSyncedAt;
     this.clockOffsetSource = props.clockOffsetSource;
     this.status = props.status;
+    this.autoVerifyEnabled = props.autoVerifyEnabled ?? true;
     this.lastHeartbeatAt = props.lastHeartbeatAt;
     this.createdBy = props.createdBy;
     this.deletedAt = props.deletedAt;

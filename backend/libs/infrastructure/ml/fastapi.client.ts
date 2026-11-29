@@ -7,6 +7,8 @@ import type {
   EnrollResponse,
   IMlClient,
   MatchResult,
+  TrailDeleteRequest,
+  TrailUpsertRequest,
 } from './ml-client.interface.js';
 
 @Injectable()
@@ -75,6 +77,29 @@ export class FastApiClient extends BaseMLClient implements IMlClient {
       '/internal/models/reload',
       { method: 'POST' },
       { timeoutMs: 5000, retries: 1 },
+    );
+  }
+
+  async trailUpsert(req: TrailUpsertRequest): Promise<{ vectorIds: string[] }> {
+    return this.requestJson<{ vectorIds: string[] }>(
+      '/trail/upsert',
+      {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(req),
+      },
+      { timeoutMs: 10_000, retries: 2 },
+    );
+  }
+
+  async trailDelete(req: TrailDeleteRequest): Promise<void> {
+    const params = new URLSearchParams();
+    if (req.sightingId) params.set('sightingId', req.sightingId);
+    if (req.caseId) params.set('caseId', req.caseId);
+    await this.requestJson<{ ok: boolean }>(
+      `/trail?${params.toString()}`,
+      { method: 'DELETE' },
+      { timeoutMs: 5000, retries: 2 },
     );
   }
 }

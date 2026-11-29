@@ -24,6 +24,19 @@ export interface MatchResult {
   score: number;
 }
 
+export interface TrailUpsertRequest {
+  sightingId: string;
+  caseId: string;
+  cameraId: string;
+  ts: number;
+  images: { face?: string; reid?: string };
+}
+
+export interface TrailDeleteRequest {
+  sightingId?: string;
+  caseId?: string;
+}
+
 export interface IMlClient {
   enroll(req: EnrollRequest): Promise<EnrollResponse>;
   embedReid(image: Buffer): Promise<number[]>;
@@ -31,4 +44,6 @@ export interface IMlClient {
   deleteByCase(caseId: string): Promise<void>;
   deleteByReference(referenceId: string): Promise<void>;
   reloadModels(): Promise<void>;
+  trailUpsert(req: TrailUpsertRequest): Promise<{ vectorIds: string[] }>;
+  trailDelete(req: TrailDeleteRequest): Promise<void>;
 }

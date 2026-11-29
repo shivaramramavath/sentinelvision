@@ -20,6 +20,7 @@ All vectors of a case are deleted when the case closes.
 | `ctx:cameras`, `ctx:topology`, `camloc:{cameraId}` | ML context and location snapshots (Phase 38 `ContextModule` built) | until rebuilt | rebuilt on camera, offset, topology, location events |
 | `lastsighting:{caseId}` | last persisted sighting `{cameraId, ts}` for gap-aware plausibility (Phase 38 built) | none | updated on persisted candidate / confirmed sighting |
 | `fusion/{version}/` | immutable fusion artifact (`model.joblib`, `calibrator.joblib`, `meta.json`, `report.md`, Phase 39 built) | immutable | admin activation in Mongo `model_versions` |
+| `registry/{name}/{version}/` | SHA-256 verified artifact manifest (`manifest.json`, Phase 39b built) | immutable | `MlflowModelRegistry` + Mongo `model_versions` |
 | `cache:watchlist` | active case and reference counts | until rebuilt | watchlist sync |
 | `cache:analytics:overview` | dashboard counts | 15 s | events |
 | `verif:paused`, `verif:overrides` | auto-verification pause state and override window | none | admin action or recovery rule |

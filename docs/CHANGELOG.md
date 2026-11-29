@@ -4,6 +4,10 @@ One entry per phase, newest first. Format: Added, Changed, Removed, Docs updated
 
 ## Unreleased
 
+### Phase 39b: Model registry and artifact integrity (2026-11-29)
+- Added: `IModelRegistry` / `MlflowModelRegistry` (`ml-service/src/models/registry/registry.py`, `mlflow_registry.py`), `ArtifactManifest` / `VerifiedArtifactLoader` (`manifest.py`, `loader.py`), `startup.py` startup verification + `POST /internal/models/reload` + `models:changed` Redis pub/sub reload (`app.py`, `models.py`, `health.py`), full 4-layer NestJS `ModelsModule` (`GET /admin/models`, step-up `POST /admin/models/:name/:version/activate` & `/rollback`, `AuditEventType.ModelActivated`/`ModelRolledBack`), `IMlClient.reloadModels()`, `ml-service/scripts/rebuild_vectors.py` (`ResumableVectorRebuilder`, `VectorIndexSwapManager`), `test_registry_and_integrity.py`, and `backend/test/e2e/models.e2e-spec.ts`.
+- Docs updated: `ARCHITECTURE.md`, `DATA_MODEL.md`, `API.md`, `DECISIONS.md`, `FEATURES.md`, `TESTING.md`, `PROGRESS.md`, `CHANGELOG.md`.
+
 ### Phase 39: Fusion training and calibration (2026-11-29)
 - Added: `FusionFeatures` / `FusionDatasetBuilder` (`ml-service/src/models/classical/fusion/features.py`), `FusionModel` / `LogisticFusion` / `GbtFusion` (`fusion_model.py`, `logistic.py`, `gbt.py`), `FusionTrainer` / `FusionEvaluator` (`fusion_trainer.py`), `Calibrator` / `IsotonicCalibrator` / `PlattCalibrator` + 15-bin ECE/Brier + Clopper-Pearson threshold selector (`calibrator.py`, `isotonic.py`, `platt.py`), `FusionArtifactLoader` / `save_fusion_artifact` (`artifact_loader.py`), `POST /fuse` (`FUSION_NOT_READY` 503 refusal without active artifact) & `GET /models` fusion status (`ml-service/src/api/routes/{fuse,models}.py`), backend `ModelsModule` (`model_versions` schema + `GET /api/v1/models`), `scripts/train_fusion.py`, and tests (`test_fusion_features.py`, `test_fusion_trainer.py`, `test_fusion_calibration.py`, `test_fuse.py`).
 - Docs updated: `DECISIONS.md`, `DATA_MODEL.md`, `ARCHITECTURE.md`, `FEATURES.md`, `TESTING.md`, `PROGRESS.md`, `CHANGELOG.md`.

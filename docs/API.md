@@ -261,3 +261,4 @@ Status: planned. Base path `/api/v1`. Roles: super_admin, investigator, reviewer
 ### Phase 60: Full rehearsal, demo and delivery
 - CLI: `scripts/rehearsal/run.ts`, `scripts/export-paper-tables.ts`.
 - Internal (Phase 38 built): `GET /api/v1/internal/context` (`x-service-token` -> `{ cameras, topology }`).
+- Models (Phase 39b built): `GET /api/v1/models`, `GET /api/v1/admin/models`, `POST /api/v1/admin/models/:name/:version/activate` (`@RequireStepUp`), `POST /api/v1/admin/models/:name/rollback` (`@RequireStepUp`), ML `POST /internal/models/reload`.

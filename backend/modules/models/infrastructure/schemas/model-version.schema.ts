@@ -11,6 +11,7 @@ export class ModelVersionDocument {
   version!: string;
 
   @Prop({
+    type: String,
     required: true,
     enum: ['pending', 'active', 'retired'],
     default: 'pending',

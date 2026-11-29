@@ -98,3 +98,8 @@
 - Context: Raw logistic/GBT scores are not calibrated probabilities and cannot support precision-constrained auto-verification thresholds without calibration.
 - Decision: Train on the train split only, calibrate on a strictly identity-disjoint calibration split (Isotonic for `N > 1000`, Platt otherwise), select `autoThreshold` and `faceOnlyStrict` using a 95% Clopper-Pearson lower bound, and refuse candidate emission (`FUSION_NOT_READY` 503 on `/fuse`) when no active calibrated artifact is loaded.
 - Consequences: Guessed default weights are never used in production; unmet precision targets set `targetMet: false` and keep the readiness gate closed.
+
+## Phase 39b: Hash-verified model loading & blue/green vector indexes
+- Context: Silent or unverified model swaps risk embedding dimension mismatches or tampered artifacts.
+- Decision: `VerifiedArtifactLoader` checks every manifest file's SHA-256, `embedding_dim`, and preprocessing config on startup and reload, refusing inference (`ARTIFACT_INTEGRITY_FAILED`) on mismatch; `ModelsService` requires step-up + audit ledger entries and publishes `models:changed` on Redis; embedding-version changes rebuild into `sentinel-{modality}-v{n}` and swap via `ACTIVE_VECTOR_INDEX` while keeping the old index for rollback.
+- Consequences: Tampered artifacts fail closed; activations and rollbacks take effect without restarting ML.

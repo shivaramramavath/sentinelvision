@@ -9,6 +9,7 @@ import { createCasesIndexesMigration } from './20261128-2200-create-cases-indexe
 import { createReferenceImagesIndexesMigration } from './20261129-0100-create-reference-images-indexes.js';
 import { createConsentRecordsIndexesMigration } from './20261129-0200-create-consent-records-indexes.js';
 import { createThresholdProfilesMigration } from './20261129-0300-create-threshold-profiles.js';
+import { createCandidatesAndEvidenceMigration } from './20261129-0400-create-candidates-and-evidence.js';
 
 export const migrations: Migration[] = [
   baselineMigration,
@@ -21,4 +22,5 @@ export const migrations: Migration[] = [
   createReferenceImagesIndexesMigration,
   createConsentRecordsIndexesMigration,
   createThresholdProfilesMigration,
+  createCandidatesAndEvidenceMigration,
 ];

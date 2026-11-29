@@ -11,6 +11,7 @@ export const QUEUE_NAMES = {
   cleanup: 'cleanup',
   streamProvision: 'stream-provision',
   trailSync: 'trail-sync',
+  journey: 'journey',
 } as const;
 
 export type QueueName = (typeof QUEUE_NAMES)[keyof typeof QUEUE_NAMES];

@@ -54,6 +54,22 @@ export type MatchesCandidateV1 = EventEnvelope & {
   band: 'low' | 'medium' | 'high';
   modalities: Array<'face' | 'reid'>;
   modelVersion: string;
+  explanation?: Record<string, unknown>;
+  cropKeys?: string[];
+  evidence?: Record<string, unknown>;
+  verification?: {
+    runnerUpMargin?: number;
+    framesAboveThreshold?: number;
+    conflicts?: string[];
+    trail?: {
+      prevSightingId?: string | null;
+      faceSim?: number | null;
+      reidSim?: number | null;
+      elapsedSec?: number | null;
+      bodyTrusted?: boolean;
+    } | null;
+    quality?: Record<string, number>;
+  };
 };
 
 export type CandidatesEmittedV1 = EventEnvelope & {

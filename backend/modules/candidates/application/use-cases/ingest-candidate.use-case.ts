@@ -4,7 +4,7 @@ import { EventEmitter2 } from '@nestjs/event-emitter';
 import type { Queue } from 'bullmq';
 import type { Redis } from 'ioredis';
 import type { MatchesCandidateV1 } from '../../../../libs/common/events/event-validator.js';
-import { BaseUseCase } from '../../../../libs/core/application/use-cases/base.use-case.js';
+import { BaseUseCase } from '../../../../libs/core/application/services/base-use-case.js';
 import {
   EVENT_PUBLISHER,
   type IEventPublisher,
@@ -37,7 +37,7 @@ export class IngestCandidateUseCase
   extends BaseUseCase<MatchesCandidateV1, CandidateEntity | null>
   implements ICandidateIngestor
 {
-  private readonly logger = new Logger(IngestCandidateUseCase.name);
+  protected readonly useCaseName = 'IngestCandidateUseCase';
 
   constructor(
     @Inject(CANDIDATE_REPOSITORY)
@@ -123,7 +123,7 @@ export class IngestCandidateUseCase
 
     await Promise.all([
       this.objectCache.set(saved.id, saved),
-      this.listCache.invalidateNamespace(),
+      this.listCache.invalidateAll(),
     ]);
 
     const createdEvent: CandidateCreatedEvent = {
@@ -185,8 +185,8 @@ export class IngestCandidateUseCase
       }
       if (this.cameraRepo) {
         const cam = await this.cameraRepo.findById(cameraId);
-        if (cam && cam.location) {
-          return { lat: cam.location.lat, lng: cam.location.lng };
+        if (cam && typeof cam.lat === 'number' && typeof cam.lng === 'number') {
+          return { lat: cam.lat, lng: cam.lng };
         }
       }
     } catch {

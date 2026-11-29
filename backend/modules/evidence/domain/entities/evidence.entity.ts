@@ -23,7 +23,12 @@ export class EvidenceEntity extends BaseEntity {
   readonly ledgerSeq: number | null;
 
   constructor(props: EvidenceProps) {
-    super(props.id, props.createdAt, props.updatedAt, props.deletedAt);
+    super({
+      id: props.id,
+      createdAt: props.createdAt,
+      updatedAt: props.updatedAt,
+      deletedAt: props.deletedAt,
+    });
     this.candidateId = props.candidateId;
     this.caseId = props.caseId;
     this.kind = props.kind;

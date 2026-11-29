@@ -11,8 +11,10 @@ import { WebsocketModule } from '../../../libs/infrastructure/websocket/websocke
 import { LoggingModule } from '../../../libs/observability/logging/logging.module.js';
 import { AuditQueueModule } from '../../../modules/audit/infrastructure/messaging/audit-queue.module.js';
 import { CamerasQueueModule } from '../../../modules/cameras/cameras-queue.module.js';
+import { CandidatesQueueModule } from '../../../modules/candidates/candidates-queue.module.js';
 import { ConsentQueueModule } from '../../../modules/consent/consent-queue.module.js';
 import { EmailProcessor } from '../../../modules/mail/infrastructure/messaging/processors/email.processor.js';
+import { EvidenceQueueModule } from '../../../modules/evidence/evidence-queue.module.js';
 import { MailModule } from '../../../modules/mail/mail.module.js';
 import { ReferencesQueueModule } from '../../../modules/references/references-queue.module.js';
 import { StreamQueueModule } from '../../../modules/stream/infrastructure/messaging/stream-queue.module.js';
@@ -34,7 +36,9 @@ import { WatchlistQueueModule } from '../../../modules/watchlist/watchlist-queue
     AuditQueueModule,
     StreamQueueModule,
     CamerasQueueModule,
+    CandidatesQueueModule,
     ConsentQueueModule,
+    EvidenceQueueModule,
     ReferencesQueueModule,
     WatchlistQueueModule,
   ],

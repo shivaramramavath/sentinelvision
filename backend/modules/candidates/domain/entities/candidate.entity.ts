@@ -56,7 +56,12 @@ export class CandidateEntity extends BaseEntity {
   readonly sightingId: string | null;
 
   constructor(props: CandidateProps) {
-    super(props.id, props.createdAt, props.updatedAt, props.deletedAt);
+    super({
+      id: props.id,
+      createdAt: props.createdAt,
+      updatedAt: props.updatedAt,
+      deletedAt: props.deletedAt,
+    });
     this.eventId = props.eventId;
     this.caseId = props.caseId;
     this.trackId = props.trackId;

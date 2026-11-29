@@ -8,10 +8,12 @@ import { EventEmitterModule } from '@nestjs/event-emitter';
 import { AuditModule } from '../../../modules/audit/audit.module.js';
 import { AuthModule } from '../../../modules/auth/auth.module.js';
 import { CamerasModule } from '../../../modules/cameras/cameras.module.js';
+import { CandidatesModule } from '../../../modules/candidates/candidates.module.js';
 import { CasesModule } from '../../../modules/cases/cases.module.js';
 import { ConsentModule } from '../../../modules/consent/consent.module.js';
 import { ContextModule } from '../../../modules/context/context.module.js';
 import { DevicesModule } from '../../../modules/devices/devices.module.js';
+import { EvidenceModule } from '../../../modules/evidence/evidence.module.js';
 import { JwtAuthGuard } from '../../../modules/auth/presentation/guards/jwt-auth.guard.js';
 import { StepUpGuard } from '../../../modules/auth/presentation/guards/step-up.guard.js';
 import { MailModule } from '../../../modules/mail/mail.module.js';
@@ -61,10 +63,12 @@ import { LoggingModule } from '../../../libs/observability/logging/logging.modul
     RbacModule,
     AuditModule,
     CamerasModule,
+    CandidatesModule,
     CasesModule,
     ConsentModule,
     ContextModule,
     DevicesModule,
+    EvidenceModule,
     ModelsModule,
     RealtimeModule,
     ReferencesModule,

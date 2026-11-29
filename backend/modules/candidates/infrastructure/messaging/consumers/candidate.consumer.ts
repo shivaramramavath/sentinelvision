@@ -125,7 +125,12 @@ export class CandidateKafkaConsumer implements OnModuleInit, OnModuleDestroy {
         if (!message.value) return;
         try {
           const parsed: unknown = JSON.parse(message.value.toString('utf8'));
-          await this.handler.process(parsed, message.headers ?? {});
+          const normalizedHeaders: Record<string, Buffer | string | undefined> =
+            {};
+          for (const [k, v] of Object.entries(message.headers ?? {})) {
+            normalizedHeaders[k] = Array.isArray(v) ? v[0] : v;
+          }
+          await this.handler.process(parsed, normalizedHeaders);
         } catch (err: unknown) {
           const msg = err instanceof Error ? err.message : String(err);
           this.logger.error(

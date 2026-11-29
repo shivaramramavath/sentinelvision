@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
 import type { Redis } from 'ioredis';
 import sharp from 'sharp';
-import { BaseUseCase } from '../../../../libs/core/application/use-cases/base.use-case.js';
+import { BaseUseCase } from '../../../../libs/core/application/services/base-use-case.js';
 import { REDIS_CLIENT } from '../../../../libs/infrastructure/redis/redis.constants.js';
 import {
   type IMediaStorage,
@@ -28,7 +28,7 @@ export class StoreEvidenceUseCase extends BaseUseCase<
   EvidenceStoreJob,
   EvidenceEntity[]
 > {
-  private readonly logger = new Logger(StoreEvidenceUseCase.name);
+  protected readonly useCaseName = 'StoreEvidenceUseCase';
 
   constructor(
     @Inject(EVIDENCE_REPOSITORY)
@@ -107,7 +107,7 @@ export class StoreEvidenceUseCase extends BaseUseCase<
         job.candidateId,
         EvidenceStatus.Failed,
       );
-      await this.candidateCache?.del(job.candidateId);
+      await this.candidateCache?.invalidate(job.candidateId);
       return [];
     }
 
@@ -116,8 +116,8 @@ export class StoreEvidenceUseCase extends BaseUseCase<
       EvidenceStatus.Stored,
     );
     await Promise.all([
-      this.candidateCache?.del(job.candidateId),
-      this.listCache.invalidateNamespace(),
+      this.candidateCache?.invalidate(job.candidateId),
+      this.listCache.invalidateAll(),
     ]);
     return created;
   }

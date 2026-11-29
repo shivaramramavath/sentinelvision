@@ -9,6 +9,10 @@ export function createRedisOptions(config: AppConfig): RedisOptions {
     ...(db !== undefined && !Number.isNaN(db) ? { db } : {}),
     maxRetriesPerRequest: null,
     lazyConnect: false,
+    enableReadyCheck: true,
+    enableAutoPipelining: true,
+    connectTimeout: 5000,
+    keepAlive: 15000,
     retryStrategy: (times: number) => Math.min(times * 100, 3000),
   };
 }

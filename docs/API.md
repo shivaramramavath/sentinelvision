@@ -210,8 +210,8 @@ Status: planned. Base path `/api/v1`. Roles: super_admin, investigator, reviewer
 ### Phase 47: Command Center and target lock (built)
 - API: `GET /analytics/overview`, `GET /cases/priority`, `GET /actions/queue`. Web: `/` with slots `@map`, `@stats`, `@actions`.
 
-### Phase 48: API performance
-- All list routes gain `cursor` and `limit`.
+### Phase 48: API performance (built)
+- All list routes enforce keyset `cursor` and clamped `limit` (`MAX_PAGE_SIZE = 100`, `DEFAULT_PAGE_SIZE = 20`); `ETagInterceptor` adds weak `ETag` (`W/"<count>-<maxUpdatedAt>"`) and `304 Not Modified` handling for `GET` endpoints.
 
 ### Phase 49: Web performance and responsiveness
 - None.

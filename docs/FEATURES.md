@@ -60,7 +60,7 @@ Status: `planned`, `in progress`, `done`, `BLOCKED` (missing data, licensed data
 | 45 | Review and feedback loop | Confirm, reject, second approval, hard negatives, promotion, calibration labels, queue with claims. | done |
 | 46 | Journey reconstruction | Best path and alternatives per case, tracking page with playback. | done |
 | 47 | Command Center and target lock | Overview counts, priority cases, action queue, map layers, target-lock modal. | done |
-| 48 | API performance | Faster list endpoints and documented measurements. | planned |
+| 48 | API performance | Faster list endpoints and documented measurements. | done |
 | 49 | Web performance and responsiveness | Faster loads, smooth long lists, instant-feeling actions. | planned |
 | 50 | Accessibility, responsive QA and resilient states | Keyboard use, 360 px layouts, consistent four states, offline banner. | planned |
 | 51 | Realtime resilience and chaos tests | Proven recovery from component failures. | planned |

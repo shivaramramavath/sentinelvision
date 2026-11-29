@@ -4,6 +4,10 @@ One entry per phase, newest first. Format: Added, Changed, Removed, Docs updated
 
 ## Unreleased
 
+### Phase 48: API performance (2026-11-29)
+- Added: `20261129-1000-perf-indexes` migration eliminating `COLLSCAN` on `candidates`, `notifications`, `audit_ledger`, `cases`, `sightings`, `cameras`, and `camera_devices`; `KeysetPaginator` + `cursor.ts` (`MAX_PAGE_SIZE=100`) & `BaseRepository.findPage`; global `ETagInterceptor` (`W/"<count>-<maxUpdatedAt>"` + `304`); k6 load scripts in `tests/load/{config,login,list,map,candidate-review}.js`; Mongo/Redis/Kafka pool tuning; and `backend/test/unit/api-perf.spec.ts`.
+- Docs updated: `PERFORMANCE.md`, `DATA_MODEL.md`, `API.md`, `FEATURES.md`, `TESTING.md`, `DECISIONS.md`, `PROGRESS.md`, `CHANGELOG.md`.
+
 ### Phase 47: Command Center and target lock (2026-11-29)
 - Added: 4-layer `AnalyticsModule` (`OverviewService` with 15s `cache:analytics:overview`, `AnalyticsCacheListener` invalidation on case/sighting/candidate/review/camera/device events, `GetOverviewUseCase`, `GetPriorityCasesUseCase`, `GetActionQueueUseCase`, `AnalyticsController` `GET /analytics/overview`, `GET /cases/priority`, `GET /actions/queue`), frontend Command Center parallel-route dashboard (`/` with `@map`, `@stats`, `@actions` slots, `CommandMap` with 250ms batched socket marker updates & day-filtered route layer, `MapFilters`, `LayerToggles`, `StatsGrid`, `PriorityCases`, `ActionQueue`, `TargetLock`), and `backend/test/unit/analytics.spec.ts`.
 - Docs updated: `API.md`, `FEATURES.md`, `PROGRESS.md`, `TESTING.md`, `CHANGELOG.md`.

@@ -24,7 +24,9 @@ export class KafkaEventPublisher implements IEventPublisher, OnModuleDestroy {
       clientId: 'sentinel-backend',
       brokers,
     });
-    this.producer = kafka.producer();
+    this.producer = kafka.producer({
+      allowAutoTopicCreation: false,
+    });
   }
 
   async publish(topic: string, key: string, payload: unknown): Promise<void> {
@@ -32,6 +34,8 @@ export class KafkaEventPublisher implements IEventPublisher, OnModuleDestroy {
       await this.ensureConnected();
       await this.producer.send({
         topic,
+        acks: 1,
+        timeout: 5000,
         messages: [{ key, value: JSON.stringify(payload) }],
       });
     } catch (err: unknown) {

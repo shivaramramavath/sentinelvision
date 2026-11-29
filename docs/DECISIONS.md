@@ -107,3 +107,8 @@
 ## Phase 41: Inference backend Strategy & parity gate
 - `TorchBackend`, `OnnxBackend`, and `TensorRtBackend` implement `IInferenceBackend` / `BaseModelPredictor` selected via `EMBEDDER_BACKEND=torch|onnx|trt`.
 - ONNX/TensorRT exports are permitted only if `check_embedding_parity` passes `mean_cosine >= 0.999` on 1000 crops; `EMBEDDER_BACKEND=torch` remains the instant rollback path.
+
+## Phase 48: Keyset pagination, weak ETags, and pool tuning
+- `BaseRepository.findPage` uses `KeysetPaginator` (`{ts, id}` base64url cursor, `MAX_PAGE_SIZE=100`) instead of `skip()` on large collections (`candidates`, `notifications`, `audit_ledger`).
+- Global `ETagInterceptor` computes weak ETags from `count` and `max(updatedAt)` for list responses and returns `304` on matching `If-None-Match`.
+- MongoDB pool (`maxPoolSize=50`, `minPoolSize=5`), Redis (`enableAutoPipelining=true`, `enableReadyCheck=true`), and Kafka (`allowAutoTopicCreation=false`, `acks=1`) are tuned with `WriteBehindBuffer` for non-urgent telemetry writes.

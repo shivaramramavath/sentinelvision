@@ -18,6 +18,11 @@ import { UNIT_OF_WORK } from './transactions/unit-of-work.interface.js';
         return {
           uri: dbConfig.uri,
           autoIndex: dbConfig.autoIndex,
+          maxPoolSize: dbConfig.maxPoolSize,
+          minPoolSize: dbConfig.minPoolSize,
+          maxIdleTimeMS: dbConfig.maxIdleTimeMS,
+          serverSelectionTimeoutMS: dbConfig.serverSelectionTimeoutMS,
+          socketTimeoutMS: dbConfig.socketTimeoutMS,
           connectionFactory: (connection: Connection) => {
             connection.on('connected', () => logger.log('MongoDB connected'));
             connection.on('disconnected', () =>

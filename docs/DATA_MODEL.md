@@ -204,8 +204,8 @@ All vectors of a case are deleted when the case closes.
 ### Phase 47: Command Center and target lock
 - Redis `cache:analytics:overview` (TTL 15 s).
 
-### Phase 48: API performance
-- New compound indexes through migrations.
+### Phase 48: API performance (built)
+- Migration `20261129-1000-perf-indexes`: compound keyset/filter indexes on `candidates` (`{ status: 1, band: -1, ts: -1, _id: -1 }`, `{ deletedAt: 1, ts: -1, _id: -1 }`, `{ caseId: 1, deletedAt: 1, ts: -1, _id: -1 }`, `{ evidenceStatus: 1, deletedAt: 1 }`), `notifications` (`{ userId: 1, createdAt: -1, _id: -1 }`, `{ deletedAt: 1, createdAt: -1 }`), `audit_ledger` (`{ ts: -1, seq: -1 }`), `cases` (`{ status: 1, deletedAt: 1, priority: 1, updatedAt: -1, _id: -1 }`), `sightings` (`{ status: 1, deletedAt: 1, lastSeenAt: -1, _id: -1 }`, `{ caseId: 1, deletedAt: 1, lastSeenAt: -1, _id: -1 }`), `cameras` (`{ deletedAt: 1, status: 1, _id: -1 }`), and `camera_devices` (`{ status: 1, deletedAt: 1 }`).
 
 ### Phase 49: Web performance and responsiveness
 - None.

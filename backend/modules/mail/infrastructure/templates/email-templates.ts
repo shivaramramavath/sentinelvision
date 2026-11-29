@@ -86,3 +86,35 @@ export function renderResetPasswordTemplate(
     text: `Reset your password: ${resetUrl}\nThis link expires in 30 minutes.`,
   };
 }
+
+export function renderCandidateAlertTemplate(
+  to: string,
+  loginUrl: string,
+  alert: {
+    caseNumber: string;
+    cameraName: string;
+    time: string;
+    band: string;
+    actionRequired: boolean;
+  },
+): { to: string; subject: string; text: string; html: string } {
+  const statusLine = alert.actionRequired
+    ? 'Action required: verification is needed.'
+    : 'Informational: sighting auto-verified.';
+  const subject = `[SentinelVision] Case ${alert.caseNumber} (${alert.band}) - ${alert.cameraName}`;
+  const text = [
+    `Case: ${alert.caseNumber}`,
+    `Camera: ${alert.cameraName}`,
+    `Time: ${alert.time}`,
+    `Band: ${alert.band}`,
+    statusLine,
+    `Sign in to review: ${loginUrl}`,
+  ].join('\n');
+  const html = `<p><strong>Case:</strong> ${alert.caseNumber}</p>
+<p><strong>Camera:</strong> ${alert.cameraName}</p>
+<p><strong>Time:</strong> ${alert.time}</p>
+<p><strong>Band:</strong> ${alert.band}</p>
+<p>${statusLine}</p>
+<p><a href="${loginUrl}">Sign in to SentinelVision</a></p>`;
+  return { to, subject, text, html };
+}

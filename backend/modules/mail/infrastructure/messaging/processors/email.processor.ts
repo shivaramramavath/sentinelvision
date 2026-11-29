@@ -13,6 +13,7 @@ import { createRedisOptions } from '../../../../../libs/infrastructure/redis/red
 import type { IMailer } from '../../../domain/interfaces/mailer.interface.js';
 import { MAILER } from '../../../mail.tokens.js';
 import {
+  renderCandidateAlertTemplate,
   renderResetPasswordTemplate,
   renderStepUpOtpTemplate,
   renderVerifyEmailTemplate,
@@ -42,13 +43,15 @@ export class EmailProcessor
   }
 
   protected async handle(job: Job<EmailJob>): Promise<void> {
-    const { to, template, url, code } = job.data;
+    const { to, template, url, code, alert } = job.data;
     const message =
       template === 'verify'
         ? renderVerifyEmailTemplate(to, url ?? '')
         : template === 'stepup-otp'
           ? renderStepUpOtpTemplate(to, code ?? '')
-          : renderResetPasswordTemplate(to, url ?? '');
+          : template === 'candidate-alert' && alert
+            ? renderCandidateAlertTemplate(to, url ?? '', alert)
+            : renderResetPasswordTemplate(to, url ?? '');
     await this.mailer.send(message);
     this.logger.log(`Sent "${template}" email to ${to}`);
   }

@@ -6,6 +6,7 @@ import { createAuditLedgerIndexesMigration } from './20261128-1900-create-audit-
 import { createCamerasIndexesMigration } from './20261128-2000-create-cameras-indexes.js';
 import { createCameraDevicesIndexesMigration } from './20261128-2100-create-camera-devices-indexes.js';
 import { createCasesIndexesMigration } from './20261128-2200-create-cases-indexes.js';
+import { createReferenceImagesIndexesMigration } from './20261129-0100-create-reference-images-indexes.js';
 
 export const migrations: Migration[] = [
   baselineMigration,
@@ -15,4 +16,5 @@ export const migrations: Migration[] = [
   createCamerasIndexesMigration,
   createCameraDevicesIndexesMigration,
   createCasesIndexesMigration,
+  createReferenceImagesIndexesMigration,
 ];

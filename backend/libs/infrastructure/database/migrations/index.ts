@@ -13,6 +13,7 @@ import { createCandidatesAndEvidenceMigration } from './20261129-0400-create-can
 import { createSightingsAndImagesMigration } from './20261129-0500-create-sightings-and-images.js';
 import { createVerificationSettingsMigration } from './20261129-0600-create-verification-settings.js';
 import { createNotificationsIndexesMigration } from './20261129-0700-create-notifications-indexes.js';
+import { createReviewsAndLabelsMigration } from './20261129-0800-create-reviews-and-labels.js';
 
 export const migrations: Migration[] = [
   baselineMigration,
@@ -29,4 +30,5 @@ export const migrations: Migration[] = [
   createSightingsAndImagesMigration,
   createVerificationSettingsMigration,
   createNotificationsIndexesMigration,
+  createReviewsAndLabelsMigration,
 ];

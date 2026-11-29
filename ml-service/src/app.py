@@ -7,6 +7,7 @@ from fastapi import FastAPI
 
 from src.api.middleware.request_id import RequestIdMiddleware
 from src.api.routes.detect import router as detect_router
+from src.api.routes.embed import router as embed_router
 from src.api.routes.enroll import router as enroll_router
 from src.api.routes.health import router as health_router
 from src.api.routes.metrics import router as metrics_router
@@ -17,6 +18,7 @@ from src.core.exceptions.errors import register_exception_handlers
 from src.core.tracing import init_otel
 from src.infrastructure.logging.logger import configure_logging
 from src.infrastructure.pinecone.client import create_pinecone_client
+from src.infrastructure.pinecone_store import PineconeStore
 from src.infrastructure.redis.client import create_redis_client
 from src.models.registry.model_registry import ModelRegistry
 from src.models.registry.setup import register_default_models
@@ -28,6 +30,11 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     register_default_models(app.state.model_registry, settings)
     app.state.redis = create_redis_client(settings)
     app.state.pinecone = create_pinecone_client(settings)
+    app.state.vector_store = PineconeStore(
+        client=app.state.pinecone,
+        face_index_name=settings.pinecone_index_face,
+        reid_index_name=settings.pinecone_index_reid,
+    )
     try:
         yield
     finally:
@@ -45,6 +52,7 @@ def create_app() -> FastAPI:
     app.include_router(models_router)
     app.include_router(enroll_router)
     app.include_router(detect_router)
+    app.include_router(embed_router)
     app.include_router(quality_router)
     init_otel(app)
     return app

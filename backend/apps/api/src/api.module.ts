@@ -23,6 +23,7 @@ import { RbacModule } from '../../../modules/rbac/rbac.module.js';
 import { RealtimeModule } from '../../../modules/realtime/realtime.module.js';
 import { ReferencesModule } from '../../../modules/references/references.module.js';
 import { StreamModule } from '../../../modules/stream/stream.module.js';
+import { ThresholdsModule } from '../../../modules/thresholds/thresholds.module.js';
 import { TimeModule } from '../../../modules/time/time.module.js';
 import { TopologyModule } from '../../../modules/topology/topology.module.js';
 import { UsersModule } from '../../../modules/users/users.module.js';
@@ -68,6 +69,7 @@ import { LoggingModule } from '../../../libs/observability/logging/logging.modul
     RealtimeModule,
     ReferencesModule,
     StreamModule,
+    ThresholdsModule,
     TimeModule,
     TopologyModule,
     WatchlistModule,

@@ -8,6 +8,7 @@ import { createCameraDevicesIndexesMigration } from './20261128-2100-create-came
 import { createCasesIndexesMigration } from './20261128-2200-create-cases-indexes.js';
 import { createReferenceImagesIndexesMigration } from './20261129-0100-create-reference-images-indexes.js';
 import { createConsentRecordsIndexesMigration } from './20261129-0200-create-consent-records-indexes.js';
+import { createThresholdProfilesMigration } from './20261129-0300-create-threshold-profiles.js';
 
 export const migrations: Migration[] = [
   baselineMigration,
@@ -19,4 +20,5 @@ export const migrations: Migration[] = [
   createCasesIndexesMigration,
   createReferenceImagesIndexesMigration,
   createConsentRecordsIndexesMigration,
+  createThresholdProfilesMigration,
 ];

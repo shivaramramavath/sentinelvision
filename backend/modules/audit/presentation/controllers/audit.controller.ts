@@ -1,5 +1,6 @@
 import { Controller, Get, Query } from '@nestjs/common';
 import { ApiBearerAuth, ApiOkResponse, ApiTags } from '@nestjs/swagger';
+import { clampPageLimit } from '../../../../libs/common/pagination/cursor.js';
 import { Permission } from '../../../rbac/domain/enums/permissions.enum.js';
 import {
   Permissions,
@@ -35,7 +36,7 @@ export class AuditController {
       ...(query.subjectId ? { subjectId: query.subjectId } : {}),
       ...(query.from ? { from: new Date(query.from) } : {}),
       ...(query.to ? { to: new Date(query.to) } : {}),
-      ...(query.limit !== undefined ? { limit: query.limit } : {}),
+      limit: clampPageLimit(query.limit),
       ...(query.offset !== undefined ? { offset: query.offset } : {}),
     });
   }

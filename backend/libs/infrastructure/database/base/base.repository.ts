@@ -1,4 +1,9 @@
 import type { ClientSession, Model } from 'mongoose';
+import type { PageResult } from '../../../common/pagination/cursor.js';
+import {
+  DESC_CREATED_PAGINATOR,
+  type IPaginator,
+} from '../../../common/pagination/keyset.paginator.js';
 import type { BaseMapper } from '../../../core/application/contracts/base.mapper.js';
 import type { BaseEntity } from '../../../core/domain/entities/base.entity.js';
 import type {
@@ -113,5 +118,32 @@ export abstract class BaseRepository<
       )
       .exec();
     return res.modifiedCount > 0;
+  }
+
+  async findPage(
+    cursor?: string | null,
+    limit?: number,
+    filter: FilterQuery<T> = {},
+    ctx?: TxSessionContext,
+    paginator: IPaginator = DESC_CREATED_PAGINATOR,
+  ): Promise<PageResult<T>> {
+    const baseFilter = {
+      ...filter,
+      ...this.defaultFilter(),
+    } as Record<string, unknown>;
+    const spec = paginator.buildQuery(baseFilter, cursor, limit);
+    const docs = await this.model
+      .find(spec.filter)
+      .sort(spec.sort)
+      .limit(spec.limit + 1)
+      .session(this.getSession(ctx) ?? null)
+      .lean<TDoc[]>()
+      .exec();
+
+    const entities = docs.map((doc) => this.mapper.toDomain(doc));
+    return paginator.buildPage(entities, spec.limit, (item) => ({
+      ts: item.createdAt.getTime(),
+      id: item.id,
+    }));
   }
 }

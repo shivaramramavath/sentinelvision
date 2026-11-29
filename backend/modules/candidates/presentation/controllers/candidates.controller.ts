@@ -1,5 +1,6 @@
 import { Controller, Get, Param, Query } from '@nestjs/common';
 import { ApiBearerAuth, ApiOkResponse, ApiTags } from '@nestjs/swagger';
+import { clampPageLimit } from '../../../../libs/common/pagination/cursor.js';
 import { Permission } from '../../../rbac/domain/enums/permissions.enum.js';
 import { Permissions } from '../../../rbac/presentation/decorators/rbac.decorators.js';
 import { CandidateQueryDto } from '../../application/dto/candidate-query.dto.js';
@@ -27,7 +28,7 @@ export class CandidatesController {
       band: query.band,
       status: query.status,
       cursor: query.cursor,
-      limit: query.limit,
+      limit: clampPageLimit(query.limit),
     });
   }
 

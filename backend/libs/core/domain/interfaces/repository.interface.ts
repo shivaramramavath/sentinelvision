@@ -1,3 +1,5 @@
+import type { PageResult } from '../../../common/pagination/cursor.js';
+import type { IPaginator } from '../../../common/pagination/keyset.paginator.js';
 import type { BaseEntity } from '../entities/base.entity.js';
 
 export type FilterQuery<T> = Partial<Record<keyof T, unknown>> &
@@ -32,4 +34,11 @@ export interface IRepository<T extends BaseEntity> {
     ctx?: TxSessionContext,
   ): Promise<T | null>;
   softDelete(id: string, ctx?: TxSessionContext): Promise<boolean>;
+  findPage?(
+    cursor?: string | null,
+    limit?: number,
+    filter?: FilterQuery<T>,
+    ctx?: TxSessionContext,
+    paginator?: IPaginator,
+  ): Promise<PageResult<T>>;
 }

@@ -1,5 +1,6 @@
 import { Controller, Get, Param, Patch, Query } from '@nestjs/common';
 import { ApiBearerAuth, ApiOkResponse, ApiTags } from '@nestjs/swagger';
+import { clampPageLimit } from '../../../../libs/common/pagination/cursor.js';
 import type { AccessClaims } from '../../../auth/domain/interfaces/token-service.interface.js';
 import { CurrentUser } from '../../../auth/presentation/decorators/current-user.decorator.js';
 import { Permission } from '../../../rbac/domain/enums/permissions.enum.js';
@@ -36,7 +37,7 @@ export class AlertsController {
       userId: user.sub,
       unreadOnly: query.unreadOnly,
       cursor: query.cursor,
-      limit: query.limit,
+      limit: clampPageLimit(query.limit),
     });
   }
 

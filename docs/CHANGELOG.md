@@ -4,6 +4,10 @@ One entry per phase, newest first. Format: Added, Changed, Removed, Docs updated
 
 ## Unreleased
 
+### Phase 51d: Continuous training with gates (2026-11-30)
+- Added: ML `workers/training/{scheduler,fusion_job,reid_job,gates,gpu_lease,pending_registry}.py` (`TrainingScheduler`, `FusionRetrainer` with replay, `ReidFineTuner` + `GpuLease` live-latency pause, `GateRunner`, `register_pending_artifact`), backend `TrainingRun` schema, `TrainingSchedulerJob` & `GET /admin/training/runs`, frontend `TrainingRuns` on `/admin/models`, and `ml-service/tests/unit/test_training_scheduler_gates.py`.
+- Docs updated: `ARCHITECTURE.md`, `EVENTS.md`, `RUNBOOK.md`, `TESTING.md`, `DECISIONS.md`, `CODEMAP.md`, `FEATURES.md`, `PROGRESS.md`, `CHANGELOG.md`.
+
 ### Phase 51c: Learning data policy and dataset builder (2026-11-30)
 - Added: 4-layer `LearningModule` & `LearningQueueModule` (`TrainingDataset` schema + `20261130-0200-create-learning-indexes` migration, `Case.trainingConsentRef`/`trainingWithdrawnAt`, `CalibrationLabel.quality`, `GoldLabelPolicy`, `TrainingPermissionService` with withdrawal purge, `DatasetBuilderService` with case-disjoint splits & SHA-256 manifest, `DatasetBuildProcessor`, `LearningController` `GET /admin/learning/summary`, `POST /admin/learning/datasets`, `PATCH /cases/:id/allow-training`), frontend `/admin/learning` (`LabelCounts`, `TrainingPermissionToggle`, `DatasetTable`), and `backend/test/unit/learning-privacy.spec.ts`.
 - Docs updated: `COMPLIANCE.md`, `DATA_MODEL.md`, `DECISIONS.md`, `API.md`, `CODEMAP.md`, `FEATURES.md`, `TESTING.md`, `PROGRESS.md`, `CHANGELOG.md`.

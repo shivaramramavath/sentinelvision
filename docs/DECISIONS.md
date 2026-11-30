@@ -121,3 +121,7 @@
 ## Phase 51c: Gold-only training datasets & case-disjoint splits
 - `GoldLabelPolicy` restricts weight-training datasets to `human_confirmed`, `human_rejected`, and `spot_check` labels; `auto_verified` labels without human review are excluded.
 - `DatasetBuilderService` reads strictly from stored `evidence` of `cases` with `allowTraining: true` (default `false`), assigns case-disjoint `train`/`val`/`test` splits, and sets `expiresAt`; withdrawing consent soft-deletes referencing datasets.
+
+## Phase 51d: Gated continuous training with replay & GPU lease
+- `TrainingScheduler` skips runs with explicit reasons when gold labels/cases/intervals are unmet; `FusionRetrainer` and `ReidFineTuner` mix original training replay data (`replay_ratio`).
+- `GpuLease` (`lock:gpu:training`) yields whenever live inference p95 exceeds `300 ms`; `GateRunner` blocks registration on frozen-test regression, unimproved holdout, ECE breach, or per-camera regression, and `register_pending_artifact` never auto-activates weights.

@@ -83,3 +83,8 @@ Dev: Docker Compose (api, worker, ml, sampler, Redis, Kafka, MediaMTX, MLflow, P
 - ML exports `ml_predictions_total{model_version,band}`, `ml_prediction_errors_total`, `ml_gate_rejections_total`, and `ml_prediction_latency_seconds` (`ml-service/src/inference/monitoring/metrics.py`).
 - `PsiKsDriftDetector` evaluates 10-bin PSI (`> 0.2` alert) and two-sample KS against calibration baselines (`BaselineStore`).
 - `ModelMetricsJob` aggregates daily metrics into `model_metrics_daily`; `RetrainingTriggerPolicy` creates `pending_admin_approval` tasks without auto-retraining and emits `verification.override.high` on high override rates.
+
+## 12. Continuous Training & Gates (Phase 51d)
+- `TrainingScheduler` & `TrainingSchedulerJob` evaluate weekly gold-label/case/drift counts and record `training_runs` (`skipped` or `pending_approval`).
+- `FusionRetrainer` and `ReidFineTuner` mix original training replay data; `GpuLease` (`lock:gpu:training`) pauses training if live inference p95 exceeds `300 ms`.
+- `GateRunner` checks frozen test non-regression, recent holdout improvement, ECE, and per-camera scores before registering `pending` artifacts (`register_pending_artifact`).

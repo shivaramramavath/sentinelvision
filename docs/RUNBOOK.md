@@ -86,3 +86,7 @@ API `GET /api/v1/health` (liveness) and `GET /api/v1/health/ready` (Mongo, Redis
 - **Drift alerts**: Review `GET /admin/models/metrics` or `/admin/models` Monitoring tab; inspect PSI (`> 0.2`) and KS per camera.
 - **Pending recalibration tasks**: `RetrainingTriggerPolicy` creates `pending_admin_approval` tasks only; never retrains automatically.
 - **Override rate pause**: When auto-verified override rate exceeds `5%` (`N >= 20`), `verification.override.high` feeds auto-pause (`Phase 42c`).
+
+## Continuous Training & GPU Lease (Phase 51d)
+- **GPU lease (`lock:gpu:training`)**: Live inference never waits on training; `ReidFineTuner` pauses if live p95 exceeds `300 ms`.
+- **Rollback**: Disable the weekly `TrainingSchedulerJob` setting; Phase 51d only registers `pending` artifacts and never activates weights.

@@ -685,10 +685,11 @@ backend/modules/learning/
 frontend/src/app/(dashboard)/admin/learning/  frontend/src/features/admin/components/{label-counts,dataset-table,training-permission-toggle}.tsx
 ```
 
-### Phase 51d: Continuous training with gates
+### Phase 51d: Continuous training with gates (built)
 ```text
-ml-service/src/workers/training/{scheduler,fusion_job,reid_job,gates,gpu_lease}.py
-backend/modules/jobs/impl/training-scheduler.job.ts  frontend/src/features/admin/components/training-runs.tsx
+ml-service/src/workers/training/{scheduler,fusion_job,reid_job,gates,gpu_lease,pending_registry}.py
+backend/modules/models/{jobs/training-scheduler.job.ts,infrastructure/schemas/training-run.schema.ts}
+frontend/src/features/admin/components/training-runs.tsx
 ```
 
 ### Phase 51e: Shadow mode and promotion

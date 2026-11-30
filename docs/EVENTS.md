@@ -40,6 +40,9 @@ email, enroll-reference, evidence-store, audit-write (concurrency 1), feedback, 
 ## Internal Domain Events (Phase 51b)
 `model.retraining.requested`, `verification.override.high`.
 
+## Internal Domain Events (Phase 51d)
+`training.run.pending_approval`.
+
 ## Cron jobs (extend `BaseScheduledJob`, Redis lock per job, run in the worker)
 | Schedule | Job |
 |---|---|

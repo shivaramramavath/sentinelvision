@@ -72,6 +72,17 @@ export class CloudinaryAdapter implements IMediaStorage {
     });
   }
 
+  thumbUrl(publicId: string, width = 160): string {
+    return cloudinary.url(publicId, {
+      secure: true,
+      type: 'authenticated',
+      sign_url: true,
+      transformation: [
+        { width, crop: 'fill', fetch_format: 'auto', quality: 'auto' },
+      ],
+    });
+  }
+
   async ping(): Promise<void> {
     try {
       await cloudinary.api.ping();

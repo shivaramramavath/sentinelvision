@@ -1,5 +1,6 @@
 'use client';
 
+import { OptimizedImage } from '@/shared/components/optimized-image';
 import { useEvidenceSignedUrl } from '../hooks/use-candidates';
 
 export function EvidenceThumb({
@@ -10,8 +11,10 @@ export function EvidenceThumb({
   alt?: string;
 }) {
   const { data } = useEvidenceSignedUrl(evidenceId);
+  const resolvedUrl =
+    (data as { thumbUrl?: string; url?: string } | undefined)?.thumbUrl ?? data?.url;
 
-  if (!evidenceId || !data?.url) {
+  if (!evidenceId || !resolvedUrl) {
     return (
       <div
         className="flex h-14 w-14 shrink-0 items-center justify-center rounded-md border border-border bg-muted text-[10px] text-muted-foreground"
@@ -23,11 +26,11 @@ export function EvidenceThumb({
   }
 
   return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={data.url}
+    <OptimizedImage
+      src={resolvedUrl}
       alt={alt}
-      className="h-14 w-14 shrink-0 rounded-md border border-border object-cover"
+      transformWidth={112}
+      className="h-14 w-14 shrink-0 border border-border"
     />
   );
 }

@@ -8,6 +8,7 @@ export interface CalibrationLabelProps {
   features: Record<string, number>;
   label: 0 | 1;
   source: string;
+  quality?: string;
   createdAt: Date;
   updatedAt: Date;
   deletedAt: Date | null;
@@ -20,6 +21,7 @@ export class CalibrationLabelEntity extends BaseEntity {
   readonly features: Record<string, number>;
   readonly label: 0 | 1;
   readonly source: string;
+  readonly quality?: string;
 
   constructor(props: CalibrationLabelProps) {
     super({
@@ -34,5 +36,6 @@ export class CalibrationLabelEntity extends BaseEntity {
     this.features = props.features;
     this.label = props.label;
     this.source = props.source;
+    this.quality = props.quality;
   }
 }

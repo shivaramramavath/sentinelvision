@@ -21,6 +21,9 @@ export class CalibrationLabel {
   @Prop({ required: true })
   source!: string;
 
+  @Prop({ default: 'gold' })
+  quality?: string;
+
   @Prop({ type: Date, default: null })
   deletedAt!: Date | null;
 }

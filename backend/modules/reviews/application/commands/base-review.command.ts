@@ -1,6 +1,6 @@
 import { EventEmitter2 } from '@nestjs/event-emitter';
-import type { IAuditWriter } from '../../../../audit/domain/interfaces/audit-entry-repository.interface.js';
-import { AuditEventType } from '../../../../audit/domain/enums/audit-event-type.enum.js';
+import type { IAuditWriter } from '../../../audit/domain/interfaces/audit-entry-repository.interface.js';
+import { AuditEventType } from '../../../audit/domain/enums/audit-event-type.enum.js';
 import type { IRealtimePublisher } from '../../../../libs/infrastructure/websocket/index.js';
 import { REVIEW_COMPLETED_EVENT } from '../../domain/events/review.events.js';
 

@@ -8,7 +8,6 @@ from pathlib import Path
 from typing import Callable
 
 import numpy as np
-
 from eval.common.loaders import IjbcLoader, LfwPairsLoader
 from eval.common.metrics import (
     BaseEvaluator,

@@ -74,7 +74,7 @@ Tick a phase only when code, tests, docs and commits are done. Add the final com
 
 ## Part 8: Speed, UX, learning
 - [x] Phase 48: API performance
-- [ ] Phase 49: Web performance and responsiveness
+- [x] Phase 49: Web performance and responsiveness
 - [ ] Phase 50: Accessibility, responsive QA and resilient states
 - [ ] Phase 51: Realtime resilience and chaos tests
 - [ ] Phase 51b: ML monitoring and drift detection

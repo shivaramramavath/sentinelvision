@@ -4,6 +4,10 @@ One entry per phase, newest first. Format: Added, Changed, Removed, Docs updated
 
 ## Unreleased
 
+### Phase 49: Web performance and responsiveness (2026-11-30)
+- Added: `LazyCameraMap` & `LazyJourneyMap` (`next/dynamic` `ssr: false`), `VirtualList` (`@tanstack/react-virtual`, 44px rows, >50 row threshold on `CandidateTable`, `CameraTable`, `DataTable`), `usePrefetchOnIntent` & `PrefetchLink`, `useOptimisticAction` & `qk` factory (optimistic alert read/read-all with rollback), `toCloudinaryThumbUrl` + `OptimizedImage` (150ms fade-in, lazy load) + `CloudinaryAdapter.thumbUrl`, `MarkerLayer` rAF throttling, `lighthouserc.json` + `.github/workflows/ci.yml` `lighthouse-budgets` job, and `frontend/tests/unit/web-perf.test.ts`.
+- Docs updated: `PERFORMANCE.md`, `TESTING.md`, `CODEMAP.md`, `DECISIONS.md`, `FEATURES.md`, `PROGRESS.md`, `CHANGELOG.md`.
+
 ### Phase 48: API performance (2026-11-29)
 - Added: `20261129-1000-perf-indexes` migration eliminating `COLLSCAN` on `candidates`, `notifications`, `audit_ledger`, `cases`, `sightings`, `cameras`, and `camera_devices`; `KeysetPaginator` + `cursor.ts` (`MAX_PAGE_SIZE=100`) & `BaseRepository.findPage`; global `ETagInterceptor` (`W/"<count>-<maxUpdatedAt>"` + `304`); k6 load scripts in `tests/load/{config,login,list,map,candidate-review}.js`; Mongo/Redis/Kafka pool tuning; and `backend/test/unit/api-perf.spec.ts`.
 - Docs updated: `PERFORMANCE.md`, `DATA_MODEL.md`, `API.md`, `FEATURES.md`, `TESTING.md`, `DECISIONS.md`, `PROGRESS.md`, `CHANGELOG.md`.

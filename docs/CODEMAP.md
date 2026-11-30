@@ -652,9 +652,9 @@ frontend/src/app/(dashboard)/{page,layout}.tsx  @map|@stats|@actions/{page,loadi
 backend/libs/common/pagination/{cursor,keyset.paginator}.ts  backend/libs/common/http/etag.interceptor.ts  backend/libs/infrastructure/database/migrations/00xx-perf-indexes.ts  tests/load/*.js
 ```
 
-### Phase 49: Web performance and responsiveness
+### Phase 49: Web performance and responsiveness (built)
 ```text
-frontend/src/shared/components/virtual-list.tsx  frontend/src/shared/components/map/lazy-map.tsx  hooks/use-prefetch-on-intent.ts  lighthouserc.json
+frontend/src/shared/components/{virtual-list,optimized-image,prefetch-link}.tsx  frontend/src/shared/components/map/lazy-map.tsx  frontend/src/shared/hooks/{use-prefetch-on-intent,use-optimistic-mutation}.ts  frontend/src/shared/utils/cloudinary-url.ts  lighthouserc.json
 ```
 
 ### Phase 50: Accessibility, responsive QA and resilient states

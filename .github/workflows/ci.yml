@@ -220,3 +220,33 @@ jobs:
           pnpm --filter backend exec vitest run test/unit/event-contracts.spec.ts
           pnpm --filter backend exec tsc -p tsconfig.openapi.json --noEmit
           python -m pytest ml-service/tests/unit/test_event_contracts.py
+
+  lighthouse-budgets:
+    name: Lighthouse Mobile Budgets
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.6.3
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build frontend
+        run: pnpm --filter frontend build
+
+      - name: Run Lighthouse CI mobile budgets
+        run: |
+          pnpm --filter frontend start &
+          sleep 5
+          npx @lhci/cli@0.14.x autorun --config=lighthouserc.json

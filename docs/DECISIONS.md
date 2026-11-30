@@ -112,3 +112,8 @@
 - `BaseRepository.findPage` uses `KeysetPaginator` (`{ts, id}` base64url cursor, `MAX_PAGE_SIZE=100`) instead of `skip()` on large collections (`candidates`, `notifications`, `audit_ledger`).
 - Global `ETagInterceptor` computes weak ETags from `count` and `max(updatedAt)` for list responses and returns `304` on matching `If-None-Match`.
 - MongoDB pool (`maxPoolSize=50`, `minPoolSize=5`), Redis (`enableAutoPipelining=true`, `enableReadyCheck=true`), and Kafka (`allowAutoTopicCreation=false`, `acks=1`) are tuned with `WriteBehindBuffer` for non-urgent telemetry writes.
+
+## Phase 49: Frontend code splitting, virtualisation & optimistic cache
+- MapLibre (`LazyCameraMap`, `LazyJourneyMap`, `TopologyEditor`) and WebRTC (`LazyLivePreview`) are loaded via `next/dynamic(..., { ssr: false })` with matching-size skeleton fallbacks.
+- Tables exceeding 50 rows (`CandidateTable`, `CameraTable`, `DataTable`) virtualise via `VirtualList` (`@tanstack/react-virtual`, `44px` fixed rows).
+- Reversible alert read mutations use `useOptimisticAction` with snapshot rollback and `toast.error` on failure; `qk` centralises TanStack Query keys (`staleTime: 15_000` for alerts).

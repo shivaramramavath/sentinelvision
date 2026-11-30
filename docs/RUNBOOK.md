@@ -94,3 +94,7 @@ API `GET /api/v1/health` (liveness) and `GET /api/v1/health/ready` (Mongo, Redis
 ## Shadow Mode & Model Rollback (Phase 51e)
 - **Promotion**: Use `/admin/models` Shadow tab (`POST /admin/models/:name/:version/promote` with step-up); Re-ID promotion triggers `ReindexProcessor` before swapping `ACTIVE_VECTOR_INDEX`.
 - **Rollback**: `POST /admin/models/:name/rollback` restores the previous active version and `PREVIOUS_VECTOR_INDEX` stays intact until the new index is confirmed.
+
+## Background Jobs & Write-Behind Flush (Phase 52)
+- **On-demand execution**: Use `/admin/jobs` (`GET /admin/jobs`, `POST /admin/jobs/:name/run`, `super_admin` only); `JobRegistryService` acquires `lock:job:{name}` in Redis so two API/worker instances never run the same job concurrently.
+- **Crash-safe `db-flush`**: `WriteBehindBuffer.drain` atomically `RENAME`s `buf:{name}` to `buf:{name}:processing` before `bulkWrite`; on crash, the next drain recovers `:processing`.

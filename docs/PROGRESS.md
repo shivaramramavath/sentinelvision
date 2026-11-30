@@ -83,7 +83,7 @@ Tick a phase only when code, tests, docs and commits are done. Add the final com
 - [x] Phase 51e: Shadow mode and promotion
 
 ## Part 9: Operations and compliance
-- [ ] Phase 52: Background jobs and cron
+- [x] Phase 52: Background jobs and cron
 - [ ] Phase 53: Evidence, reports and admin
 - [ ] Phase 54: Retention and data-protection workflows
 - [ ] Phase 55: Backups and disaster recovery

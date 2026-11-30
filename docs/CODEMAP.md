@@ -699,7 +699,7 @@ backend/modules/models/{application/services/{shadow,promotion}.service.ts,infra
 frontend/src/features/admin/components/{shadow-chart,promotion-gates,promote-dialog,shadow-tab}.tsx
 ```
 
-### Phase 52: Background jobs and cron
+### Phase 52: Background jobs and cron (built)
 ```text
 backend/modules/jobs/
   domain/          value-objects/  events/  interfaces/  enums/

@@ -4,6 +4,10 @@ One entry per phase, newest first. Format: Added, Changed, Removed, Docs updated
 
 ## Unreleased
 
+### Phase 52: Background jobs and cron (2026-11-30)
+- Added: 4-layer `JobsModule` & `JobsQueueModule` (`ScheduledJob` interface, `JobRegistryService` with Redis lock & `jobstatus:{name}`, `ListJobsUseCase`, `RunJobUseCase`, `JobsController` `GET /admin/jobs` & `POST /admin/jobs/:name/run`, 7 concrete jobs `DbFlushJob`, `AuditVerifyJob`, `DeviceExpiryJob`, `RemindersEscalationJob`, `ReconcileJob`, `StatsIntegrityJob`, `RecalibrationExportJob`), frontend `/admin/jobs` (`JobsPanel`), and `backend/test/unit/jobs-framework.spec.ts`.
+- Docs updated: `EVENTS.md`, `RUNBOOK.md`, `API.md`, `CODEMAP.md`, `FEATURES.md`, `PROGRESS.md`, `TESTING.md`, `CHANGELOG.md`.
+
 ### Phase 51e: Shadow mode and promotion (2026-11-30)
 - Added: ML `inference/shadow/{runner,recorder}.py` (`ShadowRunner` zero-emit, `ShadowRecorder`), `ShadowReport` schema + `20261130-0300-create-shadow-reports` migration, `ShadowService`, `PromotionService` (shadow-day & regression gates, optional `autoActivateCalibration` excluding `reid`), `ReindexProcessor` (`ModelsQueueModule` in `WorkerModule`) with `ACTIVE_VECTOR_INDEX`/`PREVIOUS_VECTOR_INDEX` swap, `ModelsController` `GET /admin/models/shadow`, `POST /admin/models/:name/:version/promote`, `POST /admin/models/:name/:version/reject`, frontend `ShadowTab`/`ShadowChart`/`PromotionGates`/`PromoteDialog` on `/admin/models`, `test_shadow_runner.py`, and `shadow-promotion.spec.ts`.
 - Docs updated: `ARCHITECTURE.md`, `RUNBOOK.md`, `API.md`, `DATA_MODEL.md`, `TESTING.md`, `CODEMAP.md`, `FEATURES.md`, `PROGRESS.md`, `CHANGELOG.md`.

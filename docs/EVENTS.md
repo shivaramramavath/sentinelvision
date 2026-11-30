@@ -43,6 +43,9 @@ email, enroll-reference, evidence-store, audit-write (concurrency 1), feedback, 
 ## Internal Domain Events (Phase 51d)
 `training.run.pending_approval`.
 
+## Internal Domain Events (Phase 52)
+`jobs.executed`, `jobs.audit.verified`, `jobs.needs_human.reminder`, `jobs.case.stale_reminder`, `jobs.reconcile.enqueue_missing`, `jobs.recalibration.exported`.
+
 ## Cron jobs (extend `BaseScheduledJob`, Redis lock per job, run in the worker)
 | Schedule | Job |
 |---|---|

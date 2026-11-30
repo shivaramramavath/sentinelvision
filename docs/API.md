@@ -234,8 +234,8 @@ Status: planned. Base path `/api/v1`. Roles: super_admin, investigator, reviewer
 ### Phase 51e: Shadow mode and promotion (built)
 - API: `GET /admin/models/shadow`, `POST /admin/models/:name/:version/promote` (`@RequireStepUp`), `POST /admin/models/:name/:version/reject` (`@RequireStepUp`).
 
-### Phase 52: Background jobs and cron
-- API: `GET /admin/jobs`, `POST /admin/jobs/:name/run`.
+### Phase 52: Background jobs and cron (built)
+- API: `GET /admin/jobs`, `POST /admin/jobs/:name/run` (`super_admin`). Web: `/admin/jobs`.
 
 ### Phase 53: Evidence, reports and admin
 - API: `POST /evidence/:id/verify`, `POST /reports/case/:id`, `GET /reports/:id`, `GET/PATCH /admin/thresholds`, `GET/PATCH /admin/settings`. Web: `/evidence`, `/admin/{users,audit,thresholds,models,settings}`.

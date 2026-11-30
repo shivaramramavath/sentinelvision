@@ -68,7 +68,7 @@ Status: `planned`, `in progress`, `done`, `BLOCKED` (missing data, licensed data
 | 51c | Learning data policy and dataset builder | Per-case training permission, versioned datasets from human-checked labels only. | done |
 | 51d | Continuous training with gates | Weekly fusion and calibration retraining, conditional Re-ID fine-tuning, gate reports, pending artifacts. | done |
 | 51e | Shadow mode and promotion | Candidate model runs next to the active one; reports, gates, approval, rollback. | done |
-| 52 | Background jobs and cron | db-flush, audit verify, expiry, reconcile, stats integrity, recalibration export, jobs panel. | planned |
+| 52 | Background jobs and cron | db-flush, audit verify, expiry, reconcile, stats integrity, recalibration export, jobs panel. | done |
 | 53 | Evidence, reports and admin | Hash verification, case reports, threshold editor, model activation, system settings. | planned |
 | 54 | Retention and data-protection workflows | Retention purge with ledger entries, data-subject workflow, access review. | planned |
 | 55 | Backups and disaster recovery | Restore drills, RPO and RTO, backup age on health page. | planned |

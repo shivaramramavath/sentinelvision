@@ -9,6 +9,7 @@ import {
   ThresholdProfileDocument,
   ThresholdProfileSchema,
 } from './infrastructure/schemas/threshold-profile.schema.js';
+import { AdminThresholdsController } from './presentation/controllers/admin-thresholds.controller.js';
 import { ThresholdsController } from './presentation/controllers/thresholds.controller.js';
 import { THRESHOLD_PROFILE_REPOSITORY } from './thresholds.tokens.js';
 
@@ -18,7 +19,7 @@ import { THRESHOLD_PROFILE_REPOSITORY } from './thresholds.tokens.js';
       { name: ThresholdProfileDocument.name, schema: ThresholdProfileSchema },
     ]),
   ],
-  controllers: [ThresholdsController],
+  controllers: [ThresholdsController, AdminThresholdsController],
   providers: [
     ThresholdProfileMapper,
     ThresholdProfileRepository,

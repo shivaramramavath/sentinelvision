@@ -4,6 +4,10 @@ One entry per phase, newest first. Format: Added, Changed, Removed, Docs updated
 
 ## Unreleased
 
+### Phase 53: Evidence, reports and admin (2026-11-30)
+- Added: `EvidenceVerifyService` (`GET /evidence`, `POST /evidence/:id/verify`) & `/evidence` `EvidenceBrowser`; 4-layer `ReportsModule` & `ReportsQueueModule` (`Report` schema, `PdfReportBuilder`, `ReportProcessor`, `ReportsController` `POST /reports/case/:id`, `GET /reports/:id`, `ReportList`); `AdminThresholdsController` (`GET/PATCH /admin/thresholds` with `validateThresholdBands`, `@RequireStepUp()`, `thresholds:changed` pub/sub) & `/admin/thresholds`; `/admin/users` & `/admin/audit` (with chain verify); `ModelCard`; 4-layer `SettingsModule` (`SystemSetting` schema, `SettingsService`, `SettingsController` `GET/PATCH /admin/settings`, `SettingsForm` on `/admin/settings`); and `backend/test/unit/evidence-reports-admin.spec.ts`.
+- Docs updated: `API.md`, `DATA_MODEL.md`, `CODEMAP.md`, `FEATURES.md`, `PROGRESS.md`, `TESTING.md`, `CHANGELOG.md`.
+
 ### Phase 52: Background jobs and cron (2026-11-30)
 - Added: 4-layer `JobsModule` & `JobsQueueModule` (`ScheduledJob` interface, `JobRegistryService` with Redis lock & `jobstatus:{name}`, `ListJobsUseCase`, `RunJobUseCase`, `JobsController` `GET /admin/jobs` & `POST /admin/jobs/:name/run`, 7 concrete jobs `DbFlushJob`, `AuditVerifyJob`, `DeviceExpiryJob`, `RemindersEscalationJob`, `ReconcileJob`, `StatsIntegrityJob`, `RecalibrationExportJob`), frontend `/admin/jobs` (`JobsPanel`), and `backend/test/unit/jobs-framework.spec.ts`.
 - Docs updated: `EVENTS.md`, `RUNBOOK.md`, `API.md`, `CODEMAP.md`, `FEATURES.md`, `PROGRESS.md`, `TESTING.md`, `CHANGELOG.md`.

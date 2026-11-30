@@ -6,7 +6,7 @@ import type { Connection } from 'mongoose';
 import {
   MEDIA_STORAGE,
   type IMediaStorage,
-} from '../../../libs/infrastructure/storage/media-storage.interface.js';
+} from '../../../../libs/infrastructure/storage/media-storage.interface.js';
 import type { IEvidenceRepository } from '../../domain/interfaces/evidence-repository.interface.js';
 import { EVIDENCE_REPOSITORY } from '../../evidence.tokens.js';
 

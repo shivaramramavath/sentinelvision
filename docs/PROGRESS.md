@@ -84,7 +84,7 @@ Tick a phase only when code, tests, docs and commits are done. Add the final com
 
 ## Part 9: Operations and compliance
 - [x] Phase 52: Background jobs and cron
-- [ ] Phase 53: Evidence, reports and admin
+- [x] Phase 53: Evidence, reports and admin
 - [ ] Phase 54: Retention and data-protection workflows
 - [ ] Phase 55: Backups and disaster recovery
 - [ ] Phase 56: Security hardening and threat model

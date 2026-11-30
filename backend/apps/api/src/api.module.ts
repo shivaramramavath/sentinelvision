@@ -34,6 +34,7 @@ import { ReferencesModule } from '../../../modules/references/references.module.
 import { ReportsModule } from '../../../modules/reports/reports.module.js';
 import { ReviewsModule } from '../../../modules/reviews/reviews.module.js';
 import { SearchModule } from '../../../modules/search/search.module.js';
+import { SettingsModule } from '../../../modules/settings/settings.module.js';
 import { SightingsModule } from '../../../modules/sightings/sightings.module.js';
 import { StreamModule } from '../../../modules/stream/stream.module.js';
 import { ThresholdsModule } from '../../../modules/thresholds/thresholds.module.js';
@@ -93,6 +94,7 @@ import { LoggingModule } from '../../../libs/observability/logging/logging.modul
     ReportsModule,
     ReviewsModule,
     SearchModule,
+    SettingsModule,
     SightingsModule,
     StreamModule,
     ThresholdsModule,

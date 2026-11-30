@@ -711,7 +711,7 @@ backend/modules/jobs/
 frontend/src/features/admin/components/jobs-panel.tsx
 ```
 
-### Phase 53: Evidence, reports and admin
+### Phase 53: Evidence, reports and admin (built)
 ```text
 backend/modules/reports/
   domain/          entities/{report.entity.ts}  value-objects/  events/  interfaces/{report-repository.interface.ts}  enums/

@@ -231,8 +231,8 @@ All vectors of a case are deleted when the case closes.
 ### Phase 52: Background jobs and cron
 - Redis `jobstatus:{name}`, `buf:*`.
 
-### Phase 53: Evidence, reports and admin
-- Mongo `reports`, `system_settings`. Cloudinary report PDFs.
+### Phase 53: Evidence, reports and admin (built)
+- Mongo `reports` (`caseId`, `status`, `publicId`, `sha256`, `requestedBy`), `system_settings` (`key` unique, `value`, `updatedBy`). Cloudinary report PDFs.
 
 ### Phase 54: Retention and data-protection workflows
 - Mongo `data_requests`; `cases.legalHold`, `closedAt`.

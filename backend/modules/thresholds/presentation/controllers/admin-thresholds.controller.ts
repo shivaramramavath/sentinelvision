@@ -9,7 +9,7 @@ import {
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { ApiBearerAuth, ApiOkResponse, ApiTags } from '@nestjs/swagger';
 import type { Redis } from 'ioredis';
-import { RequireStepUp } from '../../../../libs/common/decorators/step-up.decorator.js';
+import { RequireStepUp } from '../../../auth/presentation/decorators/require-step-up.decorator.js';
 import { REDIS_CLIENT } from '../../../../libs/infrastructure/redis/redis.constants.js';
 import type { AccessClaims } from '../../../auth/domain/interfaces/token-service.interface.js';
 import { CurrentUser } from '../../../auth/presentation/decorators/current-user.decorator.js';

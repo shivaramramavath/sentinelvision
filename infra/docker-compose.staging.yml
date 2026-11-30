@@ -1,0 +1,86 @@
+networks:
+  sentinel-internal:
+    driver: bridge
+
+services:
+  caddy:
+    image: caddy:2.9.1-alpine
+    restart: unless-stopped
+    ports:
+      - '80:80'
+      - '443:443'
+    volumes:
+      - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - web
+      - api
+    networks:
+      - sentinel-internal
+
+  coturn:
+    image: coturn/coturn:4.6.3-alpine
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ./coturn/turnserver.conf:/etc/coturn/turnserver.conf:ro
+    command:
+      - -c
+      - /etc/coturn/turnserver.conf
+      - --static-auth-secret=${TURN_STATIC_SECRET}
+
+  mediamtx:
+    image: bluenviron/mediamtx:1.11.3
+    restart: unless-stopped
+    # Note: internal API port 9997 and RTSP 8554 are NOT published to the host.
+    ports:
+      - '8889:8889'
+      - '8189:8189/udp'
+    volumes:
+      - ./mediamtx/mediamtx.yml:/mediamtx.yml:ro
+    networks:
+      - sentinel-internal
+
+  ml:
+    image: ${REGISTRY:-ghcr.io/sentinelvision}/sentinel-ml:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    env_file:
+      - ${ENV_FILE:-../.env.staging}
+    networks:
+      - sentinel-internal
+
+  api:
+    image: ${REGISTRY:-ghcr.io/sentinelvision}/sentinel-api:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    env_file:
+      - ${ENV_FILE:-../.env.staging}
+    depends_on:
+      - ml
+    networks:
+      - sentinel-internal
+
+  worker:
+    image: ${REGISTRY:-ghcr.io/sentinelvision}/sentinel-api:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    command: ['node', 'backend/dist/apps/worker/apps/worker/src/main.js']
+    env_file:
+      - ${ENV_FILE:-../.env.staging}
+    depends_on:
+      - api
+    networks:
+      - sentinel-internal
+
+  web:
+    image: ${REGISTRY:-ghcr.io/sentinelvision}/sentinel-web:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    env_file:
+      - ${ENV_FILE:-../.env.staging}
+    depends_on:
+      - api
+    networks:
+      - sentinel-internal
+
+volumes:
+  caddy_data:
+  caddy_config:

@@ -4,6 +4,10 @@ One entry per phase, newest first. Format: Added, Changed, Removed, Docs updated
 
 ## Unreleased
 
+### Phase 60: Full rehearsal, demo and delivery (2026-11-30)
+- Added: `docs/DEMO.md` (10-scene demo script with BLOCKED items for live camera, Brevo, OAuth, datasets; rehearsal checklist table; rollback instructions), `docs/RESULTS.md` (paper tables for all Phase 58/59 metrics with BLOCKED placeholders and re-run commands), `docs/README.md` updated index (RECOVERY, DEMO, RESULTS links), `docs/FEATURES.md` Phases 57-60 set to `done`, `docs/CODEMAP.md` Phase 60 file list corrected.
+- Docs updated: `README.md`, `DEMO.md`, `RESULTS.md`, `FEATURES.md`, `CODEMAP.md`, `PROGRESS.md`, `TESTING.md`, `CHANGELOG.md`.
+
 ### Phase 59: System and ablation evaluation (2026-11-30)
 - Added: `eval/configs.py` (`Config`, `CONFIGURATIONS` `A_face`/`B_reid`/`C_fusion`/`D_full`), `eval/run_system.py` (`SystemEvaluator`, calibration-only threshold selection, 15-bin ECE, auto-verification tier with Clopper-Pearson CI), `eval/ablation.py`, `eval/tracking_metrics.py` (`IDF1`, `MOTA`, p50/p95 time-to-alert, false alerts/camera-hour, reviewer minutes), `eval/replay/replay_tool.py`, `eval/scenarios.py` (6 scenarios), `eval/stats.py` (5-seed summary, 1000-resample bootstrap CI, Clopper-Pearson CI, McNemar + Holm-Bonferroni), and `ml-service/tests/unit/test_phase59_eval.py`.
 - Docs updated: `TESTING.md`, `PERFORMANCE.md`, `DECISIONS.md`, `PROGRESS.md`, `CHANGELOG.md`.

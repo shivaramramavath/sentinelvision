@@ -73,10 +73,10 @@ Status: `planned`, `in progress`, `done`, `BLOCKED` (missing data, licensed data
 | 54 | Retention and data-protection workflows | Retention purge with ledger entries, data-subject workflow, access review. | done |
 | 55 | Backups and disaster recovery | Restore drills, RPO and RTO, backup age on health page. | done |
 | 56 | Security hardening and threat model | Throttling, CSP, authorisation tests, scans. | done |
-| 57 | Staging deployment and CD | Repeatable deploy, smoke tests, rollback. | planned |
-| 58 | Face and Re-ID model evaluation | Reproducible face and Re-ID metrics on public data and your split. | planned |
-| 59 | System and ablation evaluation | Configurations A-D, ablations, live metrics, scenario breakdown, statistics. | planned |
-| 60 | Full rehearsal, demo and delivery | Scripted end-to-end run, demo plan, paper tables generated from results. | planned |
+| 57 | Staging deployment and CD | Repeatable deploy, smoke tests, rollback. | done |
+| 58 | Face and Re-ID model evaluation | Reproducible face and Re-ID metrics on public data and your split. | done |
+| 59 | System and ablation evaluation | Configurations A-D, ablations, live metrics, scenario breakdown, statistics. | done |
+| 60 | Full rehearsal, demo and delivery | Scripted end-to-end run, demo plan, paper tables generated from results. | done |
 
 ## Product rules (always true)
 - A case is a draft until at least one reference photo passes the instant check; tracking continues while it is active or found; only an admin or investigator closes it (needs `cases:close` and step-up).

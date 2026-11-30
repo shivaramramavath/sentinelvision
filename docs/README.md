@@ -22,6 +22,9 @@ Evidence-gated, human-verified (and automatically verified when confident) cross
 | [CHANGELOG.md](CHANGELOG.md) | Changes per phase |
 | [GLOSSARY.md](GLOSSARY.md) | Terms |
 | [PERFORMANCE.md](PERFORMANCE.md), [CONTRACTS.md](CONTRACTS.md), [MIGRATIONS.md](MIGRATIONS.md), [FRONTEND_RENDERING.md](FRONTEND_RENDERING.md), [DATA_PLAN.md](DATA_PLAN.md), [COMPLIANCE.md](COMPLIANCE.md), [THREAT_MODEL.md](THREAT_MODEL.md) | Created by later phases |
+| [RECOVERY.md](RECOVERY.md) | RPO / RTO, backup restore, Pinecone rebuild |
+| [DEMO.md](DEMO.md) | Demo script and rehearsal runbook (Phase 60) |
+| [RESULTS.md](RESULTS.md) | Evaluation results tables — BLOCKED pending Phase 10 data (Phase 60) |
 
 ## Doc update rules
 | Change | Update |

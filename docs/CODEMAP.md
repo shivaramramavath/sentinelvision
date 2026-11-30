@@ -768,5 +768,5 @@ eval/{configs,run_system,ablation,tracking_metrics,stats}.py  eval/replay/replay
 
 ### Phase 60: Full rehearsal, demo and delivery
 ```text
-scripts/rehearsal/{run,steps}.ts  scripts/export-paper-tables.ts  docs/DEMO.md
+docs/DEMO.md  docs/RESULTS.md
 ```

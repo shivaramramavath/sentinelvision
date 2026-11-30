@@ -17,6 +17,7 @@ import { createReviewsAndLabelsMigration } from './20261129-0800-create-reviews-
 import { createJourneysIndexesMigration } from './20261129-0900-create-journeys-indexes.js';
 import { createPerfIndexesMigration } from './20261129-1000-perf-indexes.js';
 import { createModelMetricsDailyMigration } from './20261130-0100-create-model-metrics-daily.js';
+import { createLearningIndexesMigration } from './20261130-0200-create-learning-indexes.js';
 
 export const migrations: Migration[] = [
   baselineMigration,
@@ -37,4 +38,5 @@ export const migrations: Migration[] = [
   createJourneysIndexesMigration,
   createPerfIndexesMigration,
   createModelMetricsDailyMigration,
+  createLearningIndexesMigration,
 ];

@@ -112,6 +112,12 @@ export class Case {
   @Prop({ type: Boolean, default: false })
   allowTraining!: boolean;
 
+  @Prop({ type: String })
+  trainingConsentRef?: string;
+
+  @Prop({ type: Date })
+  trainingWithdrawnAt?: Date;
+
   @Prop({ type: Boolean, default: false })
   legalHold!: boolean;
 

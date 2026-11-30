@@ -90,3 +90,7 @@ API `GET /api/v1/health` (liveness) and `GET /api/v1/health/ready` (Mongo, Redis
 ## Continuous Training & GPU Lease (Phase 51d)
 - **GPU lease (`lock:gpu:training`)**: Live inference never waits on training; `ReidFineTuner` pauses if live p95 exceeds `300 ms`.
 - **Rollback**: Disable the weekly `TrainingSchedulerJob` setting; Phase 51d only registers `pending` artifacts and never activates weights.
+
+## Shadow Mode & Model Rollback (Phase 51e)
+- **Promotion**: Use `/admin/models` Shadow tab (`POST /admin/models/:name/:version/promote` with step-up); Re-ID promotion triggers `ReindexProcessor` before swapping `ACTIVE_VECTOR_INDEX`.
+- **Rollback**: `POST /admin/models/:name/rollback` restores the previous active version and `PREVIOUS_VECTOR_INDEX` stays intact until the new index is confirmed.

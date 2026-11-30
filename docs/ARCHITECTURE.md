@@ -88,3 +88,8 @@ Dev: Docker Compose (api, worker, ml, sampler, Redis, Kafka, MediaMTX, MLflow, P
 - `TrainingScheduler` & `TrainingSchedulerJob` evaluate weekly gold-label/case/drift counts and record `training_runs` (`skipped` or `pending_approval`).
 - `FusionRetrainer` and `ReidFineTuner` mix original training replay data; `GpuLease` (`lock:gpu:training`) pauses training if live inference p95 exceeds `300 ms`.
 - `GateRunner` checks frozen test non-regression, recent holdout improvement, ECE, and per-camera scores before registering `pending` artifacts (`register_pending_artifact`).
+
+## 13. Shadow Mode & Blue/Green Promotion (Phase 51e)
+- `ShadowRunner` evaluates candidate models alongside active inference without emitting candidates or writing vectors; `ShadowRecorder` aggregates daily `ShadowReport` documents.
+- `PromotionService` gates promotion on minimum shadow days, no regression, Phase 51d gates, and admin step-up approval (`calibration`/`fusion` support optional `autoActivateCalibration`; `reid` always requires manual approval).
+- `ReindexProcessor` re-embeds stored references, trail vectors, and hard negatives into `sentinel-{name}-v{version}`, verifies parity, swaps `ACTIVE_VECTOR_INDEX`, and retains `PREVIOUS_VECTOR_INDEX` for rollback.

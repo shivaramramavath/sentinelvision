@@ -225,8 +225,8 @@ All vectors of a case are deleted when the case closes.
 ### Phase 51d: Continuous training with gates
 - Mongo `training_runs`. MLflow runs. Redis `lock:gpu:training`.
 
-### Phase 51e: Shadow mode and promotion
-- Mongo `shadow_reports`. Pinecone versioned indexes.
+### Phase 51e: Shadow mode and promotion (built)
+- Mongo `shadow_reports` (`{ date: 1, candidateVersion: 1 }` unique via `20261130-0300-create-shadow-reports`). Redis `ACTIVE_VECTOR_INDEX` / `PREVIOUS_VECTOR_INDEX` & `models:changed` pub/sub.
 
 ### Phase 52: Background jobs and cron
 - Redis `jobstatus:{name}`, `buf:*`.

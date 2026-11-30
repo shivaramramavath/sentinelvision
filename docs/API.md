@@ -231,8 +231,8 @@ Status: planned. Base path `/api/v1`. Roles: super_admin, investigator, reviewer
 ### Phase 51d: Continuous training with gates
 - API: `GET /admin/training/runs`. ML: CLI jobs.
 
-### Phase 51e: Shadow mode and promotion
-- API: `GET /admin/models/shadow`, `POST /admin/models/:name/:version/promote`, `POST /admin/models/:name/:version/reject`.
+### Phase 51e: Shadow mode and promotion (built)
+- API: `GET /admin/models/shadow`, `POST /admin/models/:name/:version/promote` (`@RequireStepUp`), `POST /admin/models/:name/:version/reject` (`@RequireStepUp`).
 
 ### Phase 52: Background jobs and cron
 - API: `GET /admin/jobs`, `POST /admin/jobs/:name/run`.

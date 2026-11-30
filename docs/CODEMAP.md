@@ -692,11 +692,11 @@ backend/modules/models/{jobs/training-scheduler.job.ts,infrastructure/schemas/tr
 frontend/src/features/admin/components/training-runs.tsx
 ```
 
-### Phase 51e: Shadow mode and promotion
+### Phase 51e: Shadow mode and promotion (built)
 ```text
 ml-service/src/inference/shadow/{runner,recorder}.py
-backend/modules/models/{shadow.service,promotion.service,reindex.processor}.ts
-frontend/src/features/admin/components/{shadow-chart,promotion-gates,promote-dialog}.tsx
+backend/modules/models/{application/services/{shadow,promotion}.service.ts,infrastructure/messaging/processors/reindex.processor.ts,models-queue.module.ts}
+frontend/src/features/admin/components/{shadow-chart,promotion-gates,promote-dialog,shadow-tab}.tsx
 ```
 
 ### Phase 52: Background jobs and cron

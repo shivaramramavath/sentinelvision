@@ -4,6 +4,10 @@ One entry per phase, newest first. Format: Added, Changed, Removed, Docs updated
 
 ## Unreleased
 
+### Phase 51e: Shadow mode and promotion (2026-11-30)
+- Added: ML `inference/shadow/{runner,recorder}.py` (`ShadowRunner` zero-emit, `ShadowRecorder`), `ShadowReport` schema + `20261130-0300-create-shadow-reports` migration, `ShadowService`, `PromotionService` (shadow-day & regression gates, optional `autoActivateCalibration` excluding `reid`), `ReindexProcessor` (`ModelsQueueModule` in `WorkerModule`) with `ACTIVE_VECTOR_INDEX`/`PREVIOUS_VECTOR_INDEX` swap, `ModelsController` `GET /admin/models/shadow`, `POST /admin/models/:name/:version/promote`, `POST /admin/models/:name/:version/reject`, frontend `ShadowTab`/`ShadowChart`/`PromotionGates`/`PromoteDialog` on `/admin/models`, `test_shadow_runner.py`, and `shadow-promotion.spec.ts`.
+- Docs updated: `ARCHITECTURE.md`, `RUNBOOK.md`, `API.md`, `DATA_MODEL.md`, `TESTING.md`, `CODEMAP.md`, `FEATURES.md`, `PROGRESS.md`, `CHANGELOG.md`.
+
 ### Phase 51d: Continuous training with gates (2026-11-30)
 - Added: ML `workers/training/{scheduler,fusion_job,reid_job,gates,gpu_lease,pending_registry}.py` (`TrainingScheduler`, `FusionRetrainer` with replay, `ReidFineTuner` + `GpuLease` live-latency pause, `GateRunner`, `register_pending_artifact`), backend `TrainingRun` schema, `TrainingSchedulerJob` & `GET /admin/training/runs`, frontend `TrainingRuns` on `/admin/models`, and `ml-service/tests/unit/test_training_scheduler_gates.py`.
 - Docs updated: `ARCHITECTURE.md`, `EVENTS.md`, `RUNBOOK.md`, `TESTING.md`, `DECISIONS.md`, `CODEMAP.md`, `FEATURES.md`, `PROGRESS.md`, `CHANGELOG.md`.

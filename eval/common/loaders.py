@@ -69,7 +69,9 @@ class IjbcLoader:
 class ReidSplitLoader:
     """Loads official Market-1501 / MSMT17 query & bounding_box_test splits."""
 
-    def load(self, root: str | Path, dataset_name: str) -> tuple[list[ReidSample], list[ReidSample]]:
+    def load(
+        self, root: str | Path, dataset_name: str
+    ) -> tuple[list[ReidSample], list[ReidSample]]:
         base = Path(root)
         query_dir = base / "query"
         gallery_dir = base / "bounding_box_test"

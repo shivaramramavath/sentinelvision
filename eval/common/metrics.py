@@ -9,7 +9,6 @@ from pathlib import Path
 from typing import Iterable, Sequence
 
 import numpy as np
-
 from eval.common.types import EvalResult
 
 
@@ -78,13 +77,11 @@ def compute_verification_accuracy(
         tr_s, tr_y = s[train_idx], y[train_idx]
         va_s, va_y = s[val_idx], y[val_idx]
 
-        best_thr = 0.0
-        best_acc = -1.0
-        for thr in thresholds:
-            acc = float(np.mean((tr_s >= thr).astype(np.int32) == tr_y))
-            if acc > best_acc:
-                best_acc = acc
-                best_thr = float(thr)
+        accs_thr = np.array(
+            [float(np.mean((tr_s >= thr).astype(np.int32) == tr_y)) for thr in thresholds]
+        )
+        best_acc = float(np.max(accs_thr))
+        best_thr = float(np.mean(thresholds[accs_thr == best_acc]))
 
         val_acc = float(np.mean((va_s >= best_thr).astype(np.int32) == va_y))
         accs.append(val_acc)

@@ -49,6 +49,7 @@ Models load only from hash-verified artifacts; activation is audited; the ML ser
 - Templates live in `docs/consent/`; signed copies are never committed.
 - Participant withdrawal deletes all corresponding raw footage, annotations, and manifest entries within 7 days.
 - [x] No tokens in browser storage; server-only modules never in the client bundle
+- [x] Staging proxy isolates internal ports (MediaMTX API `9997`, Kafka `9092`, Redis `6379` not published); TURN uses time-limited HMAC-SHA1 credentials
 - [ ] Import-boundary check green; outbox and relay monitored
 - [ ] Legal basis, consent and the training policy reviewed by the institution's data-protection officer
 

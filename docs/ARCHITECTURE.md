@@ -73,7 +73,7 @@ Repository, Adapter, Factory, Strategy, Observer/events, Command, State, Chain o
 | Late or out-of-order sighting | re-evaluation of neighbours, one debounced update |
 
 ## 9. Deployment
-Dev: Docker Compose (api, worker, ml, sampler, Redis, Kafka, MediaMTX, MLflow, Prometheus, Grafana). Staging and production: multi-stage images (`api.Dockerfile`, `worker.Dockerfile`, ML CPU and CUDA), Caddy TLS, coturn, migrations as a release step, smoke-tested CD with rollback.
+Dev: Docker Compose (api, worker, ml, sampler, Redis, Kafka, MediaMTX, MLflow, Prometheus, Grafana). Staging and production: multi-stage images (`Dockerfile.web`, `Dockerfile.api`, `Dockerfile.ml`, `Dockerfile.ml.cuda`), `infra/caddy/Caddyfile` TLS reverse proxy, `infra/coturn/turnserver.conf` (`CoturnIceServerProvider` via `GET /stream/ice-servers`), `scripts/release.sh` (migrations + index scripts before service rollout), `.github/workflows/deploy-staging.yml` + `scripts/smoke.sh` + `scripts/rollback.sh`.
 
 ## 10. SLO Observability & Chaos Harness (Phase 51)
 - SLO monitoring: `infra/grafana/dashboards/slo.json` and `infra/prometheus/slo-alerts.yml` track API p95 (`< 300 ms`), 5xx burn (`< 0.1%`), end-to-end alert latency (`<= 5 s`), Kafka consumer lag (`<= 500`), and BullMQ depth (`<= 100`).

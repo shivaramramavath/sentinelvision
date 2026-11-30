@@ -98,3 +98,10 @@ API `GET /api/v1/health` (liveness) and `GET /api/v1/health/ready` (Mongo, Redis
 ## Background Jobs & Write-Behind Flush (Phase 52)
 - **On-demand execution**: Use `/admin/jobs` (`GET /admin/jobs`, `POST /admin/jobs/:name/run`, `super_admin` only); `JobRegistryService` acquires `lock:job:{name}` in Redis so two API/worker instances never run the same job concurrently.
 - **Crash-safe `db-flush`**: `WriteBehindBuffer.drain` atomically `RENAME`s `buf:{name}` to `buf:{name}:processing` before `bulkWrite`; on crash, the next drain recovers `:processing`.
+
+## Staging Deployment & Rollback (Phase 57)
+- **Production images**: `Dockerfile.web`, `Dockerfile.api`, `Dockerfile.ml`, and `Dockerfile.ml.cuda` (multi-stage, non-root, pinned base digests, `HEALTHCHECK`).
+- **Reverse proxy & TURN**: `infra/caddy/Caddyfile` terminates TLS and proxies web (`3000`), api (`4000`), sockets, and MediaMTX WHIP/WHEP (`8889`). Internal ports (`mediamtx:9997`, `kafka:9092`, `redis:6379`) are never exposed publicly. `infra/coturn/turnserver.conf` relays mobile WebRTC over `3478/udp,tcp`, `5349/tcp`, and `49152-65535/udp` with short-lived HMAC-SHA1 credentials from `GET /api/v1/stream/ice-servers`.
+- **Release order**: `scripts/release.sh` pulls images, runs `migrate.js up`, `index-drift-check.js`, and `pinecone-setup.js`, then starts `ml`, `api`/`worker`, and `web`/`caddy`/`coturn`/`mediamtx`.
+- **CD & smoke tests**: `.github/workflows/deploy-staging.yml` deploys on push to `main` and runs `scripts/smoke.sh` (web health, API liveness, login, camera status, `/stream/ice-servers`), triggering `scripts/rollback.sh` automatically on failure.
+- **Rollback procedure**: Run `bash scripts/rollback.sh [previous-tag]` on the staging host to pull the previous `PREVIOUS_IMAGE_TAG` from `.deploy-state` (or explicit tag), restart `ml`, `api`, `worker`, and `web`, and re-run `scripts/smoke.sh`.

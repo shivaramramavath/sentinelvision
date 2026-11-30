@@ -4,6 +4,10 @@ One entry per phase, newest first. Format: Added, Changed, Removed, Docs updated
 
 ## Unreleased
 
+### Phase 57: Staging deployment and CD (2026-11-30)
+- Added: Multi-stage non-root production Dockerfiles (`Dockerfile.web`, `Dockerfile.api`, `Dockerfile.ml`, `Dockerfile.ml.cuda`), `infra/caddy/Caddyfile`, `infra/coturn/turnserver.conf`, `infra/docker-compose.staging.yml`, `.env.staging.example`, `CoturnIceServerProvider` (`GET /api/v1/stream/ice-servers`) & `ice-servers.service.spec.ts`, frontend WHIP/WHEP ICE server fetch + `"Using relay (TURN)"` chip in `StreamStatus` + build version/SHA footer in `/admin/system`, `scripts/release.sh`, `scripts/smoke.sh`, `scripts/rollback.sh`, and `.github/workflows/deploy-staging.yml`.
+- Docs updated: `RUNBOOK.md`, `ENVIRONMENT.md`, `ARCHITECTURE.md`, `SECURITY.md`, `PROGRESS.md`, `CHANGELOG.md`, `TESTING.md`.
+
 ### Phase 56: Security hardening and threat model (2026-11-30)
 - Added: STRIDE threat model (`docs/THREAT_MODEL.md`), `backend/libs/common/security/{helmet,cors,throttle}.config.ts` (`RedisRateLimiter`, `THROTTLE_POLICIES`, `createCorsOptions`, `createHelmetConfig`), Next.js security & `Permissions-Policy` headers in `frontend/next.config.ts`, ML `CloudinaryAllowlist` (`ml-service/src/core/url_allowlist.py`), `.github/workflows/security.yml`, `ml-service/tests/unit/test_url_allowlist.py`, and `backend/test/unit/security-hardening.spec.ts`.
 - Docs updated: `THREAT_MODEL.md`, `SECURITY.md`, `FEATURES.md`, `PROGRESS.md`, `TESTING.md`, `CHANGELOG.md`.

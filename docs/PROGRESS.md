@@ -88,7 +88,7 @@ Tick a phase only when code, tests, docs and commits are done. Add the final com
 - [x] Phase 54: Retention and data-protection workflows
 - [x] Phase 55: Backups and disaster recovery
 - [x] Phase 56: Security hardening and threat model
-- [ ] Phase 57: Staging deployment and CD
+- [x] Phase 57: Staging deployment and CD (images, Caddy TLS, coturn + `GET /stream/ice-servers`, release/smoke/rollback scripts, CI workflow verified; live staging cloud deploy & physical mobile-data TURN test BLOCKED without staging server/domain)
 
 ## Part 10: Evaluation and delivery
 - [ ] Phase 58: Face and Re-ID model evaluation

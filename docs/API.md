@@ -225,8 +225,8 @@ Status: planned. Base path `/api/v1`. Roles: super_admin, investigator, reviewer
 ### Phase 51b: ML monitoring and drift detection
 - API: `GET /admin/models/metrics`. Web: Monitoring tab on `/admin/models`.
 
-### Phase 51c: Learning data policy and dataset builder
-- API: `GET /admin/learning/summary`, `POST /admin/learning/datasets`, `PATCH /cases/:id/allow-training`. Web: `/admin/learning`.
+### Phase 51c: Learning data policy and dataset builder (built)
+- API: `GET /admin/learning/summary`, `POST /admin/learning/datasets` (`@RequireStepUp`), `PATCH /cases/:id/allow-training` (`@RequireStepUp`). Web: `/admin/learning`.
 
 ### Phase 51d: Continuous training with gates
 - API: `GET /admin/training/runs`. ML: CLI jobs.

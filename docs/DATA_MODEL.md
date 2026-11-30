@@ -219,8 +219,8 @@ All vectors of a case are deleted when the case closes.
 ### Phase 51b: ML monitoring and drift detection (built)
 - Mongo `model_metrics_daily` (`{ date: 1, modelVersion: 1, cameraId: 1 }` unique via `20261130-0100-create-model-metrics-daily`) and `retraining_tasks` (`{ status: 1, createdAt: -1 }`). Redis `ml:baseline:{cameraId}:{modality}` & `ml:window:{cameraId}:{modality}`.
 
-### Phase 51c: Learning data policy and dataset builder
-- Mongo `training_datasets`; `cases.allowTraining`, `calibration_labels.source`.
+### Phase 51c: Learning data policy and dataset builder (built)
+- Mongo `training_datasets` (`{ version: 1 }` unique, `{ expiresAt: 1 }` via `20261130-0200-create-learning-indexes`); `cases.allowTraining` (default `false`), `cases.trainingConsentRef`, `cases.trainingWithdrawnAt`; `calibration_labels.source` & `calibration_labels.quality`.
 
 ### Phase 51d: Continuous training with gates
 - Mongo `training_runs`. MLflow runs. Redis `lock:gpu:training`.

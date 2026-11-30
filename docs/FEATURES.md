@@ -65,7 +65,7 @@ Status: `planned`, `in progress`, `done`, `BLOCKED` (missing data, licensed data
 | 50 | Accessibility, responsive QA and resilient states | Keyboard use, 360 px layouts, consistent four states, offline banner. | done |
 | 51 | Realtime resilience and chaos tests | Proven recovery from component failures. | done |
 | 51b | ML monitoring and drift detection | Per-version prediction metrics, PSI and KS drift alerts, reviewer precision, retraining trigger. | done |
-| 51c | Learning data policy and dataset builder | Per-case training permission, versioned datasets from human-checked labels only. | planned |
+| 51c | Learning data policy and dataset builder | Per-case training permission, versioned datasets from human-checked labels only. | done |
 | 51d | Continuous training with gates | Weekly fusion and calibration retraining, conditional Re-ID fine-tuning, gate reports, pending artifacts. | planned |
 | 51e | Shadow mode and promotion | Candidate model runs next to the active one; reports, gates, approval, rollback. | planned |
 | 52 | Background jobs and cron | db-flush, audit verify, expiry, reconcile, stats integrity, recalibration export, jobs panel. | planned |

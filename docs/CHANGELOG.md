@@ -4,6 +4,10 @@ One entry per phase, newest first. Format: Added, Changed, Removed, Docs updated
 
 ## Unreleased
 
+### Phase 51c: Learning data policy and dataset builder (2026-11-30)
+- Added: 4-layer `LearningModule` & `LearningQueueModule` (`TrainingDataset` schema + `20261130-0200-create-learning-indexes` migration, `Case.trainingConsentRef`/`trainingWithdrawnAt`, `CalibrationLabel.quality`, `GoldLabelPolicy`, `TrainingPermissionService` with withdrawal purge, `DatasetBuilderService` with case-disjoint splits & SHA-256 manifest, `DatasetBuildProcessor`, `LearningController` `GET /admin/learning/summary`, `POST /admin/learning/datasets`, `PATCH /cases/:id/allow-training`), frontend `/admin/learning` (`LabelCounts`, `TrainingPermissionToggle`, `DatasetTable`), and `backend/test/unit/learning-privacy.spec.ts`.
+- Docs updated: `COMPLIANCE.md`, `DATA_MODEL.md`, `DECISIONS.md`, `API.md`, `CODEMAP.md`, `FEATURES.md`, `TESTING.md`, `PROGRESS.md`, `CHANGELOG.md`.
+
 ### Phase 51b: ML monitoring and drift detection (2026-11-30)
 - Added: ML `monitoring/{metrics,baseline,drift,reviewer_metrics,retraining_policy}.py` (`PredictionMetricsRecorder` + `EmitStage` instrumentation, `BaselineStore`, `PsiKsDriftDetector`, `compute_reviewer_metrics` with bias note, `RetrainingTriggerPolicy`), `ModelMetricDaily` schema + `20261130-0100-create-model-metrics-daily` migration, `ModelMetricsJob`, `ModelMonitoringService` & `GET /admin/models/metrics`, `/admin/models` Monitoring tab with dynamically loaded Recharts (`DriftChart`, `PrecisionChart`, `VolumeChart`), `test_monitoring_drift.py`, and `model-monitoring.spec.ts`.
 - Docs updated: `ARCHITECTURE.md`, `DATA_MODEL.md`, `EVENTS.md`, `RUNBOOK.md`, `CODEMAP.md`, `FEATURES.md`, `TESTING.md`, `PROGRESS.md`, `CHANGELOG.md`.

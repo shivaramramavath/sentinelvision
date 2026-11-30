@@ -117,3 +117,7 @@
 - MapLibre (`LazyCameraMap`, `LazyJourneyMap`, `TopologyEditor`) and WebRTC (`LazyLivePreview`) are loaded via `next/dynamic(..., { ssr: false })` with matching-size skeleton fallbacks.
 - Tables exceeding 50 rows (`CandidateTable`, `CameraTable`, `DataTable`) virtualise via `VirtualList` (`@tanstack/react-virtual`, `44px` fixed rows).
 - Reversible alert read mutations use `useOptimisticAction` with snapshot rollback and `toast.error` on failure; `qk` centralises TanStack Query keys (`staleTime: 15_000` for alerts).
+
+## Phase 51c: Gold-only training datasets & case-disjoint splits
+- `GoldLabelPolicy` restricts weight-training datasets to `human_confirmed`, `human_rejected`, and `spot_check` labels; `auto_verified` labels without human review are excluded.
+- `DatasetBuilderService` reads strictly from stored `evidence` of `cases` with `allowTraining: true` (default `false`), assigns case-disjoint `train`/`val`/`test` splits, and sets `expiresAt`; withdrawing consent soft-deletes referencing datasets.

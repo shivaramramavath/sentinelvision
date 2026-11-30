@@ -78,7 +78,7 @@ Tick a phase only when code, tests, docs and commits are done. Add the final com
 - [x] Phase 50: Accessibility, responsive QA and resilient states
 - [x] Phase 51: Realtime resilience and chaos tests
 - [x] Phase 51b: ML monitoring and drift detection
-- [ ] Phase 51c: Learning data policy and dataset builder
+- [x] Phase 51c: Learning data policy and dataset builder
 - [ ] Phase 51d: Continuous training with gates
 - [ ] Phase 51e: Shadow mode and promotion
 

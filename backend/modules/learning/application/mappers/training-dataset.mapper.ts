@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { BaseMapper } from '../../../../libs/core/application/contracts/base.mapper.js';
 import { TrainingDatasetEntity } from '../../domain/entities/training-dataset.entity.js';
 import type { TrainingDatasetDto } from '../../domain/interfaces/learning-policies.interface.js';
-import type { TrainingDatasetDocument } from '../infrastructure/schemas/training-dataset.schema.js';
+import type { TrainingDatasetDocument } from '../../infrastructure/schemas/training-dataset.schema.js';
 
 @Injectable()
 export class TrainingDatasetMapper extends BaseMapper<

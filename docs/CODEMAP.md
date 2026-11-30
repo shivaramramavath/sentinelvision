@@ -674,7 +674,7 @@ backend/modules/models/{jobs/model-metrics.job.ts,application/services/model-mon
 frontend/src/features/admin/components/{drift-chart,precision-chart,volume-chart,model-monitoring-tab}.tsx  frontend/src/app/(dashboard)/admin/models/page.tsx
 ```
 
-### Phase 51c: Learning data policy and dataset builder
+### Phase 51c: Learning data policy and dataset builder (built)
 ```text
 backend/modules/learning/
   domain/          entities/{training-dataset.entity.ts}  value-objects/  events/  interfaces/{training-dataset-repository.interface.ts}  enums/

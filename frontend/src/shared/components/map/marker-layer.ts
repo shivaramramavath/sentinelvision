@@ -14,6 +14,7 @@ export class MarkerLayer extends BaseMapLayer {
   private onSelectCamera?: (camera: MapCamera) => void;
   private boundClusterClick?: (e: MapMouseEvent) => void;
   private boundPointClick?: (e: MapMouseEvent) => void;
+  private pendingRaf: number | null = null;
 
   constructor(onSelectCamera?: (camera: MapCamera) => void) {
     super();
@@ -22,9 +23,18 @@ export class MarkerLayer extends BaseMapLayer {
 
   setData(cameras: MapCamera[]): void {
     this.cameras = cameras;
-    if (this.map) {
+    if (!this.map) return;
+    if (typeof window === 'undefined' || typeof window.requestAnimationFrame !== 'function') {
       this.syncSource(this.map);
+      return;
     }
+    if (this.pendingRaf !== null) return;
+    this.pendingRaf = window.requestAnimationFrame(() => {
+      this.pendingRaf = null;
+      if (this.map) {
+        this.syncSource(this.map);
+      }
+    });
   }
 
   setOnSelect(cb: (camera: MapCamera) => void): void {
@@ -172,6 +182,10 @@ export class MarkerLayer extends BaseMapLayer {
   }
 
   dispose(): void {
+    if (this.pendingRaf !== null && typeof window !== 'undefined') {
+      window.cancelAnimationFrame(this.pendingRaf);
+      this.pendingRaf = null;
+    }
     if (!this.map) return;
     if (this.boundClusterClick) {
       this.map.off('click', CLUSTER_LAYER_ID, this.boundClusterClick);

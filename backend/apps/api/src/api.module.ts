@@ -31,6 +31,7 @@ import { RolesGuard } from '../../../modules/rbac/presentation/guards/roles.guar
 import { RbacModule } from '../../../modules/rbac/rbac.module.js';
 import { RealtimeModule } from '../../../modules/realtime/realtime.module.js';
 import { ReferencesModule } from '../../../modules/references/references.module.js';
+import { ReportsModule } from '../../../modules/reports/reports.module.js';
 import { ReviewsModule } from '../../../modules/reviews/reviews.module.js';
 import { SearchModule } from '../../../modules/search/search.module.js';
 import { SightingsModule } from '../../../modules/sightings/sightings.module.js';
@@ -89,6 +90,7 @@ import { LoggingModule } from '../../../libs/observability/logging/logging.modul
     ModelsModule,
     RealtimeModule,
     ReferencesModule,
+    ReportsModule,
     ReviewsModule,
     SearchModule,
     SightingsModule,

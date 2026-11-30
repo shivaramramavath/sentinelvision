@@ -23,6 +23,7 @@ import { LearningQueueModule } from '../../../modules/learning/learning-queue.mo
 import { ModelsQueueModule } from '../../../modules/models/models-queue.module.js';
 import { MailModule } from '../../../modules/mail/mail.module.js';
 import { ReferencesQueueModule } from '../../../modules/references/references-queue.module.js';
+import { ReportsQueueModule } from '../../../modules/reports/reports-queue.module.js';
 import { SightingsQueueModule } from '../../../modules/sightings/sightings-queue.module.js';
 import { StreamQueueModule } from '../../../modules/stream/infrastructure/messaging/stream-queue.module.js';
 import { WatchlistQueueModule } from '../../../modules/watchlist/watchlist-queue.module.js';
@@ -53,6 +54,7 @@ import { WatchlistQueueModule } from '../../../modules/watchlist/watchlist-queue
     LearningQueueModule,
     ModelsQueueModule,
     ReferencesQueueModule,
+    ReportsQueueModule,
     SightingsQueueModule,
     WatchlistQueueModule,
   ],

@@ -1,0 +1,2 @@
+export const REPORT_REPOSITORY = Symbol('REPORT_REPOSITORY');
+export const REPORT_BUILDER = Symbol('REPORT_BUILDER');

@@ -125,3 +125,7 @@
 ## Phase 51d: Gated continuous training with replay & GPU lease
 - `TrainingScheduler` skips runs with explicit reasons when gold labels/cases/intervals are unmet; `FusionRetrainer` and `ReidFineTuner` mix original training replay data (`replay_ratio`).
 - `GpuLease` (`lock:gpu:training`) yields whenever live inference p95 exceeds `300 ms`; `GateRunner` blocks registration on frozen-test regression, unimproved holdout, ECE breach, or per-camera regression, and `register_pending_artifact` never auto-activates weights.
+
+## Phase 58: Face & Re-ID Evaluation Protocol (`BLOCKED` Pending Datasets & Weights)
+- `eval/{face,reid,campus}.py` implement `BaseEvaluator` (`FaceEvaluator`, `ReidEvaluator`, `CampusEvaluator`) producing deterministic `EvalResult` JSON and `TESTING.md` Markdown rows with model name, weights SHA-256, hardware, date, and exact command.
+- Public-vs-campus domain gap and alternative Re-ID backbone selection (`BoT`/`TransReID`/`CLIP-ReID` per `docs/decisions/ml-feasibility.md`) remain `BLOCKED` until Phase 10 campus splits, LFW/Market-1501/MSMT17 datasets, and pinned ArcFace/OSNet weights are present.

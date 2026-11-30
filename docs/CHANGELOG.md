@@ -4,6 +4,10 @@ One entry per phase, newest first. Format: Added, Changed, Removed, Docs updated
 
 ## Unreleased
 
+### Phase 58: Face and Re-ID model evaluation (2026-11-30)
+- Added: `eval/common/{types,metrics,loaders}.py` (`EvalResult`, `BaseEvaluator`, `LfwPairsLoader`, `IjbcLoader`, `ReidSplitLoader`, `CampusSplitLoader`, `compute_verification_accuracy`, `compute_roc_auc_tar_far`, `compute_cmc_map`, `compute_pair_similarity_summary`), `eval/face.py` (`FaceEvaluator`), `eval/reid.py` (`ReidEvaluator`), `eval/campus.py` (`CampusEvaluator`), and `ml-service/tests/unit/test_phase58_eval.py`.
+- Docs updated: `TESTING.md`, `DECISIONS.md`, `PROGRESS.md`, `CHANGELOG.md`.
+
 ### Phase 57: Staging deployment and CD (2026-11-30)
 - Added: Multi-stage non-root production Dockerfiles (`Dockerfile.web`, `Dockerfile.api`, `Dockerfile.ml`, `Dockerfile.ml.cuda`), `infra/caddy/Caddyfile`, `infra/coturn/turnserver.conf`, `infra/docker-compose.staging.yml`, `.env.staging.example`, `CoturnIceServerProvider` (`GET /api/v1/stream/ice-servers`) & `ice-servers.service.spec.ts`, frontend WHIP/WHEP ICE server fetch + `"Using relay (TURN)"` chip in `StreamStatus` + build version/SHA footer in `/admin/system`, `scripts/release.sh`, `scripts/smoke.sh`, `scripts/rollback.sh`, and `.github/workflows/deploy-staging.yml`.
 - Docs updated: `RUNBOOK.md`, `ENVIRONMENT.md`, `ARCHITECTURE.md`, `SECURITY.md`, `PROGRESS.md`, `CHANGELOG.md`, `TESTING.md`.

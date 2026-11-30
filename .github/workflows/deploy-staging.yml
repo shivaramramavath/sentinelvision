@@ -1,0 +1,96 @@
+name: Deploy Staging
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  REGISTRY: ghcr.io/${{ github.repository_owner }}
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    outputs:
+      image_tag: ${{ steps.meta.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set image tag
+        id: meta
+        run: echo "tag=${{ github.sha }}" >> "$GITHUB_OUTPUT"
+
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push web
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile.web
+          push: true
+          tags: ${{ env.REGISTRY }}/sentinel-web:${{ steps.meta.outputs.tag }}
+          build-args: |
+            NEXT_PUBLIC_API_ORIGIN=${{ secrets.STAGING_BASE_URL }}
+            NEXT_PUBLIC_APP_VERSION=${{ github.ref_name }}
+            NEXT_PUBLIC_COMMIT_SHA=${{ github.sha }}
+
+      - name: Build and push api
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile.api
+          push: true
+          tags: ${{ env.REGISTRY }}/sentinel-api:${{ steps.meta.outputs.tag }}
+
+      - name: Build and push ml
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile.ml
+          push: true
+          tags: ${{ env.REGISTRY }}/sentinel-ml:${{ steps.meta.outputs.tag }}
+
+  deploy-and-smoke:
+    needs: build-and-push
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Deploy release to staging
+        env:
+          SSH_KEY: ${{ secrets.STAGING_SSH_KEY }}
+          STAGING_HOST: ${{ secrets.STAGING_HOST }}
+          STAGING_USER: ${{ secrets.STAGING_USER }}
+          IMAGE_TAG: ${{ needs.build-and-push.outputs.image_tag }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H "$STAGING_HOST" >> ~/.ssh/known_hosts
+          ssh "$STAGING_USER@$STAGING_HOST" "cd /opt/sentinelvision && git fetch origin main && git checkout ${{ github.sha }} && IMAGE_TAG=${IMAGE_TAG} REGISTRY=${{ env.REGISTRY }} bash scripts/release.sh"
+
+      - name: Run smoke tests (auto-rollback on failure)
+        env:
+          BASE_URL: ${{ secrets.STAGING_BASE_URL }}
+          SMOKE_EMAIL: ${{ secrets.STAGING_SMOKE_EMAIL }}
+          SMOKE_PASSWORD: ${{ secrets.STAGING_SMOKE_PASSWORD }}
+          SSH_KEY: ${{ secrets.STAGING_SSH_KEY }}
+          STAGING_HOST: ${{ secrets.STAGING_HOST }}
+          STAGING_USER: ${{ secrets.STAGING_USER }}
+        run: |
+          if ! bash scripts/smoke.sh; then
+            echo "Smoke tests failed; triggering rollback"
+            ssh "$STAGING_USER@$STAGING_HOST" "cd /opt/sentinelvision && REGISTRY=${{ env.REGISTRY }} bash scripts/rollback.sh"
+            exit 1
+          fi

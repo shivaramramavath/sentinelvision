@@ -4,6 +4,7 @@ import { BottomTabs } from '@/shared/components/layout/bottom-tabs';
 import { CommandPalette } from '@/shared/components/layout/command-palette';
 import { Sidebar } from '@/shared/components/layout/sidebar';
 import { Topbar } from '@/shared/components/layout/topbar';
+import { SkipLink } from '@/shared/components/skip-link';
 
 export default function DashboardLayout({
   children,
@@ -18,12 +19,7 @@ export default function DashboardLayout({
 }) {
   return (
     <div className="flex min-h-screen bg-background text-foreground">
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:border focus:border-border focus:bg-background focus:px-3 focus:py-2 focus:text-sm"
-      >
-        Skip to content
-      </a>
+      <SkipLink />
       <Sidebar />
       <div className="flex min-w-0 flex-1 flex-col">
         <Topbar />

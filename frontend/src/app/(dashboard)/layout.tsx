@@ -23,7 +23,10 @@ export default function DashboardLayout({
       <Sidebar />
       <div className="flex min-w-0 flex-1 flex-col">
         <Topbar />
-        <main id="main-content" className="mx-auto w-full max-w-[1280px] flex-1 p-6 pb-20 md:pb-6">
+        <main
+          id="main-content"
+          className="mx-auto w-full max-w-[1280px] flex-1 overflow-x-hidden p-4 pb-20 sm:p-6 md:pb-6"
+        >
           <RoleGuard>
             <div className="space-y-6">
               {map}

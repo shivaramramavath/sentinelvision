@@ -101,68 +101,98 @@ export function CameraTable({ cameras }: CameraTableProps) {
   }
 
   return (
-    <div className="rounded-lg border border-border">
-      <Table>
-        <TableHeader>
-          <TableRow>
-            <TableHead>Name</TableHead>
-            <TableHead>Type</TableHead>
-            <TableHead>Status</TableHead>
-            <TableHead>Consent</TableHead>
-            <TableHead>Last seen</TableHead>
-            <TableHead>Offset</TableHead>
-            <Can permission="cameras:manage">
-              <TableHead className="w-16 text-right">Actions</TableHead>
-            </Can>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {cameras.map((cam) => (
-            <TableRow key={cam.id}>
-              <TableCell className="font-medium">
-                <PrefetchLink href={`/cameras/${cam.id}`} className="hover:underline">
-                  {cam.name}
-                </PrefetchLink>
-              </TableCell>
-              <TableCell>
-                <Badge variant={cam.type === 'cctv' ? 'secondary' : 'outline'}>
-                  {cam.type === 'cctv' ? 'CCTV' : 'Mobile'}
-                </Badge>
-              </TableCell>
-              <TableCell>
-                <StatusDot
-                  cameraId={cam.id}
-                  initialStatus={cam.status}
-                  lastHeartbeatAt={cam.lastHeartbeatAt}
-                />
-              </TableCell>
-              <TableCell>
-                <ConsentBadge state={cam.consent ?? 'missing'} />
-              </TableCell>
-              <TableCell className="text-xs text-muted-foreground tabular-nums">
-                {cam.lastHeartbeatAt ? new Date(cam.lastHeartbeatAt).toLocaleString() : 'Never'}
-              </TableCell>
-              <TableCell className="text-xs text-muted-foreground tabular-nums">
-                {cam.clockOffsetMs !== undefined ? `${cam.clockOffsetMs} ms` : '—'}
-              </TableCell>
+    <>
+      <div className="space-y-3 md:hidden">
+        {cameras.map((cam) => (
+          <div
+            key={cam.id}
+            className="flex flex-col gap-2 rounded-lg border border-border bg-card p-4"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <PrefetchLink
+                href={`/cameras/${cam.id}`}
+                className="inline-flex min-h-[44px] items-center font-medium hover:underline"
+              >
+                {cam.name}
+              </PrefetchLink>
+              <Badge variant={cam.type === 'cctv' ? 'secondary' : 'outline'}>
+                {cam.type === 'cctv' ? 'CCTV' : 'Mobile'}
+              </Badge>
+            </div>
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
+              <StatusDot
+                cameraId={cam.id}
+                initialStatus={cam.status}
+                lastHeartbeatAt={cam.lastHeartbeatAt}
+              />
+              <ConsentBadge state={cam.consent ?? 'missing'} />
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="hidden rounded-lg border border-border md:block">
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Name</TableHead>
+              <TableHead>Type</TableHead>
+              <TableHead>Status</TableHead>
+              <TableHead>Consent</TableHead>
+              <TableHead>Last seen</TableHead>
+              <TableHead>Offset</TableHead>
               <Can permission="cameras:manage">
-                <TableCell className="text-right">
-                  <Button
-                    type="button"
-                    size="icon"
-                    variant="ghost"
-                    aria-label={`Delete ${cam.name}`}
-                    disabled={deleteCamera.isPending}
-                    onClick={() => deleteCamera.mutate(cam.id)}
-                  >
-                    <Trash2 className="h-4 w-4 text-destructive" />
-                  </Button>
-                </TableCell>
+                <TableHead className="w-16 text-right">Actions</TableHead>
               </Can>
             </TableRow>
-          ))}
-        </TableBody>
-      </Table>
-    </div>
+          </TableHeader>
+          <TableBody>
+            {cameras.map((cam) => (
+              <TableRow key={cam.id}>
+                <TableCell className="font-medium">
+                  <PrefetchLink href={`/cameras/${cam.id}`} className="hover:underline">
+                    {cam.name}
+                  </PrefetchLink>
+                </TableCell>
+                <TableCell>
+                  <Badge variant={cam.type === 'cctv' ? 'secondary' : 'outline'}>
+                    {cam.type === 'cctv' ? 'CCTV' : 'Mobile'}
+                  </Badge>
+                </TableCell>
+                <TableCell>
+                  <StatusDot
+                    cameraId={cam.id}
+                    initialStatus={cam.status}
+                    lastHeartbeatAt={cam.lastHeartbeatAt}
+                  />
+                </TableCell>
+                <TableCell>
+                  <ConsentBadge state={cam.consent ?? 'missing'} />
+                </TableCell>
+                <TableCell className="text-xs text-muted-foreground tabular-nums">
+                  {cam.lastHeartbeatAt ? new Date(cam.lastHeartbeatAt).toLocaleString() : 'Never'}
+                </TableCell>
+                <TableCell className="text-xs text-muted-foreground tabular-nums">
+                  {cam.clockOffsetMs !== undefined ? `${cam.clockOffsetMs} ms` : '—'}
+                </TableCell>
+                <Can permission="cameras:manage">
+                  <TableCell className="text-right">
+                    <Button
+                      type="button"
+                      size="icon"
+                      variant="ghost"
+                      aria-label={`Delete ${cam.name}`}
+                      disabled={deleteCamera.isPending}
+                      onClick={() => deleteCamera.mutate(cam.id)}
+                    >
+                      <Trash2 className="h-4 w-4 text-destructive" />
+                    </Button>
+                  </TableCell>
+                </Can>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </div>
+    </>
   );
 }

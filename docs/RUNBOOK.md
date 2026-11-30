@@ -71,3 +71,13 @@ API `GET /api/v1/health` (liveness) and `GET /api/v1/health/ready` (Mongo, Redis
 - **Stage metrics**: `pipeline_stage_duration_seconds{stage}` is exposed on `/metrics` and recorded by `PipelineRunner`.
 - **Degrade rules**: When consumer lag exceeds `500` or capture-to-alert p95 approaches `5 s`, reduce sampler active fps to `2 fps` and rely on `TrackStateStore` LRU/TTL eviction (`max_tracks=1000`, `max_unseen_ms=120000`).
 - **Backend rollback**: Switch `EMBEDDER_BACKEND=torch` (with `FP16=true` on CUDA or `false` on CPU) and restart `ml-service` to revert from `onnx` or `trt` immediately without changing model weights.
+
+## Chaos & Component Recovery Playbook (Phase 51)
+| Failure Scenario | Expected Impact | Recovery Action | Target Recovery |
+|---|---|---|---|
+| ML worker crash (`kill-ml-worker`) | `Pipeline degraded` chip shown (admin); sampler drops stale frames | Container restarts automatically; Kafka offset replays uncommitted frames | `<= 30 s` |
+| Kafka broker pause (`pause-kafka`) | Outbox buffers domain events in MongoDB | Unpause/restart Kafka; outbox relay drains buffered events | `<= 20 s` |
+| Redis restart (`restart-redis`) | Cache falls back to MongoDB; BullMQ reconnects | Automatic client reconnect (`enableReadyCheck: true`) | `<= 15 s` |
+| MediaMTX stop (`stop-mediamtx`) | Live preview flips offline/reconnecting | Restart MediaMTX; WHIP/WHEP peers reconnect | `<= 20 s` |
+| WebSocket drop (`drop-sockets`) | `Live updates paused` banner; jittered reconnect refetch | Clients reconnect with `1s–15s` jittered backoff | `<= 15 s` |
+| MongoDB latency (`delay-mongo`) | Slow-request warn logs `> 300 ms`; pool bounds waiters | Latency clears; `maxPoolSize=50` drains backlog | `<= 15 s` |

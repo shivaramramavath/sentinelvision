@@ -52,7 +52,10 @@ class SocketClientManager {
         disconnectedSince: null,
       });
       if (wasReconnect) {
-        this.reconnectListeners.forEach((fn) => fn());
+        const jitterMs = Math.floor(Math.random() * 1500);
+        window.setTimeout(() => {
+          this.reconnectListeners.forEach((fn) => fn());
+        }, jitterMs);
       }
     });
 

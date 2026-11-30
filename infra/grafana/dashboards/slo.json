@@ -1,0 +1,51 @@
+{
+  "title": "SentinelVision SLOs",
+  "uid": "sentinelvision-slo",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "30s",
+  "panels": [
+    {
+      "id": 1,
+      "title": "API p95 Latency (Budget < 300ms)",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket[5m])) by (le, route))"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "HTTP 5xx Error Rate (Budget < 0.1%)",
+      "type": "stat",
+      "targets": [
+        {
+          "expr": "sum(rate(http_request_duration_seconds_count{status=~\"5..\"}[5m])) / clamp_min(sum(rate(http_request_duration_seconds_count[5m])), 1)"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Kafka Consumer Lag (Budget <= 500)",
+      "type": "timeseries",
+      "targets": [{ "expr": "kafka_consumer_lag" }]
+    },
+    {
+      "id": 4,
+      "title": "BullMQ Queue Depth (Budget <= 100)",
+      "type": "timeseries",
+      "targets": [{ "expr": "queue_depth" }]
+    },
+    {
+      "id": 5,
+      "title": "Pipeline Stage p95 Duration",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(pipeline_stage_duration_seconds_bucket[5m])) by (le, stage))"
+        }
+      ]
+    }
+  ]
+}

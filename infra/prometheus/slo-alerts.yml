@@ -1,0 +1,42 @@
+groups:
+  - name: sentinelvision-slo
+    rules:
+      - alert: ApiP95BudgetBreach
+        expr: histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket[5m])) by (le, route)) > 0.3
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: API p95 latency SLO breached (> 300 ms)
+
+      - alert: HttpErrorBudgetBurn
+        expr: sum(rate(http_request_duration_seconds_count{status=~"5.."}[5m])) / clamp_min(sum(rate(http_request_duration_seconds_count[5m])), 1) > 0.001
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: API error rate exceeded 0.1% SLO budget
+
+      - alert: EndToEndAlertLatencyHigh
+        expr: histogram_quantile(0.95, sum(rate(pipeline_stage_duration_seconds_bucket[5m])) by (le)) > 5
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: End-to-end alert latency p95 exceeded 5 s budget
+
+      - alert: KafkaConsumerLagSlo
+        expr: kafka_consumer_lag > 500
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: Kafka consumer lag exceeded 500 messages
+
+      - alert: BullQueueBacklogSlo
+        expr: queue_depth > 100
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: BullMQ waiting queue depth exceeded 100

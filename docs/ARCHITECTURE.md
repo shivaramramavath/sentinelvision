@@ -74,3 +74,7 @@ Repository, Adapter, Factory, Strategy, Observer/events, Command, State, Chain o
 
 ## 9. Deployment
 Dev: Docker Compose (api, worker, ml, sampler, Redis, Kafka, MediaMTX, MLflow, Prometheus, Grafana). Staging and production: multi-stage images (`api.Dockerfile`, `worker.Dockerfile`, ML CPU and CUDA), Caddy TLS, coturn, migrations as a release step, smoke-tested CD with rollback.
+
+## 10. SLO Observability & Chaos Harness (Phase 51)
+- SLO monitoring: `infra/grafana/dashboards/slo.json` and `infra/prometheus/slo-alerts.yml` track API p95 (`< 300 ms`), 5xx burn (`< 0.1%`), end-to-end alert latency (`<= 5 s`), Kafka consumer lag (`<= 500`), and BullMQ depth (`<= 100`).
+- Chaos verification: `tests/chaos/scenarios.ts` (`BaseChaosScenario` Command hierarchy) and `tests/chaos/runner.ts` exercise ML, Kafka, Redis, MediaMTX, Socket, and MongoDB fault recovery; `SocketClientManager` applies 0–1500 ms jitter before triggering reconnect invalidations.

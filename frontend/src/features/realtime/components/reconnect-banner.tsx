@@ -55,7 +55,7 @@ export function ReconnectBanner() {
       className="fixed bottom-4 right-4 z-50 flex items-center gap-3 rounded-lg border border-amber-500/40 bg-amber-500/10 px-4 py-2.5 text-sm text-amber-900 shadow-lg backdrop-blur dark:text-amber-100"
     >
       <WifiOff className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
-      <span>Realtime connection lost. Trying to reconnect…</span>
+      <span>Live updates paused. Trying to reconnect…</span>
       <Button
         type="button"
         size="sm"

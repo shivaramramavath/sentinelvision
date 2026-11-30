@@ -4,6 +4,10 @@ One entry per phase, newest first. Format: Added, Changed, Removed, Docs updated
 
 ## Unreleased
 
+### Phase 51: Realtime resilience and chaos tests (2026-11-30)
+- Added: `tests/chaos/{scenarios,runner,backpressure,reconnect-storm,soak}.ts` (`BaseChaosScenario` + 6 fault scenarios), jittered reconnect refetch in `SocketClientManager`, `"Live updates paused"` banner & admin `PipelineDegradedChip`, `infra/grafana/dashboards/slo.json`, `infra/prometheus/slo-alerts.yml`, and `backend/test/unit/chaos-resilience.spec.ts`.
+- Docs updated: `RUNBOOK.md`, `PERFORMANCE.md`, `TESTING.md`, `ARCHITECTURE.md`, `FEATURES.md`, `PROGRESS.md`, `CHANGELOG.md`.
+
 ### Phase 50: Accessibility, responsive QA and resilient states (2026-11-30)
 - Added: `SkipLink`, `LiveRegion` (`announcePolite`), `OfflineBanner` (auto-hide on reconnect), `ViewStateRenderer` (`loading`/`empty`/`error`/`ready` + exponential-backoff retry), `ErrorBoundary` + `SegmentError` safe reference ID + `frontend/src/app/forbidden.tsx`, responsive `< md` card layout in `CameraTable` + 44 px touch targets, `frontend/src/messages/en.ts` & `frontend/src/lib/i18n.ts` (`t`, `translateErrorCode`), `@axe-core/playwright` suite (`frontend/tests/e2e/a11y-responsive.spec.ts`), and `frontend/tests/unit/a11y-resilience.test.tsx`.
 - Docs updated: `CODEMAP.md`, `TESTING.md`, `FEATURES.md`, `PROGRESS.md`, `CHANGELOG.md`.

@@ -91,3 +91,7 @@ Executed via `mongosh` against local MongoDB (`sentinel_vision_perf_audit`, 5,00
 - **Optimistic updates & prefetch**: `useOptimisticAction` (`OptimisticMutation`) + `qk` query-key factory (`staleTime: 15_000` on alerts) + `usePrefetchOnIntent` / `PrefetchLink`.
 - **Images & fonts**: `toCloudinaryThumbUrl` (`f_auto,q_auto,w_<width>,c_fill`), `OptimizedImage` (`loading="lazy"`, 150ms fade-in, reserved aspect space), and `Geist` / `Geist_Mono` (`display: 'swap'`, `preload: true`).
 - **Lighthouse CI (`lighthouserc.json`)**: Mobile profile (`390x844`) budgets `LCP <= 2500 ms`, `TBT <= 200 ms`, `CLS <= 0.1`, `categories:performance >= 0.85`, `script <= 200 KB`; local Lighthouse CLI run `BLOCKED` (not run against a live production server in this session).
+
+## 9. Phase 51 Chaos, Backpressure, Reconnect Storm & Soak
+- **SLO Dashboard & Alerts**: Added `infra/grafana/dashboards/slo.json` and `infra/prometheus/slo-alerts.yml` (`ApiP95BudgetBreach`, `HttpErrorBudgetBurn`, `EndToEndAlertLatencyHigh`, `KafkaConsumerLagSlo`, `BullQueueBacklogSlo`).
+- **Live Docker chaos injection & 2-hour soak run**: `BLOCKED` (no live Compose stack running in this environment); `tests/chaos/{scenarios,runner,backpressure,reconnect-storm,soak}.ts` verified via `chaos-resilience.spec.ts` (4/4).

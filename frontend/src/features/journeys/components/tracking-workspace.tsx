@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useJourney } from '../hooks/use-journey';
-import { JourneyMap } from './journey-map';
+import { LazyJourneyMap as JourneyMap } from '@/shared/components/map/lazy-map';
 import { JourneyTimeline } from './journey-timeline';
 import { PlaybackControls } from './playback-controls';
 import { RouteSwitcher } from './route-switcher';

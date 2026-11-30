@@ -1,10 +1,12 @@
 'use client';
 
+import dynamic from 'next/dynamic';
 import { Plus, Search } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useCallback, useMemo, useState } from 'react';
 import { Can } from '@/features/auth/components/can';
-import { CameraMap } from '@/shared/components/map/camera-map';
+import { LazyCameraMap as CameraMap } from '@/shared/components/map/lazy-map';
+import { Skeleton } from '@/shared/components/ui/skeleton';
 import { Button } from '@/shared/components/ui/button';
 import { Input } from '@/shared/components/ui/input';
 import {
@@ -20,7 +22,11 @@ import type { CameraStatus, CameraType, MapCamera } from '../types/camera.types'
 import { CameraFormSheet } from './camera-form-sheet';
 import { CameraTable } from './camera-table';
 import { DevicesTab } from './devices-tab';
-import { TopologyEditor } from './topology-editor';
+
+const TopologyEditor = dynamic(() => import('./topology-editor').then((m) => m.TopologyEditor), {
+  ssr: false,
+  loading: () => <Skeleton className="h-[400px] w-full rounded-lg" />,
+});
 
 export function CamerasWorkspace() {
   const router = useRouter();

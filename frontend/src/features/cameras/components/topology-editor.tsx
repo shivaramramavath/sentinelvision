@@ -3,7 +3,7 @@
 import { ArrowRight, Plus, Trash2 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { Can } from '@/features/auth/components/can';
-import { CameraMap } from '@/shared/components/map/camera-map';
+import { LazyCameraMap as CameraMap } from '@/shared/components/map/lazy-map';
 import { TopologyLayer } from '@/shared/components/map/topology-layer';
 import { Button } from '@/shared/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/components/ui/card';

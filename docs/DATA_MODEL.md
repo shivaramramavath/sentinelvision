@@ -216,8 +216,8 @@ All vectors of a case are deleted when the case closes.
 ### Phase 51: Realtime resilience and chaos tests
 - None.
 
-### Phase 51b: ML monitoring and drift detection
-- Mongo `model_metrics_daily`. Redis rolling windows.
+### Phase 51b: ML monitoring and drift detection (built)
+- Mongo `model_metrics_daily` (`{ date: 1, modelVersion: 1, cameraId: 1 }` unique via `20261130-0100-create-model-metrics-daily`) and `retraining_tasks` (`{ status: 1, createdAt: -1 }`). Redis `ml:baseline:{cameraId}:{modality}` & `ml:window:{cameraId}:{modality}`.
 
 ### Phase 51c: Learning data policy and dataset builder
 - Mongo `training_datasets`; `cases.allowTraining`, `calibration_labels.source`.

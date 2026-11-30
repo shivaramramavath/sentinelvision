@@ -37,6 +37,9 @@ email, enroll-reference, evidence-store, audit-write (concurrency 1), feedback, 
 ## Redis pub/sub
 `hardneg:invalidate`, `models:changed`, `thresholds:changed`.
 
+## Internal Domain Events (Phase 51b)
+`model.retraining.requested`, `verification.override.high`.
+
 ## Cron jobs (extend `BaseScheduledJob`, Redis lock per job, run in the worker)
 | Schedule | Job |
 |---|---|

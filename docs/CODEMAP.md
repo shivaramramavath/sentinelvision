@@ -667,11 +667,11 @@ frontend/src/shared/components/{view-state,error-boundary,offline-banner,skip-li
 tests/chaos/{scenarios,runner}.ts  infra/grafana/dashboards/slo.json  infra/prometheus/slo-alerts.yml
 ```
 
-### Phase 51b: ML monitoring and drift detection
+### Phase 51b: ML monitoring and drift detection (built)
 ```text
-ml-service/src/inference/monitoring/{metrics,drift,baseline}.py
-backend/modules/models/jobs/model-metrics.job.ts
-frontend/src/features/admin/components/{drift-chart,precision-chart,volume-chart}.tsx
+ml-service/src/inference/monitoring/{metrics,drift,baseline,reviewer_metrics,retraining_policy}.py
+backend/modules/models/{jobs/model-metrics.job.ts,application/services/model-monitoring.service.ts,infrastructure/schemas/model-metric-daily.schema.ts}
+frontend/src/features/admin/components/{drift-chart,precision-chart,volume-chart,model-monitoring-tab}.tsx  frontend/src/app/(dashboard)/admin/models/page.tsx
 ```
 
 ### Phase 51c: Learning data policy and dataset builder

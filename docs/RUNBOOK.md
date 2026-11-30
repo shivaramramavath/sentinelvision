@@ -81,3 +81,8 @@ API `GET /api/v1/health` (liveness) and `GET /api/v1/health/ready` (Mongo, Redis
 | MediaMTX stop (`stop-mediamtx`) | Live preview flips offline/reconnecting | Restart MediaMTX; WHIP/WHEP peers reconnect | `<= 20 s` |
 | WebSocket drop (`drop-sockets`) | `Live updates paused` banner; jittered reconnect refetch | Clients reconnect with `1s–15s` jittered backoff | `<= 15 s` |
 | MongoDB latency (`delay-mongo`) | Slow-request warn logs `> 300 ms`; pool bounds waiters | Latency clears; `maxPoolSize=50` drains backlog | `<= 15 s` |
+
+## ML Drift & Override Pause Response (Phase 51b)
+- **Drift alerts**: Review `GET /admin/models/metrics` or `/admin/models` Monitoring tab; inspect PSI (`> 0.2`) and KS per camera.
+- **Pending recalibration tasks**: `RetrainingTriggerPolicy` creates `pending_admin_approval` tasks only; never retrains automatically.
+- **Override rate pause**: When auto-verified override rate exceeds `5%` (`N >= 20`), `verification.override.high` feeds auto-pause (`Phase 42c`).

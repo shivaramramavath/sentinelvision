@@ -4,6 +4,10 @@ One entry per phase, newest first. Format: Added, Changed, Removed, Docs updated
 
 ## Unreleased
 
+### Phase 51b: ML monitoring and drift detection (2026-11-30)
+- Added: ML `monitoring/{metrics,baseline,drift,reviewer_metrics,retraining_policy}.py` (`PredictionMetricsRecorder` + `EmitStage` instrumentation, `BaselineStore`, `PsiKsDriftDetector`, `compute_reviewer_metrics` with bias note, `RetrainingTriggerPolicy`), `ModelMetricDaily` schema + `20261130-0100-create-model-metrics-daily` migration, `ModelMetricsJob`, `ModelMonitoringService` & `GET /admin/models/metrics`, `/admin/models` Monitoring tab with dynamically loaded Recharts (`DriftChart`, `PrecisionChart`, `VolumeChart`), `test_monitoring_drift.py`, and `model-monitoring.spec.ts`.
+- Docs updated: `ARCHITECTURE.md`, `DATA_MODEL.md`, `EVENTS.md`, `RUNBOOK.md`, `CODEMAP.md`, `FEATURES.md`, `TESTING.md`, `PROGRESS.md`, `CHANGELOG.md`.
+
 ### Phase 51: Realtime resilience and chaos tests (2026-11-30)
 - Added: `tests/chaos/{scenarios,runner,backpressure,reconnect-storm,soak}.ts` (`BaseChaosScenario` + 6 fault scenarios), jittered reconnect refetch in `SocketClientManager`, `"Live updates paused"` banner & admin `PipelineDegradedChip`, `infra/grafana/dashboards/slo.json`, `infra/prometheus/slo-alerts.yml`, and `backend/test/unit/chaos-resilience.spec.ts`.
 - Docs updated: `RUNBOOK.md`, `PERFORMANCE.md`, `TESTING.md`, `ARCHITECTURE.md`, `FEATURES.md`, `PROGRESS.md`, `CHANGELOG.md`.

@@ -78,3 +78,8 @@ Dev: Docker Compose (api, worker, ml, sampler, Redis, Kafka, MediaMTX, MLflow, P
 ## 10. SLO Observability & Chaos Harness (Phase 51)
 - SLO monitoring: `infra/grafana/dashboards/slo.json` and `infra/prometheus/slo-alerts.yml` track API p95 (`< 300 ms`), 5xx burn (`< 0.1%`), end-to-end alert latency (`<= 5 s`), Kafka consumer lag (`<= 500`), and BullMQ depth (`<= 100`).
 - Chaos verification: `tests/chaos/scenarios.ts` (`BaseChaosScenario` Command hierarchy) and `tests/chaos/runner.ts` exercise ML, Kafka, Redis, MediaMTX, Socket, and MongoDB fault recovery; `SocketClientManager` applies 0–1500 ms jitter before triggering reconnect invalidations.
+
+## 11. ML Monitoring & Drift Detection (Phase 51b)
+- ML exports `ml_predictions_total{model_version,band}`, `ml_prediction_errors_total`, `ml_gate_rejections_total`, and `ml_prediction_latency_seconds` (`ml-service/src/inference/monitoring/metrics.py`).
+- `PsiKsDriftDetector` evaluates 10-bin PSI (`> 0.2` alert) and two-sample KS against calibration baselines (`BaselineStore`).
+- `ModelMetricsJob` aggregates daily metrics into `model_metrics_daily`; `RetrainingTriggerPolicy` creates `pending_admin_approval` tasks without auto-retraining and emits `verification.override.high` on high override rates.

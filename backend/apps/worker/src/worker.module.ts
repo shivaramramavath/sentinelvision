@@ -19,6 +19,7 @@ import { EvidenceQueueModule } from '../../../modules/evidence/evidence-queue.mo
 import { FeedbackQueueModule } from '../../../modules/feedback/feedback-queue.module.js';
 import { JourneysQueueModule } from '../../../modules/journeys/journeys-queue.module.js';
 import { LearningQueueModule } from '../../../modules/learning/learning-queue.module.js';
+import { ModelsQueueModule } from '../../../modules/models/models-queue.module.js';
 import { MailModule } from '../../../modules/mail/mail.module.js';
 import { ReferencesQueueModule } from '../../../modules/references/references-queue.module.js';
 import { SightingsQueueModule } from '../../../modules/sightings/sightings-queue.module.js';
@@ -48,6 +49,7 @@ import { WatchlistQueueModule } from '../../../modules/watchlist/watchlist-queue
     FeedbackQueueModule,
     JourneysQueueModule,
     LearningQueueModule,
+    ModelsQueueModule,
     ReferencesQueueModule,
     SightingsQueueModule,
     WatchlistQueueModule,

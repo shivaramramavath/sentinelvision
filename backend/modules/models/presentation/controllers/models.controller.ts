@@ -1,4 +1,4 @@
-import { Controller, Get, Param, Post, Query } from '@nestjs/common';
+import { Body, Controller, Get, Param, Post, Query } from '@nestjs/common';
 import { ApiOkResponse, ApiTags } from '@nestjs/swagger';
 import type { AccessClaims } from '../../../auth/domain/interfaces/token-service.interface.js';
 import { CurrentUser } from '../../../auth/presentation/decorators/current-user.decorator.js';
@@ -10,6 +10,11 @@ import {
   ModelMonitoringService,
   type MonitoringSummaryDto,
 } from '../../application/services/model-monitoring.service.js';
+import { PromotionService } from '../../application/services/promotion.service.js';
+import {
+  ShadowService,
+  type ShadowReportDto,
+} from '../../application/services/shadow.service.js';
 import { ActivateModelUseCase } from '../../application/use-cases/activate-model.use-case.js';
 import { ListModelsUseCase } from '../../application/use-cases/list-models.use-case.js';
 import { RollbackModelUseCase } from '../../application/use-cases/rollback-model.use-case.js';
@@ -22,6 +27,8 @@ export class ModelsController {
     private readonly activateModel: ActivateModelUseCase,
     private readonly rollbackModel: RollbackModelUseCase,
     private readonly monitoring: ModelMonitoringService,
+    private readonly shadow: ShadowService,
+    private readonly promotion: PromotionService,
   ) {}
 
   @Get('models')
@@ -57,6 +64,47 @@ export class ModelsController {
   })
   async listTrainingRuns() {
     return this.monitoring.listTrainingRuns();
+  }
+
+  @Get('admin/models/shadow')
+  @Permissions(Permission.ModelsRead)
+  @ApiOkResponse({
+    description: 'List daily shadow comparison reports',
+  })
+  async listShadow(
+    @Query('candidateVersion') candidateVersion?: string,
+  ): Promise<ShadowReportDto[]> {
+    return this.shadow.listReports(candidateVersion);
+  }
+
+  @Post('admin/models/:name/:version/promote')
+  @Permissions(Permission.LearningManage)
+  @RequireStepUp()
+  @ApiOkResponse({ description: 'Promote candidate model after shadow gates' })
+  async promote(
+    @Param('name') name: string,
+    @Param('version') version: string,
+    @CurrentUser() user: AccessClaims,
+  ) {
+    return this.promotion.promote({ name, version, approverId: user.sub });
+  }
+
+  @Post('admin/models/:name/:version/reject')
+  @Permissions(Permission.LearningManage)
+  @RequireStepUp()
+  @ApiOkResponse({ description: 'Reject candidate model promotion' })
+  async reject(
+    @Param('name') name: string,
+    @Param('version') version: string,
+    @Body() body: { reason?: string },
+    @CurrentUser() user: AccessClaims,
+  ) {
+    return this.promotion.reject({
+      name,
+      version,
+      actorId: user.sub,
+      reason: body?.reason,
+    });
   }
 
   @Post('admin/models/:name/:version/activate')

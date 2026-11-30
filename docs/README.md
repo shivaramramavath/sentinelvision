@@ -25,6 +25,8 @@ Evidence-gated, human-verified (and automatically verified when confident) cross
 | [RECOVERY.md](RECOVERY.md) | RPO / RTO, backup restore, Pinecone rebuild |
 | [DEMO.md](DEMO.md) | Demo script and rehearsal runbook (Phase 60) |
 | [RESULTS.md](RESULTS.md) | Evaluation results tables — BLOCKED pending Phase 10 data (Phase 60) |
+| [LIMITATIONS.md](LIMITATIONS.md) | Observed limitations, failure modes and ethics (Phase 60) |
+| [HANDOVER.md](HANDOVER.md) | Credentials checklist, operator guide, runbook summary (Phase 60) |
 
 ## Doc update rules
 | Change | Update |

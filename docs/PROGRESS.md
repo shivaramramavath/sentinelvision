@@ -93,7 +93,7 @@ Tick a phase only when code, tests, docs and commits are done. Add the final com
 ## Part 10: Evaluation and delivery
 - [x] Phase 58: Face and Re-ID model evaluation (`eval/{face,reid,campus}.py` + `eval/common/{types,metrics,loaders}.py` + `test_phase58_eval.py` 3/3 verified; real LFW/IJB-C/Market-1501/MSMT17/Campus dataset runs BLOCKED pending datasets & pinned weights)
 - [x] Phase 59: System and ablation evaluation (`eval/{configs,run_system,ablation,tracking_metrics,scenarios,stats}.py`, `eval/replay/replay_tool.py`, `test_phase59_eval.py` 3/3 verified; real Phase 10 recording runs BLOCKED)
-- [x] Phase 60: Full rehearsal, demo and delivery (`docs/DEMO.md` demo script + rehearsal runbook, `docs/RESULTS.md` paper tables with BLOCKED metric slots pending Phase 10 data, `docs/FEATURES.md` all 60 phases final-state, `docs/CODEMAP.md` updated, `docs/README.md` index updated)
+- [x] Phase 60: Full rehearsal, demo and delivery (`scripts/rehearsal/{run,steps}.ts` + `tsconfig.scripts.json`, `scripts/export-paper-tables.{ts,mjs}` + `docs/paper-tables.json`, `docs/DEMO.md`, `docs/RESULTS.md`, `docs/LIMITATIONS.md`, `docs/HANDOVER.md`; all 60 phases ticked in PROGRESS)
 
 ## Known gaps
 (none yet)
@@ -101,3 +101,4 @@ Tick a phase only when code, tests, docs and commits are done. Add the final com
 ## Docs audit log (every 5 phases)
 | After phase | Date | Drift found | Fixed |
 |---|---|---|---|
+| 60 | 2026-11-30 | `API.md` Phase 60 CLI entry referenced `.ts` instead of `.mjs`; `CODEMAP.md` Phase 60 file list incomplete; `docs/README.md` missing LIMITATIONS and HANDOVER links; `FEATURES.md` Phases 57–59 still `planned`; `PROGRESS.md` Phase 60 entry listed only first commit | Fixed all in Task 5 commit |

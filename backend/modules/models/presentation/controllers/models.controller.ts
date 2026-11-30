@@ -1,4 +1,4 @@
-import { Controller, Get, Param, Post } from '@nestjs/common';
+import { Controller, Get, Param, Post, Query } from '@nestjs/common';
 import { ApiOkResponse, ApiTags } from '@nestjs/swagger';
 import type { AccessClaims } from '../../../auth/domain/interfaces/token-service.interface.js';
 import { CurrentUser } from '../../../auth/presentation/decorators/current-user.decorator.js';
@@ -6,6 +6,10 @@ import { RequireStepUp } from '../../../auth/presentation/decorators/require-ste
 import { Permission } from '../../../rbac/domain/enums/permissions.enum.js';
 import { Permissions } from '../../../rbac/presentation/decorators/rbac.decorators.js';
 import { ModelVersionDto } from '../../application/dto/model-version.dto.js';
+import {
+  ModelMonitoringService,
+  type MonitoringSummaryDto,
+} from '../../application/services/model-monitoring.service.js';
 import { ActivateModelUseCase } from '../../application/use-cases/activate-model.use-case.js';
 import { ListModelsUseCase } from '../../application/use-cases/list-models.use-case.js';
 import { RollbackModelUseCase } from '../../application/use-cases/rollback-model.use-case.js';
@@ -17,6 +21,7 @@ export class ModelsController {
     private readonly listModels: ListModelsUseCase,
     private readonly activateModel: ActivateModelUseCase,
     private readonly rollbackModel: RollbackModelUseCase,
+    private readonly monitoring: ModelMonitoringService,
   ) {}
 
   @Get('models')
@@ -31,6 +36,18 @@ export class ModelsController {
   @ApiOkResponse({ type: [ModelVersionDto] })
   async listAdmin(): Promise<ModelVersionDto[]> {
     return this.listModels.execute();
+  }
+
+  @Get('admin/models/metrics')
+  @Permissions(Permission.ModelsRead)
+  @ApiOkResponse({
+    description: 'Daily model metrics, PSI/KS drift alerts, and pending tasks',
+  })
+  async getMetrics(
+    @Query('modelVersion') modelVersion?: string,
+    @Query('cameraId') cameraId?: string,
+  ): Promise<MonitoringSummaryDto> {
+    return this.monitoring.getMetrics({ modelVersion, cameraId });
   }
 
   @Post('admin/models/:name/:version/activate')

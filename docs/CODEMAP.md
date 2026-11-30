@@ -657,9 +657,9 @@ backend/libs/common/pagination/{cursor,keyset.paginator}.ts  backend/libs/common
 frontend/src/shared/components/{virtual-list,optimized-image,prefetch-link}.tsx  frontend/src/shared/components/map/lazy-map.tsx  frontend/src/shared/hooks/{use-prefetch-on-intent,use-optimistic-mutation}.ts  frontend/src/shared/utils/cloudinary-url.ts  lighthouserc.json
 ```
 
-### Phase 50: Accessibility, responsive QA and resilient states
+### Phase 50: Accessibility, responsive QA and resilient states (built)
 ```text
-frontend/src/shared/components/{view-state,error-boundary,offline-banner,skip-link,live-region}.tsx  messages/en.ts  lib/i18n.ts  playwright.config.ts (desktop, mobile projects)
+frontend/src/shared/components/{view-state,error-boundary,offline-banner,skip-link,live-region}.tsx  frontend/src/messages/en.ts  frontend/src/lib/i18n.ts  frontend/src/app/forbidden.tsx  frontend/playwright.config.ts (desktop, mobile projects)
 ```
 
 ### Phase 51: Realtime resilience and chaos tests

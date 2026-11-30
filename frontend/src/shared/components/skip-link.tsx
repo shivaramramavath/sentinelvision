@@ -1,8 +1,10 @@
 'use client';
 
+import { t } from '@/lib/i18n';
+
 export function SkipLink({
   href = '#main-content',
-  label = 'Skip to content',
+  label = t('a11y.skipToContent'),
 }: {
   href?: string;
   label?: string;

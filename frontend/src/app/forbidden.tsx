@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ShieldAlert } from 'lucide-react';
+import { t } from '@/lib/i18n';
 import { Button } from '@/shared/components/ui/button';
 
 export default function ForbiddenPage() {
@@ -12,16 +13,15 @@ export default function ForbiddenPage() {
         <ShieldAlert className="h-5 w-5" aria-hidden="true" />
       </div>
       <h1 className="text-[20px] font-semibold tracking-tight text-foreground">
-        Access restricted
+        {t('forbidden.title')}
       </h1>
-      <p className="mt-2 text-sm text-muted-foreground">
-        You do not have permission to view this resource. Contact an administrator if you need
-        access.
+      <p className="mt-2 text-sm text-muted-foreground">{t('forbidden.description')}</p>
+      <p className="mt-2 font-mono text-xs text-muted-foreground">
+        {t('error.referencePrefix')}: HTTP-403
       </p>
-      <p className="mt-2 font-mono text-xs text-muted-foreground">Reference: HTTP-403</p>
       <div className="mt-6 flex items-center gap-3">
         <Button type="button" asChild className="min-h-[44px]">
-          <Link href="/">Go home</Link>
+          <Link href="/">{t('error.goHome')}</Link>
         </Button>
       </div>
     </div>

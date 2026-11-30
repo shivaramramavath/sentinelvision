@@ -4,6 +4,10 @@ One entry per phase, newest first. Format: Added, Changed, Removed, Docs updated
 
 ## Unreleased
 
+### Phase 50: Accessibility, responsive QA and resilient states (2026-11-30)
+- Added: `SkipLink`, `LiveRegion` (`announcePolite`), `OfflineBanner` (auto-hide on reconnect), `ViewStateRenderer` (`loading`/`empty`/`error`/`ready` + exponential-backoff retry), `ErrorBoundary` + `SegmentError` safe reference ID + `frontend/src/app/forbidden.tsx`, responsive `< md` card layout in `CameraTable` + 44 px touch targets, `frontend/src/messages/en.ts` & `frontend/src/lib/i18n.ts` (`t`, `translateErrorCode`), `@axe-core/playwright` suite (`frontend/tests/e2e/a11y-responsive.spec.ts`), and `frontend/tests/unit/a11y-resilience.test.tsx`.
+- Docs updated: `CODEMAP.md`, `TESTING.md`, `FEATURES.md`, `PROGRESS.md`, `CHANGELOG.md`.
+
 ### Phase 49: Web performance and responsiveness (2026-11-30)
 - Added: `LazyCameraMap` & `LazyJourneyMap` (`next/dynamic` `ssr: false`), `VirtualList` (`@tanstack/react-virtual`, 44px rows, >50 row threshold on `CandidateTable`, `CameraTable`, `DataTable`), `usePrefetchOnIntent` & `PrefetchLink`, `useOptimisticAction` & `qk` factory (optimistic alert read/read-all with rollback), `toCloudinaryThumbUrl` + `OptimizedImage` (150ms fade-in, lazy load) + `CloudinaryAdapter.thumbUrl`, `MarkerLayer` rAF throttling, `lighthouserc.json` + `.github/workflows/ci.yml` `lighthouse-budgets` job, and `frontend/tests/unit/web-perf.test.ts`.
 - Docs updated: `PERFORMANCE.md`, `TESTING.md`, `CODEMAP.md`, `DECISIONS.md`, `FEATURES.md`, `PROGRESS.md`, `CHANGELOG.md`.

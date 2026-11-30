@@ -155,4 +155,39 @@ export class ModelMonitoringService {
     }
     return false;
   }
+
+  async listTrainingRuns(limit = 20): Promise<
+    Array<{
+      id: string;
+      type: string;
+      datasetVersion?: string;
+      status: string;
+      reason?: string;
+      mlflowRunId?: string;
+      gateReport?: Record<string, unknown>;
+      createdAt: string;
+    }>
+  > {
+    const db = this.connection.db;
+    if (!db) return [];
+    const rows = await db
+      .collection('training_runs')
+      .find({})
+      .sort({ createdAt: -1 })
+      .limit(limit)
+      .toArray();
+    return rows.map((r) => ({
+      id: String(r._id),
+      type: String(r.type ?? 'fusion'),
+      datasetVersion: r.datasetVersion ? String(r.datasetVersion) : undefined,
+      status: String(r.status ?? 'skipped'),
+      reason: r.reason ? String(r.reason) : undefined,
+      mlflowRunId: r.mlflowRunId ? String(r.mlflowRunId) : undefined,
+      gateReport: (r.gateReport as Record<string, unknown>) ?? undefined,
+      createdAt:
+        r.createdAt instanceof Date
+          ? r.createdAt.toISOString()
+          : new Date().toISOString(),
+    }));
+  }
 }

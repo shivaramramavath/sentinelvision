@@ -50,6 +50,15 @@ export class ModelsController {
     return this.monitoring.getMetrics({ modelVersion, cameraId });
   }
 
+  @Get('admin/training/runs')
+  @Permissions(Permission.ModelsRead)
+  @ApiOkResponse({
+    description: 'List scheduled training runs and gate reports',
+  })
+  async listTrainingRuns() {
+    return this.monitoring.listTrainingRuns();
+  }
+
   @Post('admin/models/:name/:version/activate')
   @Permissions(Permission.LearningManage)
   @RequireStepUp()

@@ -5,6 +5,7 @@ import { DevicesModule } from '../devices/devices.module.js';
 import { StreamProvisioningListener } from './application/listeners/stream-provisioning.listener.js';
 import { PublishTokenService } from './application/services/publish-token.service.js';
 import { ViewTokenService } from './application/services/view-token.service.js';
+import { CoturnIceServerProvider } from './services/ice-servers.service.js';
 import { AuthorizeStreamAccessUseCase } from './application/use-cases/authorize-stream-access.use-case.js';
 import { IssuePublishTokenUseCase } from './application/use-cases/issue-publish-token.use-case.js';
 import { IssueViewTokenUseCase } from './application/use-cases/issue-view-token.use-case.js';
@@ -16,6 +17,7 @@ import { MediaMtxAdapter } from './infrastructure/adapters/media-mtx.adapter.js'
 import { MediaMtxAuthController } from './presentation/controllers/mediamtx-auth.controller.js';
 import { StreamController } from './presentation/controllers/stream.controller.js';
 import {
+  ICE_SERVER_PROVIDER,
   PUBLISH_TOKEN_SERVICE,
   STREAM_SERVER,
   VIEW_TOKEN_SERVICE,
@@ -37,6 +39,10 @@ import {
       provide: PUBLISH_TOKEN_SERVICE,
       useClass: PublishTokenService,
     },
+    {
+      provide: ICE_SERVER_PROVIDER,
+      useClass: CoturnIceServerProvider,
+    },
     ProvisionPathsUseCase,
     RemovePathsUseCase,
     IssueViewTokenUseCase,
@@ -50,6 +56,7 @@ import {
     STREAM_SERVER,
     VIEW_TOKEN_SERVICE,
     PUBLISH_TOKEN_SERVICE,
+    ICE_SERVER_PROVIDER,
     ProvisionPathsUseCase,
     RemovePathsUseCase,
     IssueViewTokenUseCase,

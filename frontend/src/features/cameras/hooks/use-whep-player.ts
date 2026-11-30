@@ -50,7 +50,10 @@ export function useWhepPlayer(cameraId: string, injectedClient?: IWhepClient) {
       setState(isReconnect ? 'reconnecting' : 'connecting');
 
       try {
-        const viewToken = await streamService.issueViewToken(cameraId);
+        const [viewToken, iceConfig] = await Promise.all([
+          streamService.issueViewToken(cameraId),
+          streamService.getIceServers(),
+        ]);
         if (!mountedRef.current) return;
 
         const expiresMs = Math.max(
@@ -67,6 +70,7 @@ export function useWhepPlayer(cameraId: string, injectedClient?: IWhepClient) {
         await client.connect({
           whepUrl: viewToken.whepUrl,
           token: viewToken.token,
+          iceServers: iceConfig.iceServers,
           onTrack: (remoteStream) => {
             if (!mountedRef.current) return;
             attemptRef.current = 0;

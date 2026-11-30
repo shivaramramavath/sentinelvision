@@ -4,6 +4,7 @@ export interface WhipStatsSnapshot {
   bitrateKbps: number;
   rttMs: number;
   packetLossPct: number;
+  isRelayed?: boolean;
 }
 
 export interface IWhipClient {
@@ -11,6 +12,7 @@ export interface IWhipClient {
     whipUrl: string;
     token: string;
     stream: MediaStream;
+    iceServers?: RTCIceServer[];
     maxBitrateKbps?: number;
     onConnectionStateChange: (state: RTCPeerConnectionState) => void;
   }): Promise<void>;
@@ -38,6 +40,7 @@ export class WhipClient extends BasePeerClient implements IWhipClient {
     whipUrl: string;
     token: string;
     stream: MediaStream;
+    iceServers?: RTCIceServer[];
     maxBitrateKbps?: number;
     onConnectionStateChange: (state: RTCPeerConnectionState) => void;
   }): Promise<void> {
@@ -48,7 +51,11 @@ export class WhipClient extends BasePeerClient implements IWhipClient {
     this.lastBytesSent = 0;
     this.lastStatsTs = 0;
 
-    const pc = this.createPeerConnection();
+    const pc = this.createPeerConnection(
+      params.iceServers && params.iceServers.length > 0
+        ? { iceServers: params.iceServers }
+        : undefined,
+    );
 
     for (const track of params.stream.getTracks()) {
       const sender = pc.addTrack(track, params.stream);
@@ -150,8 +157,9 @@ export class WhipClient extends BasePeerClient implements IWhipClient {
 
     this.lastBytesSent = bytesSent;
     this.lastStatsTs = now;
+    const isRelayed = await this.isUsingRelay();
 
-    return { bitrateKbps, rttMs, packetLossPct };
+    return { bitrateKbps, rttMs, packetLossPct, isRelayed };
   }
 
   disconnect(): void {

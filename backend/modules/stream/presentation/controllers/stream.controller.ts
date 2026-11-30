@@ -1,8 +1,10 @@
 import {
   Body,
   Controller,
+  Get,
   HttpCode,
   HttpStatus,
+  Inject,
   Param,
   Patch,
   Post,
@@ -26,6 +28,11 @@ import { UpdateMobileCameraLocationUseCase } from '../../application/use-cases/u
 import { PublishTokenResponseDto } from '../dto/publish-token.dto.js';
 import { UpdateMobileLocationDto } from '../dto/update-location.dto.js';
 import { ViewTokenResponseDto } from '../dto/view-token.dto.js';
+import type {
+  IIceServerProvider,
+  IceServersResponse,
+} from '../../domain/interfaces/ice-server-provider.interface.js';
+import { ICE_SERVER_PROVIDER } from '../../stream.tokens.js';
 
 @ApiTags('Stream')
 @ApiBearerAuth()
@@ -36,7 +43,18 @@ export class StreamController {
     private readonly issuePublishToken: IssuePublishTokenUseCase,
     private readonly updateMobileLocation: UpdateMobileCameraLocationUseCase,
     private readonly recordClockOffset: RecordClockOffsetUseCase,
+    @Inject(ICE_SERVER_PROVIDER)
+    private readonly iceServerProvider: IIceServerProvider,
   ) {}
+
+  @Get('stream/ice-servers')
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({
+    summary: 'Return short-lived ICE/TURN server credentials for WebRTC',
+  })
+  getIceServers(@CurrentUser() user: AccessClaims): IceServersResponse {
+    return this.iceServerProvider.getIceServers(user.sub);
+  }
 
   @Post('cameras/:id/view-token')
   @HttpCode(HttpStatus.OK)

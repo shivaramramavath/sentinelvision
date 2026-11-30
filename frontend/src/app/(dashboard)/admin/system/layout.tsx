@@ -21,6 +21,15 @@ export default function AdminSystemLayout({
           <Suspense fallback={<TableSkeleton rows={5} columns={3} />}>{system}</Suspense>
         </section>
       </div>
+      <footer
+        data-testid="system-build-footer"
+        className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-4 text-xs text-muted-foreground"
+      >
+        <span>Build version: {process.env.NEXT_PUBLIC_APP_VERSION ?? '0.1.0'}</span>
+        <span className="font-mono">
+          Commit: {(process.env.NEXT_PUBLIC_COMMIT_SHA ?? 'dev').slice(0, 12)}
+        </span>
+      </footer>
     </div>
   );
 }

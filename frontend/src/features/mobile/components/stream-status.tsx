@@ -33,10 +33,12 @@ export function StreamStatus({
   state,
   elapsedSec,
   lastHeartbeatAt,
+  isRelayed = false,
 }: {
   state: PublishState;
   elapsedSec: number;
   lastHeartbeatAt?: string | null;
+  isRelayed?: boolean;
 }) {
   return (
     <div className="flex items-center justify-between gap-2 px-4 py-3">
@@ -56,6 +58,14 @@ export function StreamStatus({
               minute: '2-digit',
               second: '2-digit',
             })}
+          </div>
+        ) : null}
+        {isRelayed ? (
+          <div
+            data-testid="mobile-relay-chip"
+            className="rounded-full bg-amber-950/80 px-2.5 py-1 text-[11px] font-medium text-amber-200 backdrop-blur-sm"
+          >
+            Using relay (TURN)
           </div>
         ) : null}
       </div>

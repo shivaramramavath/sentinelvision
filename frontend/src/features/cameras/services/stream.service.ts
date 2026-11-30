@@ -1,6 +1,7 @@
 import type { AxiosInstance } from 'axios';
 import { BaseApiService } from '@/infrastructure/api/base/base-api.service';
 import { apiClient } from '@/infrastructure/api/client/axios.client';
+import type { IceServersResponse } from '@/infrastructure/webrtc/base-peer-client';
 import type {
   CreateCameraInput,
   MapCamera,
@@ -21,6 +22,18 @@ export class StreamService extends BaseApiService {
       return res.data;
     } catch (error) {
       throw this.mapError(error);
+    }
+  }
+
+  async getIceServers(): Promise<IceServersResponse> {
+    try {
+      const res = await this.client.get<IceServersResponse>('/stream/ice-servers');
+      return res.data;
+    } catch {
+      return {
+        iceServers: [{ urls: 'stun:stun.l.google.com:19302' }],
+        ttlSec: 300,
+      };
     }
   }
 

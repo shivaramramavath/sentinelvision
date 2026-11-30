@@ -94,6 +94,10 @@ export const EnvSchema = z.object({
     .string()
     .min(16)
     .default('dev-only-ml-service-token-32char'),
+
+  TURN_URLS: z.string().default('stun:stun.l.google.com:19302'),
+  TURN_STATIC_SECRET: z.string().optional(),
+  TURN_TTL_SEC: z.coerce.number().int().positive().default(3600),
 });
 
 export type AppConfig = z.infer<typeof EnvSchema>;

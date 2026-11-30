@@ -34,6 +34,7 @@ export function usePublisher(injectedClient?: IWhipClient) {
   );
   const [reconnectAttempt, setReconnectAttempt] = useState(0);
   const [lastHeartbeatAt, setLastHeartbeatAt] = useState<string | null>(null);
+  const [isRelayed, setIsRelayed] = useState(false);
   const [stats, setStats] = useState<StreamStats>({
     state: 'idle',
     bitrateKbps: 0,
@@ -107,6 +108,7 @@ export function usePublisher(injectedClient?: IWhipClient) {
     clearReconnectTimer();
     client.disconnect();
     stopMediaTracks();
+    setIsRelayed(false);
     setState('stopped');
   }, [clearReconnectTimer, clearRenewTimer, client, stopMediaTracks]);
 
@@ -137,13 +139,17 @@ export function usePublisher(injectedClient?: IWhipClient) {
 
   const connectWithMedia = useCallback(
     async (deviceId: string, media: MediaStream, maxBitrateKbps: number) => {
-      const tokenRes = await mobileStreamService.issuePublishToken(deviceId);
+      const [tokenRes, iceConfig] = await Promise.all([
+        mobileStreamService.issuePublishToken(deviceId),
+        mobileStreamService.getIceServers(),
+      ]);
       scheduleTokenRenewal(deviceId, tokenRes.expiresAt);
 
       await client.connect({
         whipUrl: tokenRes.whipUrl,
         token: tokenRes.token,
         stream: media,
+        iceServers: iceConfig.iceServers,
         maxBitrateKbps,
         onConnectionStateChange: (pcState) => {
           if (!shouldStreamRef.current) return;
@@ -314,6 +320,7 @@ export function usePublisher(injectedClient?: IWhipClient) {
     const timer = window.setInterval(async () => {
       setElapsedSec((s) => s + 1);
       const snapshot = await client.getStats();
+      setIsRelayed(Boolean(snapshot.isRelayed));
       setStats((prev) => ({
         ...prev,
         state: 'live',
@@ -368,6 +375,7 @@ export function usePublisher(injectedClient?: IWhipClient) {
     isOffline,
     reconnectAttempt,
     lastHeartbeatAt,
+    isRelayed,
     dataSaver,
     setDataSaver,
     weakSignal,

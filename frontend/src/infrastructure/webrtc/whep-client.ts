@@ -11,6 +11,7 @@ export interface IWhepClient {
   connect(params: {
     whepUrl: string;
     token: string;
+    iceServers?: RTCIceServer[];
     onTrack: (stream: MediaStream) => void;
     onConnectionStateChange: (state: RTCPeerConnectionState) => void;
   }): Promise<void>;
@@ -23,13 +24,18 @@ export class WhepClient extends BasePeerClient implements IWhepClient {
   async connect(params: {
     whepUrl: string;
     token: string;
+    iceServers?: RTCIceServer[];
     onTrack: (stream: MediaStream) => void;
     onConnectionStateChange: (state: RTCPeerConnectionState) => void;
   }): Promise<void> {
     this.disconnect();
     this.abortController = new AbortController();
 
-    const pc = this.createPeerConnection();
+    const pc = this.createPeerConnection(
+      params.iceServers && params.iceServers.length > 0
+        ? { iceServers: params.iceServers }
+        : undefined,
+    );
     const remoteStream = new MediaStream();
 
     pc.addTransceiver('video', { direction: 'recvonly' });

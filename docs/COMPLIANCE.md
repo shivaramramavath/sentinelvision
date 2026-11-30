@@ -11,3 +11,10 @@ Working pack mapping DPDP Act 2023 and GDPR principles to features, a DPIA templ
 - **AI eligibility rule** (`DefaultConsentPolicy.isAiEligible`): A camera is eligible for AI substream provisioning (`cam_{id}_ai`) and sampler discovery (`GET /internal/cameras/active`) **only if** it has an unrevoked `ConsentRecord` with `validFrom <= now <= validTo` and `signageConfirmed === true`.
 - **14-day expiry warning**: Cameras within 14 days of `validTo` enter `expiring` state, display an amber badge/ring, and trigger admin notifications (`ConsentExpiryJob` every 60 s).
 - **Revocation & step-up**: Creating, renewing, or revoking consent requires `cameras:manage` and step-up authentication (`@RequireStepUp()`), writes immutable audit entries (`consent.created`, `consent.renewed`, `consent.revoked`), immediately removes `cam_{id}_ai` from MediaMTX, and publishes `camera.events` (`OFFLINE`, `reason: 'consent_revoked'`) to Kafka.
+
+## Training Data Permission, Gold-Label Policy & Withdrawal (Phase 51c)
+
+- **Opt-in per case (`allowTraining`)**: Cases default to `allowTraining: false`. Enabling or withdrawing training permission requires `learning:manage` + `@RequireStepUp()` (`PATCH /cases/:id/allow-training`) with a `trainingConsentRef`.
+- **Gold-label restriction (`GoldLabelPolicy`)**: Datasets include only human-checked labels (`human_confirmed`, `human_rejected`, `spot_check`). Auto-verified sightings without human review are excluded from weight training.
+- **No non-match data**: `DatasetBuilderService` reads exclusively from stored `evidence` of allowed cases (`allowTraining: true`). It has no read path to Redis frame/track memory or non-match embeddings.
+- **Case-disjoint splits & retention**: Splits (`train`/`val`/`test`) are assigned per case so the same person never appears in both training and evaluation. `TrainingDataset` documents carry `expiresAt`; withdrawing a case (`allowTraining: false`) records `trainingWithdrawnAt` and soft-deletes any datasets referencing that case.

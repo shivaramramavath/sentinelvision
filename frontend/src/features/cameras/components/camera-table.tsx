@@ -1,8 +1,8 @@
 'use client';
 
-import Link from 'next/link';
 import { Trash2 } from 'lucide-react';
 import { Can } from '@/features/auth/components/can';
+import { PrefetchLink } from '@/shared/components/prefetch-link';
 import { VirtualList } from '@/shared/components/virtual-list';
 import { Badge } from '@/shared/components/ui/badge';
 import { Button } from '@/shared/components/ui/button';
@@ -54,9 +54,9 @@ export function CameraTable({ cameras }: CameraTableProps) {
           renderRow={(cam) => (
             <div className="grid h-11 grid-cols-7 items-center px-4 text-sm">
               <div className="truncate font-medium">
-                <Link href={`/cameras/${cam.id}`} className="hover:underline">
+                <PrefetchLink href={`/cameras/${cam.id}`} className="hover:underline">
                   {cam.name}
-                </Link>
+                </PrefetchLink>
               </div>
               <div>
                 <Badge variant={cam.type === 'cctv' ? 'secondary' : 'outline'}>
@@ -120,9 +120,9 @@ export function CameraTable({ cameras }: CameraTableProps) {
           {cameras.map((cam) => (
             <TableRow key={cam.id}>
               <TableCell className="font-medium">
-                <Link href={`/cameras/${cam.id}`} className="hover:underline">
+                <PrefetchLink href={`/cameras/${cam.id}`} className="hover:underline">
                   {cam.name}
-                </Link>
+                </PrefetchLink>
               </TableCell>
               <TableCell>
                 <Badge variant={cam.type === 'cctv' ? 'secondary' : 'outline'}>

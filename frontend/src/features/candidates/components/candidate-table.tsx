@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import { PrefetchLink } from '@/shared/components/prefetch-link';
 import { VirtualList } from '@/shared/components/virtual-list';
 import { BandBadge } from './band-badge';
 import { EvidenceThumb } from './evidence-thumb';
@@ -70,12 +70,12 @@ export function CandidateTable({
                   </p>
                 </div>
               </div>
-              <Link
+              <PrefetchLink
                 href={`/cases/${c.caseId}/sightings?candidate=${c.id}`}
                 className="rounded-md border border-border px-3 py-1.5 text-xs font-medium text-foreground hover:bg-muted"
               >
                 Review
-              </Link>
+              </PrefetchLink>
             </div>
           );
         }}

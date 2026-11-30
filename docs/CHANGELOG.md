@@ -4,6 +4,10 @@ One entry per phase, newest first. Format: Added, Changed, Removed, Docs updated
 
 ## Unreleased
 
+### Phase 55: Backups and disaster recovery (2026-11-30)
+- Added: `backend/scripts/ops/backup-check.ts` (`RECOVERY_TARGETS`, `checkBackupAge`), `backend/scripts/rebuild-vectors.ts` (`BaseRebuildStep`, `LoadReferencesStep`, `ReenrollVectorsStep`, `ParityVerifyStep`, `runRebuildPipeline`), `frontend/src/features/admin/components/backup-health-card.tsx`, `docs/RECOVERY.md` (RPO/RTO, loss tolerance, secrets backup, clean-machine recovery runbook), and `backend/test/unit/backup-rebuild.spec.ts`.
+- Docs updated: `RECOVERY.md`, `FEATURES.md`, `PROGRESS.md`, `TESTING.md`, `CHANGELOG.md`.
+
 ### Phase 54: Retention and data-protection workflows (2026-11-30)
 - Added: 4-layer `ComplianceModule` & `ComplianceQueueModule` (`DataRequest` schema + `20261130-0400-create-data-requests` migration, `ConfigRetentionPolicy`, `RetentionPurgeService` skipping `legalHold` cases with SHA-256 batch hashes, `AccessReviewService`, `CreateDataRequestUseCase`, `UpdateDataRequestUseCase`, `SetLegalHoldUseCase`, `RunRetentionUseCase`, `ComplianceController` `GET/POST /admin/data-requests`, `PATCH /admin/data-requests/:id`, `PATCH /cases/:id/legal-hold`, `GET /admin/compliance/access-review`), frontend `/admin/compliance` (`RetentionForm`, `DataRequestTable`, `AccessReviewCard`, `LegalHoldToggle`), DPDP/GDPR/DPIA pack in `COMPLIANCE.md`, and `backend/test/unit/compliance-retention.spec.ts`.
 - Docs updated: `COMPLIANCE.md`, `EVENTS.md`, `DATA_MODEL.md`, `API.md`, `FEATURES.md`, `PROGRESS.md`, `TESTING.md`, `CHANGELOG.md`.

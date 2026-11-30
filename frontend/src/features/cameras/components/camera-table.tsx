@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { Trash2 } from 'lucide-react';
 import { Can } from '@/features/auth/components/can';
+import { VirtualList } from '@/shared/components/virtual-list';
 import { Badge } from '@/shared/components/ui/badge';
 import { Button } from '@/shared/components/ui/button';
 import {
@@ -29,6 +30,72 @@ export function CameraTable({ cameras }: CameraTableProps) {
     return (
       <div className="rounded-lg border border-border p-8 text-center text-sm text-muted-foreground">
         No cameras match the current filters.
+      </div>
+    );
+  }
+
+  if (cameras.length > 50) {
+    return (
+      <div className="rounded-lg border border-border">
+        <div className="grid h-11 grid-cols-7 items-center border-b border-border px-4 text-xs font-medium text-muted-foreground">
+          <div>Name</div>
+          <div>Type</div>
+          <div>Status</div>
+          <div>Consent</div>
+          <div>Last seen</div>
+          <div>Offset</div>
+          <div className="text-right">Actions</div>
+        </div>
+        <VirtualList
+          items={cameras}
+          rowHeight={44}
+          virtualThreshold={50}
+          getKey={(cam) => cam.id}
+          renderRow={(cam) => (
+            <div className="grid h-11 grid-cols-7 items-center px-4 text-sm">
+              <div className="truncate font-medium">
+                <Link href={`/cameras/${cam.id}`} className="hover:underline">
+                  {cam.name}
+                </Link>
+              </div>
+              <div>
+                <Badge variant={cam.type === 'cctv' ? 'secondary' : 'outline'}>
+                  {cam.type === 'cctv' ? 'CCTV' : 'Mobile'}
+                </Badge>
+              </div>
+              <div>
+                <StatusDot
+                  cameraId={cam.id}
+                  initialStatus={cam.status}
+                  lastHeartbeatAt={cam.lastHeartbeatAt}
+                />
+              </div>
+              <div>
+                <ConsentBadge state={cam.consent ?? 'missing'} />
+              </div>
+              <div className="truncate text-xs text-muted-foreground tabular-nums">
+                {cam.lastHeartbeatAt ? new Date(cam.lastHeartbeatAt).toLocaleString() : 'Never'}
+              </div>
+              <div className="text-xs text-muted-foreground tabular-nums">
+                {cam.clockOffsetMs !== undefined ? `${cam.clockOffsetMs} ms` : '—'}
+              </div>
+              <div className="text-right">
+                <Can permission="cameras:manage">
+                  <Button
+                    type="button"
+                    size="icon"
+                    variant="ghost"
+                    aria-label={`Delete ${cam.name}`}
+                    disabled={deleteCamera.isPending}
+                    onClick={() => deleteCamera.mutate(cam.id)}
+                  >
+                    <Trash2 className="h-4 w-4 text-destructive" />
+                  </Button>
+                </Can>
+              </div>
+            </div>
+          )}
+        />
       </div>
     );
   }

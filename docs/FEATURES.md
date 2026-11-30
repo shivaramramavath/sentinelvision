@@ -72,7 +72,7 @@ Status: `planned`, `in progress`, `done`, `BLOCKED` (missing data, licensed data
 | 53 | Evidence, reports and admin | Hash verification, case reports, threshold editor, model activation, system settings. | done |
 | 54 | Retention and data-protection workflows | Retention purge with ledger entries, data-subject workflow, access review. | done |
 | 55 | Backups and disaster recovery | Restore drills, RPO and RTO, backup age on health page. | done |
-| 56 | Security hardening and threat model | Throttling, CSP, authorisation tests, scans. | planned |
+| 56 | Security hardening and threat model | Throttling, CSP, authorisation tests, scans. | done |
 | 57 | Staging deployment and CD | Repeatable deploy, smoke tests, rollback. | planned |
 | 58 | Face and Re-ID model evaluation | Reproducible face and Re-ID metrics on public data and your split. | planned |
 | 59 | System and ablation evaluation | Configurations A-D, ablations, live metrics, scenario breakdown, statistics. | planned |

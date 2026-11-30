@@ -40,9 +40,9 @@ Training uses gold labels (human confirmed, human rejected, spot check) from cas
 Models load only from hash-verified artifacts; activation is audited; the ML service fetches images only from allowlisted hosts; service-to-service token on non-health routes; no biometrics or image bytes in logs.
 
 ## Hardening checklist
-- [ ] helmet, CORS allowlist, Redis-backed throttling, CSP with nonce
-- [ ] DTO validation on every route; IDOR tests for every id route
-- [ ] Secrets only in env; secret scanning and dependency audit in CI
+- [x] helmet, CORS allowlist, Redis-backed throttling, CSP with nonce
+- [x] DTO validation on every route; IDOR tests for every id route
+- [x] Secrets only in env; secret scanning and dependency audit in CI
 
 ## Research Data Handling (Phase 10)
 - Raw footage, CVAT annotations, and the participant consent register (`P001` -> real name) live strictly on encrypted external/volume storage outside Git (`data/` and `*.mp4` are `.gitignore`d).

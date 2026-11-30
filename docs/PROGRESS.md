@@ -87,7 +87,7 @@ Tick a phase only when code, tests, docs and commits are done. Add the final com
 - [x] Phase 53: Evidence, reports and admin
 - [x] Phase 54: Retention and data-protection workflows
 - [x] Phase 55: Backups and disaster recovery
-- [ ] Phase 56: Security hardening and threat model
+- [x] Phase 56: Security hardening and threat model
 - [ ] Phase 57: Staging deployment and CD
 
 ## Part 10: Evaluation and delivery

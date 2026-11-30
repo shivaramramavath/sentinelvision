@@ -4,6 +4,10 @@ One entry per phase, newest first. Format: Added, Changed, Removed, Docs updated
 
 ## Unreleased
 
+### Phase 56: Security hardening and threat model (2026-11-30)
+- Added: STRIDE threat model (`docs/THREAT_MODEL.md`), `backend/libs/common/security/{helmet,cors,throttle}.config.ts` (`RedisRateLimiter`, `THROTTLE_POLICIES`, `createCorsOptions`, `createHelmetConfig`), Next.js security & `Permissions-Policy` headers in `frontend/next.config.ts`, ML `CloudinaryAllowlist` (`ml-service/src/core/url_allowlist.py`), `.github/workflows/security.yml`, `ml-service/tests/unit/test_url_allowlist.py`, and `backend/test/unit/security-hardening.spec.ts`.
+- Docs updated: `THREAT_MODEL.md`, `SECURITY.md`, `FEATURES.md`, `PROGRESS.md`, `TESTING.md`, `CHANGELOG.md`.
+
 ### Phase 55: Backups and disaster recovery (2026-11-30)
 - Added: `backend/scripts/ops/backup-check.ts` (`RECOVERY_TARGETS`, `checkBackupAge`), `backend/scripts/rebuild-vectors.ts` (`BaseRebuildStep`, `LoadReferencesStep`, `ReenrollVectorsStep`, `ParityVerifyStep`, `runRebuildPipeline`), `frontend/src/features/admin/components/backup-health-card.tsx`, `docs/RECOVERY.md` (RPO/RTO, loss tolerance, secrets backup, clean-machine recovery runbook), and `backend/test/unit/backup-rebuild.spec.ts`.
 - Docs updated: `RECOVERY.md`, `FEATURES.md`, `PROGRESS.md`, `TESTING.md`, `CHANGELOG.md`.

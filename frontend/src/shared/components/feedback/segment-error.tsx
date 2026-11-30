@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import Link from 'next/link';
 import { AlertTriangle } from 'lucide-react';
 import { Button } from '@/shared/components/ui/button';
@@ -18,12 +18,21 @@ export function SegmentError({
   title = 'Something went wrong',
   description = 'An unexpected error occurred while loading this section. You can retry or return home.',
 }: SegmentErrorProps) {
+  const referenceId = useMemo(
+    () =>
+      error.digest ??
+      `SV-${Math.abs(error.message.length * 7919)
+        .toString(36)
+        .toUpperCase()}`,
+    [error.digest, error.message],
+  );
+
   useEffect(() => {
     // Log structured error reference without exposing stack traces in the UI
     if (process.env.NODE_ENV !== 'production') {
-      console.error('[SegmentError]', { digest: error.digest, message: error.message });
+      console.error('[SegmentError]', { referenceId, message: error.message });
     }
-  }, [error]);
+  }, [error, referenceId]);
 
   return (
     <div
@@ -35,14 +44,14 @@ export function SegmentError({
       </div>
       <h2 className="text-[20px] font-semibold tracking-tight text-foreground">{title}</h2>
       <p className="mt-2 text-sm text-muted-foreground">{description}</p>
-      {error.digest ? (
-        <p className="mt-2 font-mono text-xs text-muted-foreground">Reference: {error.digest}</p>
-      ) : null}
+      <p className="mt-2 font-mono text-xs text-muted-foreground" data-testid="error-reference-id">
+        Reference: {referenceId}
+      </p>
       <div className="mt-6 flex items-center gap-3">
-        <Button type="button" onClick={reset}>
+        <Button type="button" onClick={reset} className="min-h-[44px]">
           Retry
         </Button>
-        <Button type="button" variant="outline" asChild>
+        <Button type="button" variant="outline" asChild className="min-h-[44px]">
           <Link href="/">Go home</Link>
         </Button>
       </div>

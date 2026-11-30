@@ -46,6 +46,9 @@ email, enroll-reference, evidence-store, audit-write (concurrency 1), feedback, 
 ## Internal Domain Events (Phase 52)
 `jobs.executed`, `jobs.audit.verified`, `jobs.needs_human.reminder`, `jobs.case.stale_reminder`, `jobs.reconcile.enqueue_missing`, `jobs.recalibration.exported`.
 
+## Internal Domain Events (Phase 54)
+`compliance.retention.purged`, `compliance.consent.expired`, `compliance.data_request.created`, `compliance.data_request.updated`, `compliance.legal_hold.changed`.
+
 ## Cron jobs (extend `BaseScheduledJob`, Redis lock per job, run in the worker)
 | Schedule | Job |
 |---|---|

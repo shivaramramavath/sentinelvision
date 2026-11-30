@@ -234,8 +234,8 @@ All vectors of a case are deleted when the case closes.
 ### Phase 53: Evidence, reports and admin (built)
 - Mongo `reports` (`caseId`, `status`, `publicId`, `sha256`, `requestedBy`), `system_settings` (`key` unique, `value`, `updatedBy`). Cloudinary report PDFs.
 
-### Phase 54: Retention and data-protection workflows
-- Mongo `data_requests`; `cases.legalHold`, `closedAt`.
+### Phase 54: Retention and data-protection workflows (built)
+- Mongo `data_requests` (`type`: `'access'|'erasure'`, `subjectRef`, `status`, `handledBy`, `notes`; `{ status: 1, createdAt: -1 }` via `20261130-0400-create-data-requests`); `cases.legalHold`, `cases.closedAt`.
 
 ### Phase 55: Backups and disaster recovery
 - None new.

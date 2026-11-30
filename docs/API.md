@@ -240,8 +240,8 @@ Status: planned. Base path `/api/v1`. Roles: super_admin, investigator, reviewer
 ### Phase 53: Evidence, reports and admin (built)
 - API: `GET /evidence`, `POST /evidence/:id/verify`, `POST /reports/case/:id`, `GET /reports/:id`, `GET/PATCH /admin/thresholds`, `GET/PATCH /admin/settings`. Web: `/evidence`, `/admin/{users,audit,thresholds,models,settings}`.
 
-### Phase 54: Retention and data-protection workflows
-- API: `GET/POST /admin/data-requests`, `PATCH /admin/data-requests/:id`, `PATCH /cases/:id/legal-hold`. Web: `/admin/compliance`.
+### Phase 54: Retention and data-protection workflows (built)
+- API: `GET/POST /admin/data-requests`, `PATCH /admin/data-requests/:id` (`@RequireStepUp`), `PATCH /cases/:id/legal-hold` (`@RequireStepUp`), `GET /admin/compliance/access-review`. Web: `/admin/compliance`.
 
 ### Phase 55: Backups and disaster recovery
 - API: backup status within `GET /health/ready` details (admin).

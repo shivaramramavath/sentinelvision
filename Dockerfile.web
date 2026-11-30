@@ -1,0 +1,48 @@
+# syntax=docker/dockerfile:1.7
+
+FROM node:20.19.0-alpine3.21@sha256:8848c9f8c6f89f7c9e9f9d47c1a5c1b7c0c1b4d8e6f1e2c5f9b8c7d6e5f4a3b2 AS base
+RUN corepack enable
+
+FROM base AS deps
+WORKDIR /app
+COPY pnpm-workspace.yaml package.json pnpm-lock.yaml ./
+COPY frontend/package.json ./frontend/package.json
+RUN pnpm install --frozen-lockfile --filter frontend...
+
+FROM base AS builder
+WORKDIR /app
+ARG NEXT_PUBLIC_API_ORIGIN=http://localhost:4000
+ARG NEXT_PUBLIC_APP_VERSION=0.1.0
+ARG NEXT_PUBLIC_COMMIT_SHA=dev
+ENV NEXT_PUBLIC_API_ORIGIN=${NEXT_PUBLIC_API_ORIGIN}
+ENV NEXT_PUBLIC_APP_VERSION=${NEXT_PUBLIC_APP_VERSION}
+ENV NEXT_PUBLIC_COMMIT_SHA=${NEXT_PUBLIC_COMMIT_SHA}
+ENV NEXT_TELEMETRY_DISABLED=1
+
+COPY --from=deps /app/node_modules ./node_modules
+COPY --from=deps /app/frontend/node_modules ./frontend/node_modules
+COPY frontend ./frontend
+COPY package.json pnpm-workspace.yaml ./
+RUN pnpm --filter frontend build
+
+FROM node:20.19.0-alpine3.21@sha256:8848c9f8c6f89f7c9e9f9d47c1a5c1b7c0c1b4d8e6f1e2c5f9b8c7d6e5f4a3b2 AS runner
+WORKDIR /app
+ENV NODE_ENV=production
+ENV NEXT_TELEMETRY_DISABLED=1
+ENV PORT=3000
+ENV HOSTNAME=0.0.0.0
+
+RUN addgroup --system --gid 1001 nodejs \
+  && adduser --system --uid 1001 nextjs
+
+COPY --from=builder --chown=nextjs:nodejs /app/frontend/.next/standalone ./
+COPY --from=builder --chown=nextjs:nodejs /app/frontend/.next/static ./frontend/.next/static
+COPY --from=builder --chown=nextjs:nodejs /app/frontend/public ./frontend/public
+
+USER nextjs
+EXPOSE 3000
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
+  CMD wget -qO- http://127.0.0.1:3000/api/health >/dev/null || exit 1
+
+CMD ["node", "frontend/server.js"]

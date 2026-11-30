@@ -4,6 +4,7 @@ import { BottomTabs } from '@/shared/components/layout/bottom-tabs';
 import { CommandPalette } from '@/shared/components/layout/command-palette';
 import { Sidebar } from '@/shared/components/layout/sidebar';
 import { Topbar } from '@/shared/components/layout/topbar';
+import { OfflineBanner } from '@/shared/components/offline-banner';
 import { SkipLink } from '@/shared/components/skip-link';
 
 export default function DashboardLayout({
@@ -22,6 +23,7 @@ export default function DashboardLayout({
       <SkipLink />
       <Sidebar />
       <div className="flex min-w-0 flex-1 flex-col">
+        <OfflineBanner />
         <Topbar />
         <main
           id="main-content"

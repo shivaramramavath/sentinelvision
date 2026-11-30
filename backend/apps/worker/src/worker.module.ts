@@ -17,6 +17,7 @@ import { ConsentQueueModule } from '../../../modules/consent/consent-queue.modul
 import { EmailProcessor } from '../../../modules/mail/infrastructure/messaging/processors/email.processor.js';
 import { EvidenceQueueModule } from '../../../modules/evidence/evidence-queue.module.js';
 import { FeedbackQueueModule } from '../../../modules/feedback/feedback-queue.module.js';
+import { JobsQueueModule } from '../../../modules/jobs/jobs-queue.module.js';
 import { JourneysQueueModule } from '../../../modules/journeys/journeys-queue.module.js';
 import { LearningQueueModule } from '../../../modules/learning/learning-queue.module.js';
 import { ModelsQueueModule } from '../../../modules/models/models-queue.module.js';
@@ -47,6 +48,7 @@ import { WatchlistQueueModule } from '../../../modules/watchlist/watchlist-queue
     ConsentQueueModule,
     EvidenceQueueModule,
     FeedbackQueueModule,
+    JobsQueueModule,
     JourneysQueueModule,
     LearningQueueModule,
     ModelsQueueModule,

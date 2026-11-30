@@ -1,13 +1,14 @@
-# SentinelVision — Demo Script and Rehearsal Runbook
+# SentinelVision — Demo Script and Screen Capture Plan
 
-Part 10 | Phase 60 | Follow 00-GLOBAL-RULES.md and 01-CONVENTIONS.md
+Phase 60 | Part 10 | Follow 00-GLOBAL-RULES.md and 01-CONVENTIONS.md
 
 ---
 
-## Audience
+## Overview
 
-Security operations team, system evaluation committee, or technical stakeholder.
-Duration: ~40 minutes end-to-end (allow 60 minutes with Q&A).
+**Audience:** Security operations team, system evaluation committee, or technical stakeholder.
+**Duration:** ~40 min end-to-end (allow 60 min with Q&A).
+**Format:** Live walkthrough on the staging instance; failures are shown honestly, not hidden.
 
 ---
 
@@ -15,227 +16,236 @@ Duration: ~40 minutes end-to-end (allow 60 minutes with Q&A).
 
 | Item | Status | Notes |
 |---|---|---|
-| Local Docker Compose stack running | Required | `docker compose up -d` from project root |
-| `pnpm dev` (web + API + worker) | Required | `pnpm dev` |
-| `pnpm run:ml` (ML service) | Required | `node scripts/run-ml.mjs uvicorn` |
-| Sampler + pipeline workers | Required | `node scripts/run-ml.mjs sampler` / `pipeline` |
-| Atlas cluster reachable | Required | check `GET /health/ready` |
-| At least one camera registered and consented | Required | CCTV or mobile device approved |
+| Staging stack running | Required | `scripts/release.sh` on staging host |
+| At least one camera registered and consented | Required | CCTV or approved mobile device |
 | At least one reference photo enrolled | Required | case must be `active` |
-| Calibrated fusion artifact active | Required | `GET /api/v1/models` → `active` status |
-| Reviewer (second account with `reviewer` role) | Required for four-eyes demo | |
-| Investigator (account with `investigator` role) | Required for case close demo | |
+| Calibrated fusion artifact active | Required | `GET /api/v1/models` → `active` |
+| `reviewer` and `investigator` accounts | Required | four-eyes and close demo |
+| `docs/rehearsal-log.jsonl` from last rehearsal run | Required | timings used in narration |
 
 > [!NOTE]
-> Any step requiring live footage, a live camera, or trained model weights is **BLOCKED** without
-> those resources. Mark it as such during the rehearsal; do not substitute fake data.
+> Any step requiring live footage or trained model weights is **BLOCKED** without those resources.
+> Record the BLOCKED reason; never substitute fake data.
+
+> [!TIP]
+> Run `npx ts-node tsconfig.scripts.json scripts/rehearsal/run.ts` on staging the day before the
+> demo to populate `docs/rehearsal-log.jsonl` with real timings.
 
 ---
 
-## Demo flow
+## Screen-capture plan
+
+| Screen | Route / action | Capture moment | Callout |
+|---|---|---|---|
+| Command Center overview | `/` (dashboard) | On load with active cases visible | Show priority queue and sighting count |
+| Add camera on map | `/cameras` → drag pin | After pin is placed | FOV cone renders in real time |
+| Phone live stream | `/mobile/stream` (mobile viewport) | While streaming | Show latency chip and "Using relay (TURN)" if applicable |
+| Case with enrolled references | `/cases/[id]/references` | After enrollment completes | Show `enrolled` badge on each reference card |
+| New sighting alert | Bell icon + action queue | Within 5 s of walking past camera | Show timestamp and confidence band |
+| Review and confirm | Review sheet | After first reviewer confirms | Show "Awaiting second approval" state |
+| Journey view | `/cases/[id]/journey` | After both approvals | Show multi-segment Viterbi path on map |
+| Case report | Modal or `/reports/[id]` | After `POST /reports/case/:id` | Show PDF preview and SHA-256 hash |
+| Audit chain verify | `/admin/audit` | After clicking "Verify chain" | Show `integrity: ok` |
+
+> [!IMPORTANT]
+> Capture at 1920 × 1080 minimum. Each capture must show the browser address bar so the route is
+> visible. Annotate BLOCKED scenes in the recording with a text overlay.
+
+---
+
+## Best-path demo (happy path)
 
 ### Scene 0 — Health check (2 min)
 
 ```bash
-# Confirm all services ready
-curl -s http://localhost:4000/health/ready | jq .
-# Expected: { "status": "ok", "details": { ... } }
+curl -s $BASE_URL/health/ready | jq .
+# → { "status": "ok", "details": { … } }
 
-curl -s http://localhost:4000/api/v1/models | jq '.data[] | {name, version, status}'
-# Expected: at least one entry with "status": "active"
+curl -s $BASE_URL/api/v1/models | jq '.data[] | {name, version, status}'
+# → at least one record with "status": "active"
 ```
 
-Open `http://localhost:3000`. Sign in as admin. Navigate to **Admin → System** (shows build SHA and
-service status). Confirm the status dot is green.
+**Narration:** "All five services are ready. A calibrated fusion model is active, so automatic
+verification will run on high-confidence candidates."
 
 ---
 
 ### Scene 1 — Camera registration and consent (5 min)
 
-1. Navigate to **Cameras → Map**.
-2. Click **Add camera** → fill RTSP URL, name, FOV heading, FOV angle.
-3. Click the placed marker to open the detail modal.
-4. Click **Consent** tab → **Grant consent** → confirm purpose `investigation`, valid for 90 days.
-   - Consent badge turns green; AI processing is now enabled.
-5. Show **Topology** tab → drag an edge between two cameras to record a walkable path.
+1. **Admin → Cameras → Map** — click **Add camera**.
+2. Fill name, RTSP URL (or mobile stream URL), drag pin to real location, set FOV heading/angle.
+3. Open camera detail → **Consent** tab → **Grant consent**, purpose `investigation`, 90 days.
+   - Consent badge turns green; `cam_{id}_ai` path is provisioned in MediaMTX.
+4. **Topology** tab → draw an edge to a second camera to record a walkable corridor.
 
-> [!IMPORTANT]
-> The map pin is dragged to a real GPS coordinate. Clock sync is performed automatically every 5 min;
-> `ClockCard` shows last sync time and flags stale (> 15 min) in amber.
+📷 *Capture:* map with placed marker and FOV cone; consent badge.
 
 ---
 
 ### Scene 2 — Case creation and reference enrollment (5 min)
 
-1. Navigate to **Cases → New case**.
-2. Fill: description, incident time, map pin.
-3. Click **Create** (case is now `draft`).
-4. Open the case → **References** tab → upload 1–5 photos of the subject.
-   - Upload validates file type (magic bytes), dimensions (≥ 160 px), size (≤ 8 MB).
-   - Each photo is sanitised (EXIF stripped, max 2048 px JPEG, SHA-256 hash).
-   - **Instant check** (`POST /cases/:id/references/check`) runs against the watchlist; nothing is
-     stored if no match found.
-   - On acceptance, enrollment is queued; the reference card shows `enrolling` → `enrolled`.
-5. Click **Activate case** (requires at least one enrolled reference).
-   - Case moves to `active`; tracking begins; the watchlist badge appears.
+1. **Cases → New case** — fill description, incident time, location pin → **Create**.
+2. Case is `draft`; navigate to **References** tab → upload 1–5 photos.
+   - Validation: file type (magic bytes), dimensions (≥ 160 px), size (≤ 8 MB).
+   - Each photo: EXIF stripped, max 2048 px JPEG, SHA-256 hash stored.
+   - **Instant check** (`POST /cases/:id/references/check`) — nothing stored; "No match found".
+   - Card shows `enrolling` spinner → `enrolled` after background job.
+3. Click **Activate case** (requires ≥ 1 enrolled reference).
+
+📷 *Capture:* reference card with `enrolled` badge; case header with `active` state.
 
 ---
 
-### Scene 3 — Live detection and candidate (5 min, requires live camera)
+### Scene 3 — Live detection (5 min)
 
-> [!WARNING]
-> This scene requires a live RTSP stream or an approved mobile device publishing.
-> **BLOCKED** without live footage.
+> **BLOCKED** — requires live RTSP camera stream and enrolled reference photos.
+> Record this scene only when physical hardware is available.
 
-1. Open a second browser tab at **Cameras → [Camera name] → Live**.
-   - The WHEP player connects; latency chip shows.
-2. Walk the subject in front of the camera.
-3. In the **Admin → Jobs** panel, observe `db-flush` and sampling metrics in Grafana.
-4. Within ≤ 5 s (p95 budget), an **Alert** bell increments.
-5. Navigate to **Command Center**.
-   - The candidate appears in the **Action queue** with band `Possible match — High confidence`.
-   - The sighting map marker appears on the camera location.
+1. Walk subject past the consented camera.
+2. The sampler captures frames at 2–8 fps; motion gate passes; Kafka pointer published.
+3. ML pipeline: detect → gate → embed → match → fuse → corroborate → emit candidate.
+4. **Alert bell increments** within 5 s (p95 budget from `docs/PERFORMANCE.md`).
+
+📷 *Capture:* alert bell with count badge; action queue entry.
 
 ---
 
 ### Scene 4 — Human review and four-eyes approval (5 min)
 
-1. Click the candidate in the action queue → **Review** sheet opens.
-   - Shows: detected crop, reference thumbnail, fusion score with band, trail similarity score, pose
-     weight used, score explanation (which features contributed), runner-up margin.
-2. As `reviewer` account: click **Confirm match**.
-   - Requires a second approval (four-eyes guard). System shows "Awaiting second approval".
-3. Switch to second `reviewer` account → approve.
-   - Sighting is confirmed; `SightingConfirmed` event emitted.
-   - Case journey tab updates: new segment added.
-   - If the sighting crop meets quality gates, it may promote to a reference (admin permission).
+1. Click candidate in action queue → **Review** sheet.
+   - Shows: crop, reference thumbnail, fusion score with band, trail similarity, pose weight,
+     score explanation, runner-up margin.
+2. **Reviewer 1**: click **Confirm match** — status changes to "Awaiting second approval".
+3. **Reviewer 2**: approve — `SightingConfirmed` event emitted; journey segment created.
+
+📷 *Capture:* review sheet showing score explanation; "Awaiting second approval" state.
 
 ---
 
 ### Scene 5 — Journey reconstruction (3 min)
 
-1. Navigate to **Cases → [Case] → Journey**.
-2. Show the Viterbi-reconstructed best path across cameras with timestamps, dwell times, and
-   merged segments.
-3. Show the confidence band of each segment hop.
-4. Click **Replay** on the timeline to step through sightings in chronological order.
+1. **Cases → [Case] → Journey** — Viterbi best path, timestamps, dwell times, merged segments.
+2. Confidence band visible on each hop. Impossible edges (clock plausibility fail) are absent.
+3. **Replay** control steps through sightings chronologically.
+
+📷 *Capture:* journey map with multi-segment path.
 
 ---
 
-### Scene 6 — Verification auto-tier (3 min, requires calibrated artifact)
+### Scene 6 — Verification auto-tier (3 min)
 
-1. Navigate to **Admin → Settings → Verification**.
-   - Show thresholds: `autoAccept`, `autoAcceptPrecisionLower`, `spotCheckRate`.
-   - Show readiness: all five gate conditions (calibrated model, no drift, consent, review quota,
-     segment gap).
-2. If the readiness gate is green, show an auto-verified sighting in the sighting list (green `V`
-   badge vs human `✓` badge).
-3. Navigate to **Admin → Models → Monitoring** → show PSI drift chart and last 7 days of precision.
+1. **Admin → Settings → Verification** — show threshold sliders and readiness gate.
+2. If gate is green: show an auto-verified sighting (green `V` badge vs human `✓`).
+3. **Admin → Models → Monitoring** — PSI drift chart and 7-day precision trend.
+
+📷 *Capture:* readiness gate status row; sighting list with auto-verify badge.
 
 ---
 
-### Scene 7 — Model shadow and promotion (3 min)
+### Scene 7 — Shadow model status (3 min)
 
-1. Navigate to **Admin → Models → Shadow**.
-   - Show the shadow run table: agreement rate, false-positive delta, days running.
-   - Show promotion gates: shadow days, regression, Phase 51d gates, step-up.
-2. Walk through the promotion flow (do NOT actually promote in demo unless a new artifact is ready):
-   ```
-   POST /api/v1/admin/models/:name/:version/promote  (step-up required)
-   POST /api/v1/admin/models/:name/:version/reject
-   ```
-3. Show the rollback button in the **Models** list (requires previous active version).
+1. **Admin → Models → Shadow** — show agreement rate, false-positive delta, days running.
+2. Walk through promotion gates checklist (do NOT promote unless a new artifact is ready).
+
+📷 *Capture:* shadow tab with gate checklist.
 
 ---
 
 ### Scene 8 — Compliance and audit (3 min)
 
-1. Navigate to **Admin → Audit** → show the hash-chained ledger, search by event type.
-2. Click **Verify chain** → confirm result: `integrity: "ok"`.
-3. Navigate to **Admin → Compliance** → show retention policy, legal hold toggle on a closed case,
-   data-request queue.
-4. Show `docs/RECOVERY.md`: RPO 4 h, RTO 8 h, backup age on `GET /health/ready`.
+1. **Admin → Audit** — hash-chained ledger; click **Verify chain** → `integrity: ok`.
+2. **Admin → Compliance** — retention policy, legal hold toggle, data-request queue.
+
+📷 *Capture:* audit verify result; compliance page.
 
 ---
 
-### Scene 9 — Case closure (2 min, investigator role)
+### Scene 9 — Case closure (2 min)
 
-1. As `investigator`: open **Cases → [Case] → Overview → Close case** (step-up required).
-2. Confirm: case moves to `closed`; trail vectors and hard negatives are deleted from Pinecone;
-   retention clock starts (default 90 days).
-3. Show audit entry: `CaseClosed` with actor and timestamp.
+1. **Investigator** account → **Cases → [Case] → Close case** (step-up required).
+2. Case → `closed`; Pinecone vectors deleted; retention clock starts.
+3. Audit entry: `CaseClosed` with actor and timestamp.
+
+📷 *Capture:* case status badge `closed`; audit entry.
 
 ---
 
-### Scene 10 — Evaluation results summary (5 min)
+### Scene 10 — Evaluation results (5 min)
 
-Navigate to `docs/RESULTS.md` (generated by this phase). Present:
-- Face eval: LFW verification accuracy, IJB-C TAR at FAR — **BLOCKED** (datasets not downloaded).
-- Re-ID eval: Rank-1 / mAP on Market-1501 / MSMT17 / Campus — **BLOCKED**.
-- System eval: Configurations A–D precision/recall/F1, ECE, auto-verify tier — **BLOCKED**.
-- Ablation: component contribution table — **BLOCKED**.
+Navigate to `docs/RESULTS.md` → present metric tables. All numeric cells are **BLOCKED** (datasets
+not downloaded, model weights not pinned). Present the statistical framework and re-run commands
+so the evaluator can reproduce results when data is available.
 
-Present the statistical framework: 5 seeds, 1000-resample bootstrap, McNemar + Holm-Bonferroni.
-Explain that all numeric cells will be filled when the dataset licence is obtained and GPU training
-completes (Phase 10 prerequisite gate).
+📷 *Capture:* `docs/RESULTS.md` open in a text editor or rendered HTML.
+
+---
+
+## Failure-case demo (one honest failure)
+
+### Failure: Reference photo too low quality
+
+1. Upload a photo with face smaller than 160 px.
+2. Expected: HTTP 422 `REFERENCE_TOO_SMALL` with `details.minDimension: 160`.
+3. Show the toast: "Photo rejected — face too small for reliable embedding".
+4. Upload a compliant photo — it enrolls successfully.
+
+**Narration:** "The quality gate rejects borderline evidence. This prevents low-quality vectors
+from polluting the embedding space and producing false positives."
 
 ---
 
 ## Rehearsal checklist
 
-Before the live demo, run through each scene with the full stack locally.
-Record timing and any BLOCKED items in the table below.
+Run `scripts/rehearsal/run.ts` on staging the day before. Expected log:
 
-| Scene | Description | Expected duration | Rehearsal result | BLOCKED? |
-|---|---|---|---|---|
-| 0 | Health check | 2 min | | |
-| 1 | Camera + consent | 5 min | | |
-| 2 | Case + references | 5 min | | |
-| 3 | Live detection | 5 min | BLOCKED (no live camera) | ✓ |
-| 4 | Human review + four-eyes | 5 min | | |
-| 5 | Journey reconstruction | 3 min | | |
-| 6 | Auto-verify tier | 3 min | | |
-| 7 | Shadow + promotion | 3 min | | |
-| 8 | Compliance + audit | 3 min | | |
-| 9 | Case closure | 2 min | | |
-| 10 | Eval results | 5 min | BLOCKED (datasets) | ✓ |
-| **Total** | | **41 min** | | |
+| Step ID | Description | Expected ≤ ms | BLOCKED? |
+|---|---|---|---|
+| S00_health_check | Services ready, active model | 500 | — |
+| S01_camera_consent | Register camera + consent | 1 500 | — |
+| S02_case_references | Create case + upload references | — | ✓ (live photo) |
+| S03_live_detection | Walk subject, alert fires | 5 000 | ✓ (live camera) |
+| S04_review_confirm | Four-eyes confirmation | — | ✓ (live sighting) |
+| S05_journey | Journey has ≥ 1 segment | — | ✓ (depends S03/4) |
+| S06_auto_verify | Readiness gate status | 500 | — |
+| S07_shadow_status | Shadow reports listed | 500 | — |
+| S08_audit_verify | Chain integrity ok | 1 000 | — |
+| S09_case_close | Case closed, vectors deleted | — | ✓ (step-up) |
+| S10_paper_tables | Paper tables exported | 2 000 | — |
+
+Actual timings are written to `docs/rehearsal-log.jsonl`. Every BLOCKED item must be narrated
+honestly during the demo.
 
 ---
 
-## Known BLOCKED items for the live demo
+## BLOCKED items summary
 
 | Item | Reason | Unblock |
 |---|---|---|
-| Live camera RTSP stream (Scene 3) | No physical CCTV or mobile device connected | Connect a camera; approve device in admin |
-| Brevo email alerts | `BREVO_API_KEY` not set | Set secret in `.env` |
-| Google / GitHub OAuth login | OAuth credentials not set | Set `GOOGLE_CLIENT_ID/SECRET`, `GITHUB_CLIENT_ID/SECRET` |
-| Evaluation metric tables (Scene 10) | LFW, IJB-C, Market-1501, MSMT17, campus datasets not downloaded; model weights not pinned | Complete Phase 10 data collection and licensing |
-| Staging cloud deploy | No staging server or domain configured | Provision server, run `scripts/release.sh` |
-| TURN relay test | No coturn server reachable from mobile data | Deploy coturn, set `TURN_*` vars |
+| Live camera RTSP stream | No physical CCTV / mobile device | Connect a camera; approve device in Admin |
+| Reference photos (Scenes 2–5) | Real JPEG files required | Provide consented photos |
+| Brevo email alerts | `BREVO_API_KEY` not set | Add secret to `.env.staging` |
+| Google / GitHub OAuth | Credentials not set | Add `GOOGLE_*` / `GITHUB_*` to `.env.staging` |
+| Evaluation metric tables | Datasets not downloaded; weights not pinned | Complete Phase 10 |
+| Staging cloud deploy | No server or domain configured | Provision server; run `scripts/release.sh` |
+| TURN relay mobile test | No coturn server reachable from mobile data | Deploy coturn; set `TURN_*` vars |
 
 ---
 
 ## Rollback during demo
 
-If the API or ML service crashes mid-demo:
-
 ```powershell
-# Restart API and worker
+# API / worker crash
 pnpm --filter backend dev
 
-# Restart ML
+# ML service crash
 node scripts/run-ml.mjs uvicorn
 
-# Check health
+# Health check
 curl http://localhost:4000/health/ready
+
+# Model rollback (step-up required)
+# POST /api/v1/admin/models/:name/:version/rollback
+# Or: Admin → Models → [model] → Rollback
 ```
 
-If a model activation causes inference errors:
-```bash
-# Roll back via UI: Admin → Models → [model] → Rollback
-# Or via API (step-up required):
-POST /api/v1/admin/models/:name/:version/rollback
-```
-
-Full disaster recovery: see `docs/RECOVERY.md` and `scripts/rollback.sh`.
+Full disaster recovery: `docs/RECOVERY.md` and `scripts/rollback.sh`.

@@ -1,0 +1,2070 @@
+{
+  "generatedAt": "2026-11-30T09:30:49.937Z",
+  "sourceFiles": [
+    "E:\\Projects\\Active\\sentinelvision\\docs\\TESTING.md",
+    "E:\\Projects\\Active\\sentinelvision\\docs\\RESULTS.md"
+  ],
+  "tables": [
+    {
+      "title": "Phase test results (TESTING.md § Results log)",
+      "headers": [
+        "Phase",
+        "Date",
+        "Tests run",
+        "Result",
+        "Notes"
+      ],
+      "rows": [
+        {
+          "Phase": {
+            "raw": "01",
+            "value": 1,
+            "blocked": false
+          },
+          "Date": {
+            "raw": "2026-11-28",
+            "value": 2026,
+            "blocked": false
+          },
+          "Tests run": {
+            "raw": "`pnpm lint`, `pnpm test`, `pnpm build`, health checks on ports 3000/4000/8000",
+            "value": "`pnpm lint`, `pnpm test`, `pnpm build`, health checks on ports 3000/4000/8000",
+            "blocked": false
+          },
+          "Result": {
+            "raw": "Passed",
+            "value": "Passed",
+            "blocked": false
+          },
+          "Notes": {
+            "raw": "1 test per app (backend, frontend, ml-service); remote CI push BLOCKED (no remote)",
+            "value": 1,
+            "blocked": false
+          }
+        },
+        {
+          "Phase": {
+            "raw": "02",
+            "value": 2,
+            "blocked": false
+          },
+          "Date": {
+            "raw": "2026-11-28",
+            "value": 2026,
+            "blocked": false
+          },
+          "Tests run": {
+            "raw": "`docker compose up`, `create-topics.sh` x2, Kafka round-trip, `pnpm lint`, `pnpm test` (Redis DB 15 isolation)",
+            "value": "`docker compose up`, `create-topics.sh` x2, Kafka round-trip, `pnpm lint`, `pnpm test` (Redis DB 15 isolation)",
+            "blocked": false
+          },
+          "Result": {
+            "raw": "Passed",
+            "value": "Passed",
+            "blocked": false
+          },
+          "Notes": {
+            "raw": "Both containers healthy; 10 topics idempotent; remote CI push BLOCKED (no remote)",
+            "value": "Both containers healthy; 10 topics idempotent; remote CI push BLOCKED (no remote)",
+            "blocked": false
+          }
+        },
+        {
+          "Phase": {
+            "raw": "03",
+            "value": 3,
+            "blocked": false
+          },
+          "Date": {
+            "raw": "2026-11-28",
+            "value": 2026,
+            "blocked": false
+          },
+          "Tests run": {
+            "raw": "`env.schema.spec.ts` (4), `mongo-repository.spec.ts` (Atlas), `pinecone.adapter.spec.ts` (`test` ns), `cloudinary.adapter.spec.ts` (authenticated upload + signed URL + delete), `infra:pinecone` x2, startup ping",
+            "value": "`env.schema.spec.ts` (4), `mongo-repository.spec.ts` (Atlas), `pinecone.adapter.spec.ts` (`test` ns), `cloudinary.adapter.spec.ts` (authenticated upload + signed URL + delete), `infra:pinecone` x2, startup ping",
+            "blocked": false
+          },
+          "Result": {
+            "raw": "Passed",
+            "value": "Passed",
+            "blocked": false
+          },
+          "Notes": {
+            "raw": "All 9 backend tests passed (Mongo, Pinecone, Cloudinary, Redis DB 15, unit)",
+            "value": "All 9 backend tests passed (Mongo, Pinecone, Cloudinary, Redis DB 15, unit)",
+            "blocked": false
+          }
+        },
+        {
+          "Phase": {
+            "raw": "03b",
+            "value": 3,
+            "blocked": false
+          },
+          "Date": {
+            "raw": "2026-11-28",
+            "value": 2026,
+            "blocked": false
+          },
+          "Tests run": {
+            "raw": "`migrate:up/status/drift/down` on clean Atlas DB, `migration-helpers.spec.ts`, `index-drift.spec.ts`, `migration-lock.spec.ts` (concurrent Redis lock)",
+            "value": "`migrate:up/status/drift/down` on clean Atlas DB, `migration-helpers.spec.ts`, `index-drift.spec.ts`, `migration-lock.spec.ts` (concurrent Redis lock)",
+            "blocked": false
+          },
+          "Result": {
+            "raw": "Passed",
+            "value": "Passed",
+            "blocked": false
+          },
+          "Notes": {
+            "raw": "All 12 backend tests passed; drift check catches manual index; lock prevents double-apply",
+            "value": "All 12 backend tests passed; drift check catches manual index; lock prevents double-apply",
+            "blocked": false
+          }
+        },
+        {
+          "Phase": {
+            "raw": "04",
+            "value": 4,
+            "blocked": false
+          },
+          "Date": {
+            "raw": "2026-11-28",
+            "value": 2026,
+            "blocked": false
+          },
+          "Tests run": {
+            "raw": "`security-versioning.e2e-spec.ts` (2), `logging-request-id.e2e-spec.ts` (2), `envelope-errors.e2e-spec.ts` (6), `validation.e2e-spec.ts` (3), `health-readiness.e2e-spec.ts` (3), `swagger-shutdown.e2e-spec.ts` (2)",
+            "value": "`security-versioning.e2e-spec.ts` (2), `logging-request-id.e2e-spec.ts` (2), `envelope-errors.e2e-spec.ts` (6), `validation.e2e-spec.ts` (3), `health-readiness.e2e-spec.ts` (3), `swagger-shutdown.e2e-spec.ts` (2)",
+            "blocked": false
+          },
+          "Result": {
+            "raw": "Passed",
+            "value": "Passed",
+            "blocked": false
+          },
+          "Notes": {
+            "raw": "18/18 e2e tests passed; `/api/v1/health` p95 < 50ms; `/health/ready` 503 when Redis unreachable; Authorization redacted",
+            "value": 18,
+            "blocked": false
+          }
+        },
+        {
+          "Phase": {
+            "raw": "05",
+            "value": 5,
+            "blocked": false
+          },
+          "Date": {
+            "raw": "2026-11-28",
+            "value": 2026,
+            "blocked": false
+          },
+          "Tests run": {
+            "raw": "`cache.spec.ts` (2: 50-caller stampede + O(1) list version), `redis-lock.spec.ts` (1), `queue-factory.spec.ts` (1), `base-processor.spec.ts` (2: 3-attempt retry + final failure), `base-publisher.spec.ts` (2), `write-behind-buffer.spec.ts` (2: 100 increments + crash recovery)",
+            "value": "`cache.spec.ts` (2: 50-caller stampede + O(1) list version), `redis-lock.spec.ts` (1), `queue-factory.spec.ts` (1), `base-processor.spec.ts` (2: 3-attempt retry + final failure), `base-publisher.spec.ts` (2), `write-behind-buffer.spec.ts` (2: 100 increments + crash recovery)",
+            "blocked": false
+          },
+          "Result": {
+            "raw": "Passed",
+            "value": "Passed",
+            "blocked": false
+          },
+          "Notes": {
+            "raw": "All 19 unit/integration tests + 18 e2e tests passed against real Redis",
+            "value": "All 19 unit/integration tests + 18 e2e tests passed against real Redis",
+            "blocked": false
+          }
+        },
+        {
+          "Phase": {
+            "raw": "05b",
+            "value": 5,
+            "blocked": false
+          },
+          "Date": {
+            "raw": "2026-11-28",
+            "value": 2026,
+            "blocked": false
+          },
+          "Tests run": {
+            "raw": "`unit-of-work.spec.ts` (1: Atlas tx commit & abort), `base-use-case.spec.ts` (1), `outbox-delivery.spec.ts` (4: crash recovery, 2-worker race, stale claim reclaim, permanent failure + metrics), `worker:start` boot check",
+            "value": "`unit-of-work.spec.ts` (1: Atlas tx commit & abort), `base-use-case.spec.ts` (1), `outbox-delivery.spec.ts` (4: crash recovery, 2-worker race, stale claim reclaim, permanent failure + metrics), `worker:start` boot check",
+            "blocked": false
+          },
+          "Result": {
+            "raw": "Passed",
+            "value": "Passed",
+            "blocked": false
+          },
+          "Notes": {
+            "raw": "All 25 unit/integration tests + 18 e2e tests passed against real Atlas & Redis",
+            "value": "All 25 unit/integration tests + 18 e2e tests passed against real Atlas & Redis",
+            "blocked": false
+          }
+        },
+        {
+          "Phase": {
+            "raw": "06",
+            "value": 6,
+            "blocked": false
+          },
+          "Date": {
+            "raw": "2026-11-28",
+            "value": 2026,
+            "blocked": false
+          },
+          "Tests run": {
+            "raw": "`test_health.py` (1), `test_namespace_isolation.py` (1), `test_settings_and_errors.py` (2), `test_readiness.py` (2: real Redis/Kafka/Pinecone + 503 on unreachable Redis), `test_service_auth.py` (1), `test_model_registry.py` (2), `test_pipeline_runner.py` (2)",
+            "value": "`test_health.py` (1), `test_namespace_isolation.py` (1), `test_settings_and_errors.py` (2), `test_readiness.py` (2: real Redis/Kafka/Pinecone + 503 on unreachable Redis), `test_service_auth.py` (1), `test_model_registry.py` (2), `test_pipeline_runner.py` (2)",
+            "blocked": false
+          },
+          "Result": {
+            "raw": "Passed",
+            "value": "Passed",
+            "blocked": false
+          },
+          "Notes": {
+            "raw": "11/11 pytest tests + ruff check passed",
+            "value": 11,
+            "blocked": false
+          }
+        },
+        {
+          "Phase": {
+            "raw": "07",
+            "value": 7,
+            "blocked": false
+          },
+          "Date": {
+            "raw": "2026-11-28",
+            "value": 2026,
+            "blocked": false
+          },
+          "Tests run": {
+            "raw": "`pnpm --filter frontend lint`, `typecheck`, `test` (`page.test.tsx`, `api-client.test.ts`, `shared-components.test.tsx`), `build`, `test:e2e` (`shell.spec.ts` desktop 1280px & mobile 390px)",
+            "value": "`pnpm --filter frontend lint`, `typecheck`, `test` (`page.test.tsx`, `api-client.test.ts`, `shared-components.test.tsx`), `build`, `test:e2e` (`shell.spec.ts` desktop 1280px & mobile 390px)",
+            "blocked": false
+          },
+          "Result": {
+            "raw": "Passed",
+            "value": "Passed",
+            "blocked": false
+          },
+          "Notes": {
+            "raw": "9/9 Vitest unit tests + 6/6 Playwright E2E tests passed; Lighthouse CLI not installed locally",
+            "value": 9,
+            "blocked": false
+          }
+        },
+        {
+          "Phase": {
+            "raw": "07b",
+            "value": 7,
+            "blocked": false
+          },
+          "Date": {
+            "raw": "2026-11-28",
+            "value": 2026,
+            "blocked": false
+          },
+          "Tests run": {
+            "raw": "`pnpm --filter frontend lint` (+ `no-restricted-imports` check), `typecheck`, `test` (17 unit), `build`, `test:e2e` (`shell.spec.ts` + `rendering.spec.ts`), live API + Redis stop/start slot isolation check",
+            "value": "`pnpm --filter frontend lint` (+ `no-restricted-imports` check), `typecheck`, `test` (17 unit), `build`, `test:e2e` (`shell.spec.ts` + `rendering.spec.ts`), live API + Redis stop/start slot isolation check",
+            "blocked": false
+          },
+          "Result": {
+            "raw": "Passed",
+            "value": "Passed",
+            "blocked": false
+          },
+          "Notes": {
+            "raw": "17/17 Vitest + 10/10 Playwright E2E passed; CLS < 0.1; Redis stop broke only `@system` slot and Retry recovered",
+            "value": 17,
+            "blocked": false
+          }
+        },
+        {
+          "Phase": {
+            "raw": "08",
+            "value": 8,
+            "blocked": false
+          },
+          "Date": {
+            "raw": "2026-11-28",
+            "value": 2026,
+            "blocked": false
+          },
+          "Tests run": {
+            "raw": "`pnpm contracts:export`, `pnpm contracts:gen`, `git diff --exit-code` drift check, `event-contracts.spec.ts` (7), `test_event_contracts.py` (6), `pnpm --filter backend build/lint`, `pnpm --filter frontend lint/typecheck/test/build`, `pnpm test:ml`, `pnpm lint:ml`, `pnpm format:check`",
+            "value": "`pnpm contracts:export`, `pnpm contracts:gen`, `git diff --exit-code` drift check, `event-contracts.spec.ts` (7), `test_event_contracts.py` (6), `pnpm --filter backend build/lint`, `pnpm --filter frontend lint/typecheck/test/build`, `pnpm test:ml`, `pnpm lint:ml`, `pnpm format:check`",
+            "blocked": false
+          },
+          "Result": {
+            "raw": "Passed",
+            "value": "Passed",
+            "blocked": false
+          },
+          "Notes": {
+            "raw": "0 OpenAPI/client drift; 7/7 backend + 17/17 ML pytest contract tests passed",
+            "value": 0,
+            "blocked": false
+          }
+        },
+        {
+          "Phase": {
+            "raw": "09",
+            "value": 9,
+            "blocked": false
+          },
+          "Date": {
+            "raw": "2026-11-28",
+            "value": 2026,
+            "blocked": false
+          },
+          "Tests run": {
+            "raw": "`trace-propagation.spec.ts` (2), `metrics.spec.ts` (1), `slow-log.spec.ts` (1), `test_metrics.py` (1), `docker compose --profile observability config`, `pnpm --filter backend build/lint`, `pnpm --filter frontend lint/typecheck/test`, `pnpm test:ml`, `pnpm lint:ml`, `pnpm format:check`",
+            "value": "`trace-propagation.spec.ts` (2), `metrics.spec.ts` (1), `slow-log.spec.ts` (1), `test_metrics.py` (1), `docker compose --profile observability config`, `pnpm --filter backend build/lint`, `pnpm --filter frontend lint/typecheck/test`, `pnpm test:ml`, `pnpm lint:ml`, `pnpm format:check`",
+            "blocked": false
+          },
+          "Result": {
+            "raw": "Passed",
+            "value": "Passed",
+            "blocked": false
+          },
+          "Notes": {
+            "raw": "All unit, API, lint, build, and compose config checks passed; live Prometheus/Grafana container scrape not started in this run",
+            "value": "All unit, API, lint, build, and compose config checks passed; live Prometheus/Grafana container scrape not started in this run",
+            "blocked": false
+          }
+        },
+        {
+          "Phase": {
+            "raw": "10",
+            "value": 10,
+            "blocked": false
+          },
+          "Date": {
+            "raw": "2026-11-28",
+            "value": 2026,
+            "blocked": false
+          },
+          "Tests run": {
+            "raw": "`research/tests/test_verify_manifest.py` (2)",
+            "value": "`research/tests/test_verify_manifest.py` (2)",
+            "blocked": false
+          },
+          "Result": {
+            "raw": "BLOCKED (partial)",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "Notes": {
+            "raw": "`ManifestVerifier` unit tests passed; real consented multi-day recording, signed consent register, CVAT annotations, and encrypted footage storage are BLOCKED pending physical capture",
+            "value": "`ManifestVerifier` unit tests passed; real consented multi-day recording, signed consent register, CVAT annotations, and encrypted footage storage are BLOCKED pending physical capture",
+            "blocked": false
+          }
+        },
+        {
+          "Phase": {
+            "raw": "11",
+            "value": 11,
+            "blocked": false
+          },
+          "Date": {
+            "raw": "2026-11-28",
+            "value": 2026,
+            "blocked": false
+          },
+          "Tests run": {
+            "raw": "`research/tests/test_feasibility_harness.py` (3)",
+            "value": "`research/tests/test_feasibility_harness.py` (3)",
+            "blocked": false
+          },
+          "Result": {
+            "raw": "BLOCKED (partial)",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "Notes": {
+            "raw": "Feasibility math/CSV harness unit tests passed; real-footage gate pass rates, AUC/EER, and GPU FP32/FP16 benchmarks are BLOCKED pending Phase 10 footage & pinned weights",
+            "value": "Feasibility math/CSV harness unit tests passed; real-footage gate pass rates, AUC/EER, and GPU FP32/FP16 benchmarks are BLOCKED pending Phase 10 footage & pinned weights",
+            "blocked": false
+          }
+        },
+        {
+          "Phase": {
+            "raw": "11b",
+            "value": 11,
+            "blocked": false
+          },
+          "Date": {
+            "raw": "2026-11-28",
+            "value": 2026,
+            "blocked": false
+          },
+          "Tests run": {
+            "raw": "`test_experiment_tracking.py` (3: run naming/tag validation, `DatasetManifest.load` tamper detection, real local SQLite `MlflowTracker` params/metrics/artifact/hash round-trip), `docker compose --profile mlflow config`",
+            "value": "`test_experiment_tracking.py` (3: run naming/tag validation, `DatasetManifest.load` tamper detection, real local SQLite `MlflowTracker` params/metrics/artifact/hash round-trip), `docker compose --profile mlflow config`",
+            "blocked": false
+          },
+          "Result": {
+            "raw": "Passed",
+            "value": "Passed",
+            "blocked": false
+          },
+          "Notes": {
+            "raw": "21/21 ML pytest + 5/5 research pytest + ruff passed",
+            "value": 21,
+            "blocked": false
+          }
+        },
+        {
+          "Phase": {
+            "raw": "12",
+            "value": 12,
+            "blocked": false
+          },
+          "Date": {
+            "raw": "2026-11-28",
+            "value": 2026,
+            "blocked": false
+          },
+          "Tests run": {
+            "raw": "`users-repository.spec.ts` (1, Atlas), `password-policy.spec.ts` (3), `mail-adapter.spec.ts` (3), `auth-registration.e2e-spec.ts` (1 full flow: register, anti-enum, single-use verify, 3/hr resend limit, forgot/reset, domain events), `contracts:export` + `contracts:gen`",
+            "value": "`users-repository.spec.ts` (1, Atlas), `password-policy.spec.ts` (3), `mail-adapter.spec.ts` (3), `auth-registration.e2e-spec.ts` (1 full flow: register, anti-enum, single-use verify, 3/hr resend limit, forgot/reset, domain events), `contracts:export` + `contracts:gen`",
+            "blocked": false
+          },
+          "Result": {
+            "raw": "Passed (live Brevo send BLOCKED)",
+            "value": "Passed (live Brevo send BLOCKED)",
+            "blocked": false
+          },
+          "Notes": {
+            "raw": "All unit, Atlas integration, and E2E tests passed; live Brevo email delivery BLOCKED (`BREVO_API_KEY` not set)",
+            "value": "All unit, Atlas integration, and E2E tests passed; live Brevo email delivery BLOCKED (`BREVO_API_KEY` not set)",
+            "blocked": false
+          }
+        },
+        {
+          "Phase": {
+            "raw": "13",
+            "value": 13,
+            "blocked": false
+          },
+          "Date": {
+            "raw": "2026-11-28",
+            "value": 2026,
+            "blocked": false
+          },
+          "Tests run": {
+            "raw": "`token-service.spec.ts` (2), `redis-session-store.spec.ts` (1, Redis DB 15), `auth-login.e2e-spec.ts` (1 full flow: login, `sv_rt` cookie flags, `/me`, refresh rotation, logout immediate invalidation, 5-failure throttle, events), `contracts:export` + `contracts:gen`",
+            "value": "`token-service.spec.ts` (2), `redis-session-store.spec.ts` (1, Redis DB 15), `auth-login.e2e-spec.ts` (1 full flow: login, `sv_rt` cookie flags, `/me`, refresh rotation, logout immediate invalidation, 5-failure throttle, events), `contracts:export` + `contracts:gen`",
+            "blocked": false
+          },
+          "Result": {
+            "raw": "Passed",
+            "value": "Passed",
+            "blocked": false
+          },
+          "Notes": {
+            "raw": "Login 101 ms (< 300 ms budget); all unit, Redis integration, and E2E tests passed",
+            "value": "Login 101 ms (< 300 ms budget); all unit, Redis integration, and E2E tests passed",
+            "blocked": false
+          }
+        },
+        {
+          "Phase": {
+            "raw": "14",
+            "value": 14,
+            "blocked": false
+          },
+          "Date": {
+            "raw": "2026-11-28",
+            "value": 2026,
+            "blocked": false
+          },
+          "Tests run": {
+            "raw": "`auth-sessions.e2e-spec.ts` (1 full flow: `deviceLabel`, `GET /sessions`, `DELETE /sessions/:sid`, role limit eviction `SessionEvicted`, `rt_prev:` reuse detection `AUTH_REFRESH_REUSE`, `PasswordChanged` & `UserDisabled` revocation), `contracts:export` + `contracts:gen`",
+            "value": "`auth-sessions.e2e-spec.ts` (1 full flow: `deviceLabel`, `GET /sessions`, `DELETE /sessions/:sid`, role limit eviction `SessionEvicted`, `rt_prev:` reuse detection `AUTH_REFRESH_REUSE`, `PasswordChanged` & `UserDisabled` revocation), `contracts:export` + `contracts:gen`",
+            "blocked": false
+          },
+          "Result": {
+            "raw": "Passed",
+            "value": "Passed",
+            "blocked": false
+          },
+          "Notes": {
+            "raw": "All E2E, build, lint, and format checks passed against real Atlas & Redis",
+            "value": "All E2E, build, lint, and format checks passed against real Atlas & Redis",
+            "blocked": false
+          }
+        },
+        {
+          "Phase": {
+            "raw": "15",
+            "value": 15,
+            "blocked": false
+          },
+          "Date": {
+            "raw": "2026-11-28",
+            "value": 2026,
+            "blocked": false
+          },
+          "Tests run": {
+            "raw": "`four-eyes.guard.spec.ts` (1 covering all failure modes), `users-repository.spec.ts` (1, Atlas), `rbac-matrix.e2e-spec.ts` (1 full 5-role matrix against real Atlas/Redis + `/auth/permissions` + self/last-admin rules), `contracts:export` + `contracts:gen`",
+            "value": "`four-eyes.guard.spec.ts` (1 covering all failure modes), `users-repository.spec.ts` (1, Atlas), `rbac-matrix.e2e-spec.ts` (1 full 5-role matrix against real Atlas/Redis + `/auth/permissions` + self/last-admin rules), `contracts:export` + `contracts:gen`",
+            "blocked": false
+          },
+          "Result": {
+            "raw": "Passed",
+            "value": "Passed",
+            "blocked": false
+          },
+          "Notes": {
+            "raw": "All unit, Atlas integration, and 5-role E2E matrix tests passed",
+            "value": "All unit, Atlas integration, and 5-role E2E matrix tests passed",
+            "blocked": false
+          }
+        },
+        {
+          "Phase": {
+            "raw": "16",
+            "value": 16,
+            "blocked": false
+          },
+          "Date": {
+            "raw": "2026-11-28",
+            "value": 2026,
+            "blocked": false
+          },
+          "Tests run": {
+            "raw": "`auth-oauth.e2e-spec.ts` (1 full flow: tampered state, unverified email, new viewer, safe linking preserving investigator role, disabled user block, 60s one-time code exchange & reuse rejection, `LoginSucceeded` provider), `contracts:export` + `contracts:gen`",
+            "value": "`auth-oauth.e2e-spec.ts` (1 full flow: tampered state, unverified email, new viewer, safe linking preserving investigator role, disabled user block, 60s one-time code exchange & reuse rejection, `LoginSucceeded` provider), `contracts:export` + `contracts:gen`",
+            "blocked": false
+          },
+          "Result": {
+            "raw": "Passed (live provider login BLOCKED)",
+            "value": "Passed (live provider login BLOCKED)",
+            "blocked": false
+          },
+          "Notes": {
+            "raw": "All E2E, build, lint, and format checks passed; live Google/GitHub browser OAuth BLOCKED (`GOOGLE_*` / `GITHUB_*` credentials not set)",
+            "value": "All E2E, build, lint, and format checks passed; live Google/GitHub browser OAuth BLOCKED (`GOOGLE_*` / `GITHUB_*` credentials not set)",
+            "blocked": false
+          }
+        },
+        {
+          "Phase": {
+            "raw": "17",
+            "value": 17,
+            "blocked": false
+          },
+          "Date": {
+            "raw": "2026-11-28",
+            "value": 2026,
+            "blocked": false
+          },
+          "Tests run": {
+            "raw": "`auth-refresh.test.ts` (2: single-flight 401 refresh + memory-only storage + `canAccess`), `frontend/tests/e2e/auth.spec.ts` (6 Playwright tests against real API: anonymous redirect, LCP < 2.5s, 5 roles, silent refresh on reload, logout, zero tokens in storage)",
+            "value": "`auth-refresh.test.ts` (2: single-flight 401 refresh + memory-only storage + `canAccess`), `frontend/tests/e2e/auth.spec.ts` (6 Playwright tests against real API: anonymous redirect, LCP < 2.5s, 5 roles, silent refresh on reload, logout, zero tokens in storage)",
+            "blocked": false
+          },
+          "Result": {
+            "raw": "Passed",
+            "value": "Passed",
+            "blocked": false
+          },
+          "Notes": {
+            "raw": "19/19 Vitest unit tests + 6/6 Playwright desktop E2E tests passed against live NestJS API + Atlas + Redis",
+            "value": 19,
+            "blocked": false
+          }
+        },
+        {
+          "Phase": {
+            "raw": "18",
+            "value": 18,
+            "blocked": false
+          },
+          "Date": {
+            "raw": "2026-11-28",
+            "value": 2026,
+            "blocked": false
+          },
+          "Tests run": {
+            "raw": "`auth-step-up.e2e-spec.ts` (1 full flow: 403 `AUTH_STEP_UP_REQUIRED`, OTP cooldown/limits, step-up via OTP & password, 5m expiry, `PATCH /users/me`, `POST /users/me/password` revoking other sessions), `profile-stepup.spec.ts` (Playwright `/profile` + `StepUpDialog` retry)",
+            "value": "`auth-step-up.e2e-spec.ts` (1 full flow: 403 `AUTH_STEP_UP_REQUIRED`, OTP cooldown/limits, step-up via OTP & password, 5m expiry, `PATCH /users/me`, `POST /users/me/password` revoking other sessions), `profile-stepup.spec.ts` (Playwright `/profile` + `StepUpDialog` retry)",
+            "blocked": false
+          },
+          "Result": {
+            "raw": "Passed (live Brevo OTP email BLOCKED)",
+            "value": "Passed (live Brevo OTP email BLOCKED)",
+            "blocked": false
+          },
+          "Notes": {
+            "raw": "All backend + Playwright E2E, build, lint, typecheck, and format checks passed; live Brevo OTP email delivery BLOCKED (`BREVO_API_KEY` not set)",
+            "value": "All backend + Playwright E2E, build, lint, typecheck, and format checks passed; live Brevo OTP email delivery BLOCKED (`BREVO_API_KEY` not set)",
+            "blocked": false
+          }
+        },
+        {
+          "Phase": {
+            "raw": "19",
+            "value": 19,
+            "blocked": false
+          },
+          "Date": {
+            "raw": "2026-11-28",
+            "value": 2026,
+            "blocked": false
+          },
+          "Tests run": {
+            "raw": "`ledger-hasher.spec.ts` (3: determinism, nested key-order independence, sensitivity), `audit-ledger.e2e-spec.ts` (1 full flow: auth events via `AuditListener`, 200 concurrent writes with zero gaps/forks, `GET /admin/audit` RBAC + search, `GET /admin/audit/verify` detecting row edit at seq 42 `hash` & row delete at seq 100 `gap`)",
+            "value": "`ledger-hasher.spec.ts` (3: determinism, nested key-order independence, sensitivity), `audit-ledger.e2e-spec.ts` (1 full flow: auth events via `AuditListener`, 200 concurrent writes with zero gaps/forks, `GET /admin/audit` RBAC + search, `GET /admin/audit/verify` detecting row edit at seq 42 `hash` & row delete at seq 100 `gap`)",
+            "blocked": false
+          },
+          "Result": {
+            "raw": "Passed",
+            "value": "Passed",
+            "blocked": false
+          },
+          "Notes": {
+            "raw": "All unit, E2E, build, lint, contract sync, and format checks passed against Atlas & Redis DB 15",
+            "value": "All unit, E2E, build, lint, contract sync, and format checks passed against Atlas & Redis DB 15",
+            "blocked": false
+          }
+        },
+        {
+          "Phase": {
+            "raw": "20",
+            "value": 20,
+            "blocked": false
+          },
+          "Date": {
+            "raw": "2026-11-28",
+            "value": 2026,
+            "blocked": false
+          },
+          "Tests run": {
+            "raw": "`secret-box.spec.ts` (2: AES-256-GCM round-trip, random IVs, tamper detection), `cameras.e2e-spec.ts` (1 full flow: RBAC matrix, encrypted `rtspUrlEncrypted` at rest, `CameraIngestFactory`, Geo bbox query, cached `/cameras/map` p95 < 50 ms across 20 runs, step-up `/reveal-rtsp`, soft delete)",
+            "value": "`secret-box.spec.ts` (2: AES-256-GCM round-trip, random IVs, tamper detection), `cameras.e2e-spec.ts` (1 full flow: RBAC matrix, encrypted `rtspUrlEncrypted` at rest, `CameraIngestFactory`, Geo bbox query, cached `/cameras/map` p95 < 50 ms across 20 runs, step-up `/reveal-rtsp`, soft delete)",
+            "blocked": false
+          },
+          "Result": {
+            "raw": "Passed",
+            "value": "Passed",
+            "blocked": false
+          },
+          "Notes": {
+            "raw": "All unit, E2E, build, lint, contract sync, and format checks passed against Atlas & Redis DB 15",
+            "value": "All unit, E2E, build, lint, contract sync, and format checks passed against Atlas & Redis DB 15",
+            "blocked": false
+          }
+        },
+        {
+          "Phase": {
+            "raw": "21",
+            "value": 21,
+            "blocked": false
+          },
+          "Date": {
+            "raw": "2026-11-28",
+            "value": 2026,
+            "blocked": false
+          },
+          "Tests run": {
+            "raw": "`devices.e2e-spec.ts` (1 full flow: mobile register/verify/login, `aud` isolation, 1-device limit `409`, approve creates linked mobile camera, revoke ends operator sessions), `mobile-devices.spec.ts` (Playwright 390px mobile + 1280px admin live flow)",
+            "value": "`devices.e2e-spec.ts` (1 full flow: mobile register/verify/login, `aud` isolation, 1-device limit `409`, approve creates linked mobile camera, revoke ends operator sessions), `mobile-devices.spec.ts` (Playwright 390px mobile + 1280px admin live flow)",
+            "blocked": false
+          },
+          "Result": {
+            "raw": "Passed (physical phone hardware BLOCKED)",
+            "value": "Passed (physical phone hardware BLOCKED)",
+            "blocked": false
+          },
+          "Notes": {
+            "raw": "All backend + Playwright E2E, build, lint, typecheck, and format checks passed; physical mobile phone hardware test not run (tested at 390x844 mobile viewport in Playwright)",
+            "value": "All backend + Playwright E2E, build, lint, typecheck, and format checks passed; physical mobile phone hardware test not run (tested at 390x844 mobile viewport in Playwright)",
+            "blocked": false
+          }
+        },
+        {
+          "Phase": {
+            "raw": "35",
+            "value": 35,
+            "blocked": false
+          },
+          "Date": {
+            "raw": "2026-11-29",
+            "value": 2026,
+            "blocked": false
+          },
+          "Tests run": {
+            "raw": "`ml-service` `pytest tests` (49/49 passed including `test_kafka_producer.py`, `test_camera_registry.py`, `test_stream_reader.py`, `test_sampling_and_motion.py`, `test_frame_store_and_drops.py`, `test_sampler_redis_kafka.py` against live Redis + Kafka) & `ruff check src tests`",
+            "value": "`ml-service` `pytest tests` (49/49 passed including `test_kafka_producer.py`, `test_camera_registry.py`, `test_stream_reader.py`, `test_sampling_and_motion.py`, `test_frame_store_and_drops.py`, `test_sampler_redis_kafka.py` against live Redis + Kafka) & `ruff check src tests`",
+            "blocked": false
+          },
+          "Result": {
+            "raw": "Passed (live camera RTSP hardware BLOCKED)",
+            "value": "Passed (live camera RTSP hardware BLOCKED)",
+            "blocked": false
+          },
+          "Notes": {
+            "raw": "Verified `frames.raw` keyed by `cameraId`, Redis `frame:{cameraId}:{ts}` TTL 600s, static scene skipping, paused Kafka drop-oldest backpressure, and unconsented camera exclusion; live physical camera RTSP stream not connected",
+            "value": "Verified `frames.raw` keyed by `cameraId`, Redis `frame:{cameraId}:{ts}` TTL 600s, static scene skipping, paused Kafka drop-oldest backpressure, and unconsented camera exclusion; live physical camera RTSP stream not connected",
+            "blocked": false
+          }
+        },
+        {
+          "Phase": {
+            "raw": "36",
+            "value": 36,
+            "blocked": false
+          },
+          "Date": {
+            "raw": "2026-11-29",
+            "value": 2026,
+            "blocked": false
+          },
+          "Tests run": {
+            "raw": "`ml-service` `pytest tests` (61/61 passed including `test_consumer_idempotency_dlq.py`, `test_load_detect_stages.py`, `test_bytetrack_registry.py`, `test_track_state.py`, `test_gate_embed_schedule.py`, `test_pipeline_consumer.py` against live Redis + Kafka) & `ruff check src tests`",
+            "value": "`ml-service` `pytest tests` (61/61 passed including `test_consumer_idempotency_dlq.py`, `test_load_detect_stages.py`, `test_bytetrack_registry.py`, `test_track_state.py`, `test_gate_embed_schedule.py`, `test_pipeline_consumer.py` against live Redis + Kafka) & `ruff check src tests`",
+            "blocked": false
+          },
+          "Result": {
+            "raw": "Passed (live weights & real multi-day clip BLOCKED)",
+            "value": "Passed (live weights & real multi-day clip BLOCKED)",
+            "blocked": false
+          },
+          "Notes": {
+            "raw": "Verified duplicate `evt:{eventId}` idempotency, 3-retry DLQ routing without blocking, manual-commit restart recovery, ByteTrack multi-person IDs, 2-min `TrackState` sweeper, `mf` gate flag, and `tracks.updated` publish; live detector/embedder weights not in `MODEL_DIR`",
+            "value": "Verified duplicate `evt:{eventId}` idempotency, 3-retry DLQ routing without blocking, manual-commit restart recovery, ByteTrack multi-person IDs, 2-min `TrackState` sweeper, `mf` gate flag, and `tracks.updated` publish; live detector/embedder weights not in `MODEL_DIR`",
+            "blocked": false
+          }
+        },
+        {
+          "Phase": {
+            "raw": "37",
+            "value": 37,
+            "blocked": false
+          },
+          "Date": {
+            "raw": "2026-11-29",
+            "value": 2026,
+            "blocked": false
+          },
+          "Tests run": {
+            "raw": "`ml-service` `pytest tests` (69/69 passed including `test_matcher.py`, `test_pose_and_case_score.py`, `test_camera_stats.py`, `test_explain_and_match_stage.py`, `test_match_harness.py`) & `ruff check src tests`",
+            "value": "`ml-service` `pytest tests` (69/69 passed including `test_matcher.py`, `test_pose_and_case_score.py`, `test_camera_stats.py`, `test_explain_and_match_stage.py`, `test_match_harness.py`) & `ruff check src tests`",
+            "blocked": false
+          },
+          "Result": {
+            "raw": "Passed (real validation footage & live Pinecone p95 BLOCKED)",
+            "value": "Passed (real validation footage & live Pinecone p95 BLOCKED)",
+            "blocked": false
+          },
+          "Notes": {
+            "raw": "Hand-computed `S = 0.5*(s1+s2)` & Welford mean/std verified; 200-sample warmup & synthetic cross-camera gap narrowing verified; real annotated validation footage & live Pinecone latency benchmark BLOCKED",
+            "value": "Hand-computed `S = 0.5*(s1+s2)` & Welford mean/std verified; 200-sample warmup & synthetic cross-camera gap narrowing verified; real annotated validation footage & live Pinecone latency benchmark BLOCKED",
+            "blocked": false
+          }
+        },
+        {
+          "Phase": {
+            "raw": "38",
+            "value": 38,
+            "blocked": false
+          },
+          "Date": {
+            "raw": "2026-11-29",
+            "value": 2026,
+            "blocked": false
+          },
+          "Tests run": {
+            "raw": "`ml-service` `pytest tests` (74/74 passed including `test_temporal.py`, `test_plausibility.py`), `ruff check src tests`, & `backend` `context.e2e-spec.ts` (1/1 passed)",
+            "value": "`ml-service` `pytest tests` (74/74 passed including `test_temporal.py`, `test_plausibility.py`), `ruff check src tests`, & `backend` `context.e2e-spec.ts` (1/1 passed)",
+            "blocked": false
+          },
+          "Result": {
+            "raw": "Passed (real annotated multi-camera walk clips BLOCKED)",
+            "value": "Passed (real annotated multi-camera walk clips BLOCKED)",
+            "blocked": false
+          },
+          "Notes": {
+            "raw": "Hand-computed `TemporalScorer`, `HardLogNormalPlausibility` (5s jump=0, short jump=0, 9h gap=0.5, clock-offset degradation, missing context=0.5), and `GET /internal/context` verified; real annotated multi-camera walk clips BLOCKED",
+            "value": "Hand-computed `TemporalScorer`, `HardLogNormalPlausibility` (5s jump=0, short jump=0, 9h gap=0.5, clock-offset degradation, missing context=0.5), and `GET /internal/context` verified; real annotated multi-camera walk clips BLOCKED",
+            "blocked": false
+          }
+        },
+        {
+          "Phase": {
+            "raw": "38b",
+            "value": 38,
+            "blocked": false
+          },
+          "Date": {
+            "raw": "2026-11-29",
+            "value": 2026,
+            "blocked": false
+          },
+          "Tests run": {
+            "raw": "`ml-service` `pytest tests` (83/83 passed including `test_base_training_classes.py`, `test_reid_datasets_and_augment.py`, `test_reid_trainer.py`, `test_reid_evaluator.py`, `test_cross_domain_protocol.py`, `test_reid_export.py`) & `ruff check src tests`",
+            "value": "`ml-service` `pytest tests` (83/83 passed including `test_base_training_classes.py`, `test_reid_datasets_and_augment.py`, `test_reid_trainer.py`, `test_reid_evaluator.py`, `test_cross_domain_protocol.py`, `test_reid_export.py`) & `ruff check src tests`",
+            "blocked": false
+          },
+          "Result": {
+            "raw": "Passed (Market-1501, MSMT17, campus splits & GPU run BLOCKED)",
+            "value": "Passed (Market-1501, MSMT17, campus splits & GPU run BLOCKED)",
+            "blocked": false
+          },
+          "Notes": {
+            "raw": "Verified Template Method `BaseModelTrainer.fit()`, `PKSampler`, `ReidTrainer`, hand-computed CMC/mAP with same-camera exclusion, cross-domain `TrainingPipeline`, and SHA-256 `pending` artifact export; real dataset training & GPU ONNX parity BLOCKED",
+            "value": "Verified Template Method `BaseModelTrainer.fit()`, `PKSampler`, `ReidTrainer`, hand-computed CMC/mAP with same-camera exclusion, cross-domain `TrainingPipeline`, and SHA-256 `pending` artifact export; real dataset training & GPU ONNX parity BLOCKED",
+            "blocked": false
+          }
+        },
+        {
+          "Phase": {
+            "raw": "39",
+            "value": 39,
+            "blocked": false
+          },
+          "Date": {
+            "raw": "2026-11-29",
+            "value": 2026,
+            "blocked": false
+          },
+          "Tests run": {
+            "raw": "`ml-service` `pytest tests` (91/91 passed including `test_fusion_features.py`, `test_fusion_trainer.py`, `test_fusion_calibration.py`, `test_fuse.py`), `ruff check src tests`, & `pnpm --filter backend build`",
+            "value": "`ml-service` `pytest tests` (91/91 passed including `test_fusion_features.py`, `test_fusion_trainer.py`, `test_fusion_calibration.py`, `test_fuse.py`), `ruff check src tests`, & `pnpm --filter backend build`",
+            "blocked": false
+          },
+          "Result": {
+            "raw": "Passed (frozen Phase 10 fusion train/cal splits BLOCKED)",
+            "value": "Passed (frozen Phase 10 fusion train/cal splits BLOCKED)",
+            "blocked": false
+          },
+          "Notes": {
+            "raw": "Verified 7-feature ordering, Logistic & GBT `FusionTrainer`, Isotonic/Platt selection, 15-bin ECE/Brier, Clopper-Pearson thresholds, `FUSION_NOT_READY` 503 refusal, and `ModelsModule`; real dataset Logistic vs GBT report metrics BLOCKED",
+            "value": "Verified 7-feature ordering, Logistic & GBT `FusionTrainer`, Isotonic/Platt selection, 15-bin ECE/Brier, Clopper-Pearson thresholds, `FUSION_NOT_READY` 503 refusal, and `ModelsModule`; real dataset Logistic vs GBT report metrics BLOCKED",
+            "blocked": false
+          }
+        },
+        {
+          "Phase": {
+            "raw": "39b",
+            "value": 39,
+            "blocked": false
+          },
+          "Date": {
+            "raw": "2026-11-29",
+            "value": 2026,
+            "blocked": false
+          },
+          "Tests run": {
+            "raw": "`ml-service` `pytest tests/unit/test_registry_and_integrity.py` (3/3) + `ruff check src tests scripts` + `backend` `models.e2e-spec.ts` (1/1)",
+            "value": "`ml-service` `pytest tests/unit/test_registry_and_integrity.py` (3/3) + `ruff check src tests scripts` + `backend` `models.e2e-spec.ts` (1/1)",
+            "blocked": false
+          },
+          "Result": {
+            "raw": "Passed (live Pinecone index swap BLOCKED)",
+            "value": "Passed (live Pinecone index swap BLOCKED)",
+            "blocked": false
+          },
+          "Notes": {
+            "raw": "Verified SHA-256 tamper block, dim mismatch block, promote/rollback, startup reload, resumable vector rebuild & blue/green swap, and step-up + audit `models.e2e-spec.ts`; live Pinecone index creation/swap BLOCKED",
+            "value": "Verified SHA-256 tamper block, dim mismatch block, promote/rollback, startup reload, resumable vector rebuild & blue/green swap, and step-up + audit `models.e2e-spec.ts`; live Pinecone index creation/swap BLOCKED",
+            "blocked": false
+          }
+        },
+        {
+          "Phase": {
+            "raw": "40",
+            "value": 40,
+            "blocked": false
+          },
+          "Date": {
+            "raw": "2026-11-29",
+            "value": 2026,
+            "blocked": false
+          },
+          "Tests run": {
+            "raw": "`ml-service` Phase 40 tests (`test_thresholds.py`, `test_hard_negatives.py`, `test_corroboration.py`, `test_candidate_emitter.py`, `test_privacy_cleanup.py`, `test_event_contracts.py` — 12/12 passed), `ruff check src tests`, & `backend` `thresholds.e2e-spec.ts` (1/1 passed)",
+            "value": "`ml-service` Phase 40 tests (`test_thresholds.py`, `test_hard_negatives.py`, `test_corroboration.py`, `test_candidate_emitter.py`, `test_privacy_cleanup.py`, `test_event_contracts.py` — 12/12 passed), `ruff check src tests`, & `backend` `thresholds.e2e-spec.ts` (1/1 passed)",
+            "blocked": false
+          },
+          "Result": {
+            "raw": "Passed (real look-alike footage & live Pinecone `hardneg` BLOCKED)",
+            "value": "Passed (real look-alike footage & live Pinecone `hardneg` BLOCKED)",
+            "blocked": false
+          },
+          "Notes": {
+            "raw": "Verified default `ThresholdProfile` migration + `GET /internal/thresholds`, hard-negative `>=0.88` suppression & `[0.65,0.88)` penalty, 2-frame corroboration + high-quality face pass + band-upgrade dedup, `cand:{eventId}:*` 1800s TTL, and 2-min non-match privacy sweep; real look-alike clip BLOCKED",
+            "value": "Verified default `ThresholdProfile` migration + `GET /internal/thresholds`, hard-negative `>=0.88` suppression & `[0.65,0.88)` penalty, 2-frame corroboration + high-quality face pass + band-upgrade dedup, `cand:{eventId}:*` 1800s TTL, and 2-min non-match privacy sweep; real look-alike clip BLOCKED",
+            "blocked": false
+          }
+        },
+        {
+          "Phase": {
+            "raw": "57",
+            "value": 57,
+            "blocked": false
+          },
+          "Date": {
+            "raw": "2026-11-30",
+            "value": 2026,
+            "blocked": false
+          },
+          "Tests run": {
+            "raw": "`ice-servers.service.spec.ts` (2/2), `pnpm --filter backend build`, `pnpm --filter frontend exec tsc --noEmit`",
+            "value": "`ice-servers.service.spec.ts` (2/2), `pnpm --filter backend build`, `pnpm --filter frontend exec tsc --noEmit`",
+            "blocked": false
+          },
+          "Result": {
+            "raw": "Passed (live staging deploy & mobile TURN relay BLOCKED)",
+            "value": "Passed (live staging deploy & mobile TURN relay BLOCKED)",
+            "blocked": false
+          },
+          "Notes": {
+            "raw": "Verified HMAC-SHA1 TURN credential generation, backend build, and frontend typecheck; live staging CD deploy, smoke run, rollback drill, and mobile-data TURN stream BLOCKED (no staging server/domain configured)",
+            "value": "Verified HMAC-SHA1 TURN credential generation, backend build, and frontend typecheck; live staging CD deploy, smoke run, rollback drill, and mobile-data TURN stream BLOCKED (no staging server/domain configured)",
+            "blocked": false
+          }
+        },
+        {
+          "Phase": {
+            "raw": "58",
+            "value": 58,
+            "blocked": false
+          },
+          "Date": {
+            "raw": "2026-11-30",
+            "value": 2026,
+            "blocked": false
+          },
+          "Tests run": {
+            "raw": "`ml-service` `pytest tests/unit/test_phase58_eval.py` (3/3), `ruff check ../eval tests/unit/test_phase58_eval.py`",
+            "value": "`ml-service` `pytest tests/unit/test_phase58_eval.py` (3/3), `ruff check ../eval tests/unit/test_phase58_eval.py`",
+            "blocked": false
+          },
+          "Result": {
+            "raw": "Passed (real LFW, IJB-C, Market-1501, MSMT17, Campus splits BLOCKED)",
+            "value": "Passed (real LFW, IJB-C, Market-1501, MSMT17, Campus splits BLOCKED)",
+            "blocked": false
+          },
+          "Notes": {
+            "raw": "Verified `FaceEvaluator`, `ReidEvaluator`, `CampusEvaluator`, 10-fold verification accuracy, TAR@FAR, CMC/mAP same-camera exclusion, trail similarity summary, and deterministic reproducibility; live dataset & pinned-weight runs BLOCKED",
+            "value": "Verified `FaceEvaluator`, `ReidEvaluator`, `CampusEvaluator`, 10-fold verification accuracy, TAR@FAR, CMC/mAP same-camera exclusion, trail similarity summary, and deterministic reproducibility; live dataset & pinned-weight runs BLOCKED",
+            "blocked": false
+          }
+        },
+        {
+          "Phase": {
+            "raw": "59",
+            "value": 59,
+            "blocked": false
+          },
+          "Date": {
+            "raw": "2026-11-30",
+            "value": 2026,
+            "blocked": false
+          },
+          "Tests run": {
+            "raw": "`ml-service` `pytest tests/unit/test_phase59_eval.py` (3/3), `ruff check ../eval tests/unit/test_phase59_eval.py`",
+            "value": "`ml-service` `pytest tests/unit/test_phase59_eval.py` (3/3), `ruff check ../eval tests/unit/test_phase59_eval.py`",
+            "blocked": false
+          },
+          "Result": {
+            "raw": "Passed (real Phase 10 recordings & live replay BLOCKED)",
+            "value": "Passed (real Phase 10 recordings & live replay BLOCKED)",
+            "blocked": false
+          },
+          "Notes": {
+            "raw": "Verified Configs A-D, auto-verification Clopper-Pearson CI, single-component ablations, IDF1/MOTA, real-time replay tool, 6-scenario breakdown, 1000-resample bootstrap CI, 5-seed summary, and McNemar + Holm-Bonferroni; real annotated test recordings BLOCKED",
+            "value": "Verified Configs A-D, auto-verification Clopper-Pearson CI, single-component ablations, IDF1/MOTA, real-time replay tool, 6-scenario breakdown, 1000-resample bootstrap CI, 5-seed summary, and McNemar + Holm-Bonferroni; real annotated test recordings BLOCKED",
+            "blocked": false
+          }
+        },
+        {
+          "Phase": {
+            "raw": "60",
+            "value": 60,
+            "blocked": false
+          },
+          "Date": {
+            "raw": "2026-11-30",
+            "value": 2026,
+            "blocked": false
+          },
+          "Tests run": {
+            "raw": "No executable code added; delivery docs only. `docs/DEMO.md` and `docs/RESULTS.md` reviewed for consistency with codebase.",
+            "value": "No executable code added; delivery docs only. `docs/DEMO.md` and `docs/RESULTS.md` reviewed for consistency with codebase.",
+            "blocked": false
+          },
+          "Result": {
+            "raw": "Docs pass",
+            "value": "Docs pass",
+            "blocked": false
+          },
+          "Notes": {
+            "raw": "All metric cells BLOCKED pending Phase 10 data collection and trained model weights; DEMO.md rehearsal checklist verified against implemented APIs and UI routes",
+            "value": "All metric cells BLOCKED pending Phase 10 data collection and trained model weights; DEMO.md rehearsal checklist verified against implemented APIs and UI routes",
+            "blocked": false
+          }
+        }
+      ]
+    },
+    {
+      "title": "RESULTS.md — 1.1 LFW verification accuracy",
+      "headers": [
+        "Split",
+        "Accuracy (%)",
+        "σ (5 seeds)",
+        "95 % CI"
+      ],
+      "rows": [
+        {
+          "Split": {
+            "raw": "10-fold mean",
+            "value": 10,
+            "blocked": false
+          },
+          "Accuracy (%)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "σ (5 seeds)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "95 % CI": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "RESULTS.md — 1.2 IJB-C TAR at FAR",
+      "headers": [
+        "FAR",
+        "TAR (%)",
+        "95 % CI"
+      ],
+      "rows": [
+        {
+          "FAR": {
+            "raw": "1 × 10⁻³",
+            "value": 1,
+            "blocked": false
+          },
+          "TAR (%)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "95 % CI": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          }
+        },
+        {
+          "FAR": {
+            "raw": "1 × 10⁻⁴",
+            "value": 1,
+            "blocked": false
+          },
+          "TAR (%)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "95 % CI": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "RESULTS.md — 2.1 Market-1501",
+      "headers": [
+        "Metric",
+        "Value",
+        "95 % CI"
+      ],
+      "rows": [
+        {
+          "Metric": {
+            "raw": "Rank-1 (%)",
+            "value": "Rank-1 (%)",
+            "blocked": false
+          },
+          "Value": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "95 % CI": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          }
+        },
+        {
+          "Metric": {
+            "raw": "mAP (%)",
+            "value": "mAP (%)",
+            "blocked": false
+          },
+          "Value": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "95 % CI": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "RESULTS.md — 2.2 MSMT17",
+      "headers": [
+        "Metric",
+        "Value",
+        "95 % CI"
+      ],
+      "rows": [
+        {
+          "Metric": {
+            "raw": "Rank-1 (%)",
+            "value": "Rank-1 (%)",
+            "blocked": false
+          },
+          "Value": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "95 % CI": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          }
+        },
+        {
+          "Metric": {
+            "raw": "mAP (%)",
+            "value": "mAP (%)",
+            "blocked": false
+          },
+          "Value": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "95 % CI": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "RESULTS.md — 2.3 Campus (your split)",
+      "headers": [
+        "Metric",
+        "Value",
+        "95 % CI"
+      ],
+      "rows": [
+        {
+          "Metric": {
+            "raw": "Rank-1 (%)",
+            "value": "Rank-1 (%)",
+            "blocked": false
+          },
+          "Value": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "95 % CI": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          }
+        },
+        {
+          "Metric": {
+            "raw": "mAP (%)",
+            "value": "mAP (%)",
+            "blocked": false
+          },
+          "Value": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "95 % CI": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          }
+        },
+        {
+          "Metric": {
+            "raw": "Trail similarity AUC (same-day same-person)",
+            "value": "Trail similarity AUC (same-day same-person)",
+            "blocked": false
+          },
+          "Value": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "95 % CI": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          }
+        },
+        {
+          "Metric": {
+            "raw": "Trail similarity AUC (different people)",
+            "value": "Trail similarity AUC (different people)",
+            "blocked": false
+          },
+          "Value": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "95 % CI": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "RESULTS.md — 3.1 Configurations A–D (identical test recordings)",
+      "headers": [
+        "Config",
+        "Precision (%)",
+        "Recall (%)",
+        "F1 (%)",
+        "FMR@1% (%)",
+        "FMR@0.1% (%)",
+        "ECE (15-bin)",
+        "Brier"
+      ],
+      "rows": [
+        {
+          "Config": {
+            "raw": "A — face only",
+            "value": "A — face only",
+            "blocked": false
+          },
+          "Precision (%)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "Recall (%)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "F1 (%)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "FMR@1% (%)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "FMR@0.1% (%)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "ECE (15-bin)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "Brier": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          }
+        },
+        {
+          "Config": {
+            "raw": "B — Re-ID only",
+            "value": "B — Re-ID only",
+            "blocked": false
+          },
+          "Precision (%)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "Recall (%)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "F1 (%)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "FMR@1% (%)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "FMR@0.1% (%)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "ECE (15-bin)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "Brier": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          }
+        },
+        {
+          "Config": {
+            "raw": "C — calibrated fusion",
+            "value": "C — calibrated fusion",
+            "blocked": false
+          },
+          "Precision (%)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "Recall (%)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "F1 (%)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "FMR@1% (%)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "FMR@0.1% (%)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "ECE (15-bin)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "Brier": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          }
+        },
+        {
+          "Config": {
+            "raw": "D — full method",
+            "value": "D — full method",
+            "blocked": false
+          },
+          "Precision (%)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "Recall (%)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "F1 (%)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "FMR@1% (%)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "FMR@0.1% (%)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "ECE (15-bin)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "Brier": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "RESULTS.md — 3.2 Auto-verification tier (Config D)",
+      "headers": [
+        "Metric",
+        "Value",
+        "95 % CI"
+      ],
+      "rows": [
+        {
+          "Metric": {
+            "raw": "Auto-accept precision (%)",
+            "value": "Auto-accept precision (%)",
+            "blocked": false
+          },
+          "Value": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "95 % CI": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          }
+        },
+        {
+          "Metric": {
+            "raw": "Precision lower bound — Clopper-Pearson (%)",
+            "value": "Precision lower bound — Clopper-Pearson (%)",
+            "blocked": false
+          },
+          "Value": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "95 % CI": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          }
+        },
+        {
+          "Metric": {
+            "raw": "Coverage (share automated, %)",
+            "value": "Coverage (share automated, %)",
+            "blocked": false
+          },
+          "Value": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "95 % CI": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          }
+        },
+        {
+          "Metric": {
+            "raw": "Human workload (reviewer min / true candidate)",
+            "value": "Human workload (reviewer min / true candidate)",
+            "blocked": false
+          },
+          "Value": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "95 % CI": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          }
+        },
+        {
+          "Metric": {
+            "raw": "Override rate (%)",
+            "value": "Override rate (%)",
+            "blocked": false
+          },
+          "Value": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "95 % CI": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          }
+        },
+        {
+          "Metric": {
+            "raw": "Day-gap precision drop (pp)",
+            "value": "Day-gap precision drop (pp)",
+            "blocked": false
+          },
+          "Value": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "95 % CI": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "RESULTS.md — 4. Ablations — Phase 59",
+      "headers": [
+        "Ablation",
+        "Precision drop (pp)",
+        "Recall drop (pp)",
+        "F1 drop (pp)",
+        "Notes"
+      ],
+      "rows": [
+        {
+          "Ablation": {
+            "raw": "No temporal scoring",
+            "value": "No temporal scoring",
+            "blocked": false
+          },
+          "Precision drop (pp)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "Recall drop (pp)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "F1 drop (pp)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "Notes": {
+            "raw": "",
+            "value": "BLOCKED",
+            "blocked": true
+          }
+        },
+        {
+          "Ablation": {
+            "raw": "No plausibility scoring",
+            "value": "No plausibility scoring",
+            "blocked": false
+          },
+          "Precision drop (pp)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "Recall drop (pp)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "F1 drop (pp)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "Notes": {
+            "raw": "",
+            "value": "BLOCKED",
+            "blocked": true
+          }
+        },
+        {
+          "Ablation": {
+            "raw": "No calibration",
+            "value": "No calibration",
+            "blocked": false
+          },
+          "Precision drop (pp)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "Recall drop (pp)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "F1 drop (pp)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "Notes": {
+            "raw": "",
+            "value": "BLOCKED",
+            "blocked": true
+          }
+        },
+        {
+          "Ablation": {
+            "raw": "No hard-negative filter",
+            "value": "No hard-negative filter",
+            "blocked": false
+          },
+          "Precision drop (pp)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "Recall drop (pp)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "F1 drop (pp)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "Notes": {
+            "raw": "",
+            "value": "BLOCKED",
+            "blocked": true
+          }
+        },
+        {
+          "Ablation": {
+            "raw": "No corroboration gate",
+            "value": "No corroboration gate",
+            "blocked": false
+          },
+          "Precision drop (pp)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "Recall drop (pp)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "F1 drop (pp)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "Notes": {
+            "raw": "",
+            "value": "BLOCKED",
+            "blocked": true
+          }
+        },
+        {
+          "Ablation": {
+            "raw": "No pose weighting",
+            "value": "No pose weighting",
+            "blocked": false
+          },
+          "Precision drop (pp)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "Recall drop (pp)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "F1 drop (pp)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "Notes": {
+            "raw": "",
+            "value": "BLOCKED",
+            "blocked": true
+          }
+        },
+        {
+          "Ablation": {
+            "raw": "No per-camera normalisation",
+            "value": "No per-camera normalisation",
+            "blocked": false
+          },
+          "Precision drop (pp)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "Recall drop (pp)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "F1 drop (pp)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "Notes": {
+            "raw": "",
+            "value": "BLOCKED",
+            "blocked": true
+          }
+        },
+        {
+          "Ablation": {
+            "raw": "No trail similarity",
+            "value": "No trail similarity",
+            "blocked": false
+          },
+          "Precision drop (pp)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "Recall drop (pp)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "F1 drop (pp)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "Notes": {
+            "raw": "",
+            "value": "BLOCKED",
+            "blocked": true
+          }
+        },
+        {
+          "Ablation": {
+            "raw": "No clock-offset correction",
+            "value": "No clock-offset correction",
+            "blocked": false
+          },
+          "Precision drop (pp)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "Recall drop (pp)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "F1 drop (pp)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "Notes": {
+            "raw": "",
+            "value": "BLOCKED",
+            "blocked": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "RESULTS.md — 5. Tracking and latency — Phase 59",
+      "headers": [
+        "Metric",
+        "Value",
+        "Dataset / condition"
+      ],
+      "rows": [
+        {
+          "Metric": {
+            "raw": "IDF1 (%)",
+            "value": "IDF1 (%)",
+            "blocked": false
+          },
+          "Value": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "Dataset / condition": {
+            "raw": "Phase 10 annotated clips",
+            "value": "Phase 10 annotated clips",
+            "blocked": false
+          }
+        },
+        {
+          "Metric": {
+            "raw": "MOTA (%)",
+            "value": "MOTA (%)",
+            "blocked": false
+          },
+          "Value": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "Dataset / condition": {
+            "raw": "Phase 10 annotated clips",
+            "value": "Phase 10 annotated clips",
+            "blocked": false
+          }
+        },
+        {
+          "Metric": {
+            "raw": "Time-to-alert p50 (s)",
+            "value": "Time-to-alert p50 (s)",
+            "blocked": false
+          },
+          "Value": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "Dataset / condition": {
+            "raw": "Live capture",
+            "value": "Live capture",
+            "blocked": false
+          }
+        },
+        {
+          "Metric": {
+            "raw": "Time-to-alert p95 (s)",
+            "value": "Time-to-alert p95 (s)",
+            "blocked": false
+          },
+          "Value": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "Dataset / condition": {
+            "raw": "Live capture; budget ≤ 5 s",
+            "value": "Live capture; budget ≤ 5 s",
+            "blocked": false
+          }
+        },
+        {
+          "Metric": {
+            "raw": "False alerts / camera-hour",
+            "value": "False alerts / camera-hour",
+            "blocked": false
+          },
+          "Value": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "Dataset / condition": {
+            "raw": "Phase 10 clips",
+            "value": "Phase 10 clips",
+            "blocked": false
+          }
+        },
+        {
+          "Metric": {
+            "raw": "Reviewer min / true candidate",
+            "value": "Reviewer min / true candidate",
+            "blocked": false
+          },
+          "Value": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "Dataset / condition": {
+            "raw": "Phase 10 clips",
+            "value": "Phase 10 clips",
+            "blocked": false
+          }
+        }
+      ]
+    },
+    {
+      "title": "RESULTS.md — 6. Scenario breakdown — Phase 59",
+      "headers": [
+        "Scenario",
+        "Precision (%)",
+        "Recall (%)",
+        "Notes"
+      ],
+      "rows": [
+        {
+          "Scenario": {
+            "raw": "Single camera, controlled lighting",
+            "value": "Single camera, controlled lighting",
+            "blocked": false
+          },
+          "Precision (%)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "Recall (%)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "Notes": {
+            "raw": "",
+            "value": "BLOCKED",
+            "blocked": true
+          }
+        },
+        {
+          "Scenario": {
+            "raw": "Multi-camera, indoor",
+            "value": "Multi-camera, indoor",
+            "blocked": false
+          },
+          "Precision (%)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "Recall (%)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "Notes": {
+            "raw": "",
+            "value": "BLOCKED",
+            "blocked": true
+          }
+        },
+        {
+          "Scenario": {
+            "raw": "Multi-camera, outdoor",
+            "value": "Multi-camera, outdoor",
+            "blocked": false
+          },
+          "Precision (%)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "Recall (%)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "Notes": {
+            "raw": "",
+            "value": "BLOCKED",
+            "blocked": true
+          }
+        },
+        {
+          "Scenario": {
+            "raw": "Clothing change",
+            "value": "Clothing change",
+            "blocked": false
+          },
+          "Precision (%)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "Recall (%)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "Notes": {
+            "raw": "",
+            "value": "BLOCKED",
+            "blocked": true
+          }
+        },
+        {
+          "Scenario": {
+            "raw": "Look-alike pair",
+            "value": "Look-alike pair",
+            "blocked": false
+          },
+          "Precision (%)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "Recall (%)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "Notes": {
+            "raw": "",
+            "value": "BLOCKED",
+            "blocked": true
+          }
+        },
+        {
+          "Scenario": {
+            "raw": "Overnight / midnight crossing",
+            "value": "Overnight / midnight crossing",
+            "blocked": false
+          },
+          "Precision (%)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "Recall (%)": {
+            "raw": "BLOCKED",
+            "value": "BLOCKED",
+            "blocked": true
+          },
+          "Notes": {
+            "raw": "",
+            "value": "BLOCKED",
+            "blocked": true
+          }
+        }
+      ]
+    }
+  ],
+  "blockedCount": 125,
+  "measuredCount": 231
+}

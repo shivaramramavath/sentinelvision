@@ -4,16 +4,16 @@
   "private": true,
   "packageManager": "pnpm@12.15.0",
   "engines": {
-    "node": ">=20.0.0",
-    "pnpm": ">=9.0.0"
+    "node": "\u003e=20.0.0",
+    "pnpm": "\u003e=9.0.0"
   },
   "scripts": {
-    "lint": "pnpm -r lint && pnpm lint:ml && pnpm lint:boundaries",
+    "lint": "pnpm -r lint \u0026\u0026 pnpm lint:ml \u0026\u0026 pnpm lint:boundaries",
     "lint:ml": "node scripts/run-ml.mjs ruff check src tests",
     "lint:boundaries": "depcruise --config .dependency-cruiser.cjs backend/apps backend/libs backend/modules frontend/src",
     "format": "prettier --write \"**/*.{ts,tsx,js,jsx,mjs,cjs,json,css,yml,yaml}\"",
     "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,mjs,cjs,json,css,yml,yaml}\"",
-    "test": "pnpm -r test && pnpm test:ml",
+    "test": "pnpm -r test \u0026\u0026 pnpm test:ml",
     "test:ml": "node scripts/run-ml.mjs pytest tests",
     "build": "pnpm -r build",
     "dev": "pnpm -r --parallel dev",
@@ -23,6 +23,7 @@
     "infra:down": "docker compose -f infra/docker-compose.yml down",
     "infra:topics": "node scripts/infra-topics.mjs",
     "infra:reset": "node scripts/infra-reset.mjs",
+    "export-tables": "node scripts/export-paper-tables.mjs",
     "infra:pinecone": "pnpm --filter backend infra:pinecone",
     "contracts:export": "pnpm --filter backend contracts:export",
     "contracts:gen": "pnpm --filter frontend contracts:gen",

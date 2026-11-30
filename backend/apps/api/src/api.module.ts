@@ -19,6 +19,7 @@ import { DevicesModule } from '../../../modules/devices/devices.module.js';
 import { EvidenceModule } from '../../../modules/evidence/evidence.module.js';
 import { FeedbackModule } from '../../../modules/feedback/feedback.module.js';
 import { JourneysModule } from '../../../modules/journeys/journeys.module.js';
+import { LearningModule } from '../../../modules/learning/learning.module.js';
 import { JwtAuthGuard } from '../../../modules/auth/presentation/guards/jwt-auth.guard.js';
 import { StepUpGuard } from '../../../modules/auth/presentation/guards/step-up.guard.js';
 import { MailModule } from '../../../modules/mail/mail.module.js';
@@ -82,6 +83,7 @@ import { LoggingModule } from '../../../libs/observability/logging/logging.modul
     EvidenceModule,
     FeedbackModule,
     JourneysModule,
+    LearningModule,
     ModelsModule,
     RealtimeModule,
     ReferencesModule,

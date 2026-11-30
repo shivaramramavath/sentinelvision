@@ -129,3 +129,7 @@
 ## Phase 58: Face & Re-ID Evaluation Protocol (`BLOCKED` Pending Datasets & Weights)
 - `eval/{face,reid,campus}.py` implement `BaseEvaluator` (`FaceEvaluator`, `ReidEvaluator`, `CampusEvaluator`) producing deterministic `EvalResult` JSON and `TESTING.md` Markdown rows with model name, weights SHA-256, hardware, date, and exact command.
 - Public-vs-campus domain gap and alternative Re-ID backbone selection (`BoT`/`TransReID`/`CLIP-ReID` per `docs/decisions/ml-feasibility.md`) remain `BLOCKED` until Phase 10 campus splits, LFW/Market-1501/MSMT17 datasets, and pinned ArcFace/OSNet weights are present.
+
+## Phase 59: System Configurations, Ablations & Statistical Protocol
+- `eval/configs.py` (`A_face`, `B_reid`, `C_fusion`, `D_full`) and `eval/ablation.py` evaluate identical test splits with thresholds selected strictly on calibration; `eval/stats.py` enforces 5-seed mean/SD, 1000-resample identity bootstrap CIs, exact Clopper-Pearson CIs, and McNemar with Holm-Bonferroni correction.
+- Live operational metrics (`time_to_alert_p50/p95`, `false_alerts_per_camera_hour`, `reviewer_minutes_per_true_candidate`) and scenario breakdowns remain `BLOCKED` until Phase 10 consented recordings are available.

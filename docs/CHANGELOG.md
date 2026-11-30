@@ -4,6 +4,10 @@ One entry per phase, newest first. Format: Added, Changed, Removed, Docs updated
 
 ## Unreleased
 
+### Phase 59: System and ablation evaluation (2026-11-30)
+- Added: `eval/configs.py` (`Config`, `CONFIGURATIONS` `A_face`/`B_reid`/`C_fusion`/`D_full`), `eval/run_system.py` (`SystemEvaluator`, calibration-only threshold selection, 15-bin ECE, auto-verification tier with Clopper-Pearson CI), `eval/ablation.py`, `eval/tracking_metrics.py` (`IDF1`, `MOTA`, p50/p95 time-to-alert, false alerts/camera-hour, reviewer minutes), `eval/replay/replay_tool.py`, `eval/scenarios.py` (6 scenarios), `eval/stats.py` (5-seed summary, 1000-resample bootstrap CI, Clopper-Pearson CI, McNemar + Holm-Bonferroni), and `ml-service/tests/unit/test_phase59_eval.py`.
+- Docs updated: `TESTING.md`, `PERFORMANCE.md`, `DECISIONS.md`, `PROGRESS.md`, `CHANGELOG.md`.
+
 ### Phase 58: Face and Re-ID model evaluation (2026-11-30)
 - Added: `eval/common/{types,metrics,loaders}.py` (`EvalResult`, `BaseEvaluator`, `LfwPairsLoader`, `IjbcLoader`, `ReidSplitLoader`, `CampusSplitLoader`, `compute_verification_accuracy`, `compute_roc_auc_tar_far`, `compute_cmc_map`, `compute_pair_similarity_summary`), `eval/face.py` (`FaceEvaluator`), `eval/reid.py` (`ReidEvaluator`), `eval/campus.py` (`CampusEvaluator`), and `ml-service/tests/unit/test_phase58_eval.py`.
 - Docs updated: `TESTING.md`, `DECISIONS.md`, `PROGRESS.md`, `CHANGELOG.md`.

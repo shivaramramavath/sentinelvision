@@ -95,3 +95,7 @@ Executed via `mongosh` against local MongoDB (`sentinel_vision_perf_audit`, 5,00
 ## 9. Phase 51 Chaos, Backpressure, Reconnect Storm & Soak
 - **SLO Dashboard & Alerts**: Added `infra/grafana/dashboards/slo.json` and `infra/prometheus/slo-alerts.yml` (`ApiP95BudgetBreach`, `HttpErrorBudgetBurn`, `EndToEndAlertLatencyHigh`, `KafkaConsumerLagSlo`, `BullQueueBacklogSlo`).
 - **Live Docker chaos injection & 2-hour soak run**: `BLOCKED` (no live Compose stack running in this environment); `tests/chaos/{scenarios,runner,backpressure,reconnect-storm,soak}.ts` verified via `chaos-resilience.spec.ts` (4/4).
+
+## 10. Phase 59 Live Replay & Operational Metrics
+- `eval/tracking_metrics.py` (`compute_tracking_metrics`, `compute_live_operational_metrics`) and `eval/replay/replay_tool.py` (`RealTimeReplayTool`) measure `IDF1`, `MOTA`, `time_to_alert_p50_ms`, `time_to_alert_p95_ms`, `false_alerts_per_camera_hour`, and `reviewer_minutes_per_true_candidate`.
+- Real-time replay on Phase 10 consented recordings: `BLOCKED` (no Phase 10 recordings or trained weights in environment); unit-verified in `test_phase59_eval.py`.

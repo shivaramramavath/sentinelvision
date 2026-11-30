@@ -92,7 +92,7 @@ Tick a phase only when code, tests, docs and commits are done. Add the final com
 
 ## Part 10: Evaluation and delivery
 - [x] Phase 58: Face and Re-ID model evaluation (`eval/{face,reid,campus}.py` + `eval/common/{types,metrics,loaders}.py` + `test_phase58_eval.py` 3/3 verified; real LFW/IJB-C/Market-1501/MSMT17/Campus dataset runs BLOCKED pending datasets & pinned weights)
-- [ ] Phase 59: System and ablation evaluation
+- [x] Phase 59: System and ablation evaluation (`eval/{configs,run_system,ablation,tracking_metrics,scenarios,stats}.py`, `eval/replay/replay_tool.py`, `test_phase59_eval.py` 3/3 verified; real Phase 10 recording runs BLOCKED)
 - [ ] Phase 60: Full rehearsal, demo and delivery
 
 ## Known gaps

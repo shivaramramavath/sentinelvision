@@ -13,6 +13,7 @@ import { AlertsQueueModule } from '../../../modules/alerts/alerts-queue.module.j
 import { AuditQueueModule } from '../../../modules/audit/infrastructure/messaging/audit-queue.module.js';
 import { CamerasQueueModule } from '../../../modules/cameras/cameras-queue.module.js';
 import { CandidatesQueueModule } from '../../../modules/candidates/candidates-queue.module.js';
+import { ComplianceQueueModule } from '../../../modules/compliance/compliance-queue.module.js';
 import { ConsentQueueModule } from '../../../modules/consent/consent-queue.module.js';
 import { EmailProcessor } from '../../../modules/mail/infrastructure/messaging/processors/email.processor.js';
 import { EvidenceQueueModule } from '../../../modules/evidence/evidence-queue.module.js';
@@ -46,6 +47,7 @@ import { WatchlistQueueModule } from '../../../modules/watchlist/watchlist-queue
     StreamQueueModule,
     CamerasQueueModule,
     CandidatesQueueModule,
+    ComplianceQueueModule,
     ConsentQueueModule,
     EvidenceQueueModule,
     FeedbackQueueModule,

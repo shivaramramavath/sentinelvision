@@ -13,6 +13,7 @@ import { AuthModule } from '../../../modules/auth/auth.module.js';
 import { CamerasModule } from '../../../modules/cameras/cameras.module.js';
 import { CandidatesModule } from '../../../modules/candidates/candidates.module.js';
 import { CasesModule } from '../../../modules/cases/cases.module.js';
+import { ComplianceModule } from '../../../modules/compliance/compliance.module.js';
 import { ConsentModule } from '../../../modules/consent/consent.module.js';
 import { ContextModule } from '../../../modules/context/context.module.js';
 import { DevicesModule } from '../../../modules/devices/devices.module.js';
@@ -80,6 +81,7 @@ import { LoggingModule } from '../../../libs/observability/logging/logging.modul
     CamerasModule,
     CandidatesModule,
     CasesModule,
+    ComplianceModule,
     ConsentModule,
     ContextModule,
     DevicesModule,

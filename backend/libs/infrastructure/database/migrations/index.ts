@@ -19,6 +19,7 @@ import { createPerfIndexesMigration } from './20261129-1000-perf-indexes.js';
 import { createModelMetricsDailyMigration } from './20261130-0100-create-model-metrics-daily.js';
 import { createLearningIndexesMigration } from './20261130-0200-create-learning-indexes.js';
 import { createShadowReportsMigration } from './20261130-0300-create-shadow-reports.js';
+import { createDataRequestsMigration } from './20261130-0400-create-data-requests.js';
 
 export const migrations: Migration[] = [
   baselineMigration,
@@ -41,4 +42,5 @@ export const migrations: Migration[] = [
   createModelMetricsDailyMigration,
   createLearningIndexesMigration,
   createShadowReportsMigration,
+  createDataRequestsMigration,
 ];
